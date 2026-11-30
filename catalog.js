@@ -2817,7 +2817,7 @@
     },
     {
       "id": "len-us-legion-tower-5a-rtx5070ti",
-      "name": "Lenovo Legion Tower 5 Gen 10 30L (AMD) – RTX 5070 Ti",
+      "name": "Lenovo Legion Tower 5 Gen 10 30L (AMD) – RTX 5070 Ti (90YJ001LUS)",
       "brand": "Lenovo",
       "retailer": "Lenovo US",
       "category": "Gaming",
@@ -2846,7 +2846,7 @@
       "badge": "INTEL GAMING",
       "description": "A Legion Tower 5i Gen 10 gaming desktop with Intel platform and GeForce RTX 5070 Ti in this configuration. Check Lenovo US for full specifications and availability.",
       "image": "https://p1-ofp.static.pub/medias/26879983357_LegionT530IAX10TP_202412130354351744314608124.png?height=584&width=584",
-      "affiliateUrl": "https://bednari.com/g/6iia5dppfe20f57aac0acc01b591a8/?ulp=https%3A%2F%2Fwww.lenovo.com%2Fus%2Fen%2Fp%2Fdesktops%2Flegion-desktops%2Flegion-t-series-towers%2Flegion-tower-5i-gen-10-%252830l-intel%2529-laptop-processor%2F90ye0014us",
+      "affiliateUrl": "https://bednari.com/g/6iia5dppfe20f57aac0acc01b591a8/?ulp=https%3A%2F%2Fwww.lenovo.com%2Fus%2Fen%2Fp%2Fdesktops%2Flegion-desktops%2Flegion-t-series-towers%2Flegion-tower-5i-gen-10-%2830l-intel%29-laptop-processor%2F90ye0014us",
       "featured": true,
       "region": "USA",
       "currency": "USD",
@@ -2859,7 +2859,7 @@
     },
     {
       "id": "len-us-legion-tower-5a-rtx5070ti-16",
-      "name": "Lenovo Legion Tower 5 Gen 10 30L (AMD) – RTX 5070 Ti",
+      "name": "Lenovo Legion Tower 5 Gen 10 30L (AMD) – RTX 5070 Ti (90YJ001LUS)",
       "brand": "Lenovo",
       "retailer": "Lenovo US",
       "category": "Gaming",
