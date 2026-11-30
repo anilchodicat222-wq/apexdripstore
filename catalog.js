@@ -3,7 +3,7 @@
    Prices are only listed when they were checked on the retailer's site (see priceCheckedOn). */
 (function (root) {
   var catalog = {
-   "updated": "2026-11-26",
+   "updated": "2026-11-30",
    "regions": [
     {
      "key": "india",
@@ -2687,6 +2687,196 @@
      "also": [],
      "linkType": "affiliate",
      "shipping": "Availability, prices, sizes, shipping and delivery options depend on the G-STAR RAW store serving your country."
+    }
+,
+    {
+      "id": "len-us-xbox-carbon",
+      "name": "Microsoft Xbox Wireless Controller – Carbon Black",
+      "brand": "Lenovo",
+      "retailer": "Lenovo US",
+      "category": "Gaming",
+      "type": "Controllers",
+      "badge": "XBOX WIRELESS",
+      "description": "A wireless Xbox controller in Carbon Black for console and compatible PC gaming. Check Lenovo US for current availability and compatibility.",
+      "image": "https://p4-ofp.static.pub/ShareResource/560x450/3PO/NWP-83694/78810010-560x450-01.png?height=584&width=584",
+      "affiliateUrl": "https://bednari.com/g/6iia5dppfe20f57aac0acc01b591a8/?ulp=https%3A%2F%2Fwww.lenovo.com%2Fus%2Fen%2Fp%2Faccessories-and-software%2Fgame-consoles%2Fgaming-consoles_gaming-console-accessories%2F78810010",
+      "featured": true,
+      "region": "USA",
+      "currency": "USD",
+      "price": null,
+      "also": [
+        "Accessories"
+      ],
+      "linkType": "affiliate",
+      "shipping": "Lenovo US store. Availability, sales tax, shipping and delivery options are confirmed at checkout."
+    },
+    {
+      "id": "len-us-m410-mouse",
+      "name": "Lenovo Legion M410 Wireless RGB Gaming Mouse",
+      "brand": "Lenovo",
+      "retailer": "Lenovo US",
+      "category": "Gaming",
+      "type": "Mice",
+      "badge": "WIRELESS RGB",
+      "description": "A wireless gaming mouse from the Lenovo Legion range with RGB lighting. Check Lenovo US for current pricing and availability.",
+      "image": "https://p4-ofp.static.pub//fes/cms/2024/06/20/7t3x3x0n8g3d4vvnk594kwqlzch3ft506190.png?height=584&width=584",
+      "affiliateUrl": "https://bednari.com/g/6iia5dppfe20f57aac0acc01b591a8/?ulp=https%3A%2F%2Fwww.lenovo.com%2Fus%2Fen%2Fp%2Faccessories-and-software%2Fkeyboards-and-mice%2Fmice%2Fgy51p80851",
+      "featured": true,
+      "region": "USA",
+      "currency": "USD",
+      "price": null,
+      "also": [
+        "Accessories"
+      ],
+      "linkType": "affiliate",
+      "shipping": "Lenovo US store. Availability, sales tax, shipping and delivery options are confirmed at checkout."
+    },
+    {
+      "id": "len-us-xbox-heartbreaker",
+      "name": "Microsoft Xbox Wireless Controller – Heart Breaker Special Edition",
+      "brand": "Lenovo",
+      "retailer": "Lenovo US",
+      "category": "Gaming",
+      "type": "Controllers",
+      "badge": "SPECIAL EDITION",
+      "description": "A Heart Breaker Special Edition Xbox wireless controller. Check Lenovo US for current availability and compatible devices.",
+      "image": "https://p2-ofp.static.pub//fes/cms/2025/09/12/i6ruqji48zpp12v0hprsyvmdepsddk357980.png?height=584&width=584",
+      "affiliateUrl": "https://bednari.com/g/6iia5dppfe20f57aac0acc01b591a8/?ulp=https%3A%2F%2Fwww.lenovo.com%2Fus%2Fen%2Fp%2Faccessories-and-software%2Fgame-consoles%2Fgaming-consoles_gaming-consoles%2F78813061",
+      "featured": true,
+      "region": "USA",
+      "currency": "USD",
+      "price": null,
+      "also": [
+        "Accessories"
+      ],
+      "linkType": "affiliate",
+      "shipping": "Lenovo US store. Availability, sales tax, shipping and delivery options are confirmed at checkout."
+    },
+    {
+      "id": "len-us-legion-active-backpack",
+      "name": "Lenovo Legion 17-inch Active Gaming Backpack",
+      "brand": "Lenovo",
+      "retailer": "Lenovo US",
+      "category": "Lifestyle",
+      "type": "Backpacks",
+      "badge": "LEGION GEAR",
+      "description": "A 17-inch Lenovo Legion backpack designed to carry gaming gear and everyday essentials. Check Lenovo US for fit, availability and delivery.",
+      "image": "https://p3-ofp.static.pub/ShareResource/560x450/SSNP/New_Legion_Logo_Update/GX41C86982/GX41C86982-560x450-01.png?height=584&width=584",
+      "affiliateUrl": "https://bednari.com/g/6iia5dppfe20f57aac0acc01b591a8/?ulp=https%3A%2F%2Fwww.lenovo.com%2Fus%2Fen%2Fp%2Faccessories-and-software%2Fcases-and-bags%2Fbackpacks%2Fgx41c86982",
+      "featured": false,
+      "region": "USA",
+      "currency": "USD",
+      "price": null,
+      "also": [
+        "Accessories"
+      ],
+      "linkType": "affiliate",
+      "shipping": "Lenovo US store. Availability, sales tax, shipping and delivery options are confirmed at checkout."
+    },
+    {
+      "id": "len-us-legion-sling-bag",
+      "name": "Lenovo Legion Sling Bag",
+      "brand": "Lenovo",
+      "retailer": "Lenovo US",
+      "category": "Lifestyle",
+      "type": "Bags",
+      "badge": "LEGION CARRY",
+      "description": "A compact Lenovo Legion sling bag for carrying everyday essentials. Check Lenovo US for current availability and product details.",
+      "image": "https://p1-ofp.static.pub//fes/cms/2025/09/25/f2psu3k34werecdcx97q6le6sbn1ik191707.png?height=584&width=584",
+      "affiliateUrl": "https://bednari.com/g/6iia5dppfe20f57aac0acc01b591a8/?ulp=https%3A%2F%2Fwww.lenovo.com%2Fus%2Fen%2Fp%2Faccessories-and-software%2Fcases-and-bags%2Fbackpacks%2Fgx41s14777",
+      "featured": false,
+      "region": "USA",
+      "currency": "USD",
+      "price": null,
+      "also": [
+        "Accessories"
+      ],
+      "linkType": "affiliate",
+      "shipping": "Lenovo US store. Availability, sales tax, shipping and delivery options are confirmed at checkout."
+    },
+    {
+      "id": "len-us-legion-go-screen-protector",
+      "name": "Lenovo Legion Go S Screen Protector",
+      "brand": "Lenovo",
+      "retailer": "Lenovo US",
+      "category": "Gaming",
+      "type": "Handheld Gaming Accessories",
+      "badge": "SCREEN PROTECTION",
+      "description": "A screen protector accessory made for Lenovo Legion Go S. Confirm device compatibility and availability on Lenovo US.",
+      "image": "https://p1-ofp.static.pub//fes/cms/2025/03/11/ynn61bk8uke5kk26hkbzklk6sfwku8675487.png?height=584&width=584",
+      "affiliateUrl": "https://bednari.com/g/6iia5dppfe20f57aac0acc01b591a8/?ulp=https%3A%2F%2Fwww.lenovo.com%2Fus%2Fen%2Fp%2Faccessories-and-software%2Fprivacy-and-protection%2Fprivacy-and-protection_legion-go%2Fgxj1r20663",
+      "featured": false,
+      "region": "USA",
+      "currency": "USD",
+      "price": null,
+      "also": [
+        "Accessories"
+      ],
+      "linkType": "affiliate",
+      "shipping": "Lenovo US store. Availability, sales tax, shipping and delivery options are confirmed at checkout."
+    },
+    {
+      "id": "len-us-legion-tower-5a-rtx5070ti",
+      "name": "Lenovo Legion Tower 5 Gen 10 30L (AMD) – RTX 5070 Ti",
+      "brand": "Lenovo",
+      "retailer": "Lenovo US",
+      "category": "Gaming",
+      "type": "Gaming Desktops",
+      "badge": "LEGION DESKTOP",
+      "description": "A Legion Tower 5 Gen 10 gaming desktop with AMD platform and GeForce RTX 5070 Ti in this configuration. Check Lenovo US for full specifications and availability.",
+      "image": "https://p4-ofp.static.pub//fes/cms/2025/02/10/q2r1i28k3xvjrekj8bom7cqrzv2bh1893530.png?height=584&width=584",
+      "affiliateUrl": "https://bednari.com/g/6iia5dppfe20f57aac0acc01b591a8/?ulp=https%3A%2F%2Fwww.lenovo.com%2Fus%2Fen%2Fp%2Fdesktops%2Flegion-desktops%2Flegion-t-series-towers%2Flenovo-legion-tower-5a-gen-10-30l-amd%2F90yj001lus",
+      "featured": true,
+      "region": "USA",
+      "currency": "USD",
+      "price": null,
+      "also": [
+        "Accessories"
+      ],
+      "linkType": "affiliate",
+      "shipping": "Lenovo US store. Availability, sales tax, shipping and delivery options are confirmed at checkout."
+    },
+    {
+      "id": "len-us-legion-tower-5i-rtx5070ti",
+      "name": "Lenovo Legion Tower 5i Gen 10 (Intel) – RTX 5070 Ti",
+      "brand": "Lenovo",
+      "retailer": "Lenovo US",
+      "category": "Gaming",
+      "type": "Gaming Desktops",
+      "badge": "INTEL GAMING",
+      "description": "A Legion Tower 5i Gen 10 gaming desktop with Intel platform and GeForce RTX 5070 Ti in this configuration. Check Lenovo US for full specifications and availability.",
+      "image": "https://p1-ofp.static.pub/medias/26879983357_LegionT530IAX10TP_202412130354351744314608124.png?height=584&width=584",
+      "affiliateUrl": "https://bednari.com/g/6iia5dppfe20f57aac0acc01b591a8/?ulp=https%3A%2F%2Fwww.lenovo.com%2Fus%2Fen%2Fp%2Fdesktops%2Flegion-desktops%2Flegion-t-series-towers%2Flegion-tower-5i-gen-10-%252830l-intel%2529-laptop-processor%2F90ye0014us",
+      "featured": true,
+      "region": "USA",
+      "currency": "USD",
+      "price": null,
+      "also": [
+        "Accessories"
+      ],
+      "linkType": "affiliate",
+      "shipping": "Lenovo US store. Availability, sales tax, shipping and delivery options are confirmed at checkout."
+    },
+    {
+      "id": "len-us-legion-tower-5a-rtx5070ti-16",
+      "name": "Lenovo Legion Tower 5 Gen 10 30L (AMD) – RTX 5070 Ti",
+      "brand": "Lenovo",
+      "retailer": "Lenovo US",
+      "category": "Gaming",
+      "type": "Gaming Desktops",
+      "badge": "LEGION DESKTOP",
+      "description": "A second Lenovo Legion Tower 5 Gen 10 AMD configuration. Compare the model number and full configuration on Lenovo US before ordering.",
+      "image": "https://p4-ofp.static.pub//fes/cms/2025/02/10/q2r1i28k3xvjrekj8bom7cqrzv2bh1893530.png?height=584&width=584",
+      "affiliateUrl": "https://bednari.com/g/6iia5dppfe20f57aac0acc01b591a8/?ulp=https%3A%2F%2Fwww.lenovo.com%2Fus%2Fen%2Fp%2Fdesktops%2Flegion-desktops%2Flegion-t-series-towers%2Flenovo-legion-tower-5a-gen-10-30l-amd%2F90yj0016us",
+      "featured": false,
+      "region": "USA",
+      "currency": "USD",
+      "price": null,
+      "also": [
+        "Accessories"
+      ],
+      "linkType": "affiliate",
+      "shipping": "Lenovo US store. Availability, sales tax, shipping and delivery options are confirmed at checkout."
     }
    ]
   };
