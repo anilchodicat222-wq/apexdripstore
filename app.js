@@ -216,6 +216,7 @@ function renderCollection(page, options) {
   $("#lifestyleAds").hidden = currentPage !== "lifestyle";
   $("#gamingBanners").hidden = currentPage !== "gaming";
   $("#corsairGamingAd").hidden = currentPage !== "gaming";
+  $("#warThunderGamingAd").hidden = currentPage !== "gaming";
   const guideLinks = guides.filter(guide => collectionProducts().some(guide.match));
   $("#collectionGuides").hidden = !guideLinks.length;
   $("#collectionGuideLinks").innerHTML = guideLinks.map(guide => `<a href="/guides/${guide.slug}/">${escapeHtml(guide.short)} ${icon("arrow")}</a>`).join("");
