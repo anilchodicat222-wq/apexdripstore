@@ -3173,7 +3173,6 @@
       "currency": "USD",
       "price": null,
       "also": [
-        "Technology",
         "Technology"
       ],
       "linkType": "affiliate",
@@ -3195,7 +3194,6 @@
       "currency": "USD",
       "price": null,
       "also": [
-        "Technology",
         "Technology"
       ],
       "linkType": "affiliate",
@@ -3217,7 +3215,6 @@
       "currency": "USD",
       "price": null,
       "also": [
-        "Technology",
         "Technology"
       ],
       "linkType": "affiliate",
@@ -3239,7 +3236,6 @@
       "currency": "USD",
       "price": null,
       "also": [
-        "Technology",
         "Technology"
       ],
       "linkType": "affiliate",
@@ -3261,7 +3257,6 @@
       "currency": "USD",
       "price": null,
       "also": [
-        "Technology",
         "Technology"
       ],
       "linkType": "affiliate",
@@ -3409,7 +3404,6 @@
       "currency": "USD",
       "price": null,
       "also": [
-        "Audio",
         "Audio"
       ],
       "linkType": "affiliate",
@@ -3527,7 +3521,6 @@
       "price": null,
       "also": [
         "Gaming",
-        "Gaming",
         "Accessories"
       ],
       "linkType": "affiliate",
@@ -3550,7 +3543,6 @@
       "price": null,
       "also": [
         "Gaming",
-        "Gaming",
         "Accessories"
       ],
       "linkType": "affiliate",
@@ -3572,7 +3564,6 @@
       "currency": "USD",
       "price": null,
       "also": [
-        "Technology",
         "Technology"
       ],
       "linkType": "affiliate",
