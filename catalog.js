@@ -2878,6 +2878,133 @@
       "linkType": "affiliate",
       "shipping": "Lenovo US store. Availability, sales tax, shipping and delivery options are confirmed at checkout."
     }
+,
+    {
+      "id": "len-us-loq-15ahp10",
+      "name": "Lenovo LOQ 15AHP10 (15-inch AMD)",
+      "brand": "Lenovo",
+      "retailer": "Lenovo US",
+      "category": "Gaming",
+      "type": "Gaming Laptops",
+      "badge": "LOQ GAMING",
+      "description": "A 15.6-inch Lenovo LOQ gaming laptop with AMD Ryzen 5 220 and NVIDIA GeForce RTX 5050 in the listed 83JG000JUS configuration. Check Lenovo US for current availability and full specifications.",
+      "image": "https://p2-ofp.static.pub/ShareResource/na/subseries/gallery/loq-15ahp10-gaming-laptop-v1.png?height=584&width=584",
+      "affiliateUrl": "https://bednari.com/g/6iia5dppfe20f57aac0acc01b591a8/?ulp=https%3A%2F%2Fwww.lenovo.com%2Fus%2Fen%2Fp%2Flaptops%2Floq-laptops%2Floq-15-series%2Flenovo-loq-15ahp10%2F83jg000jus",
+      "featured": true,
+      "region": "USA",
+      "currency": "USD",
+      "price": null,
+      "also": [
+        "Technology"
+      ],
+      "linkType": "affiliate",
+      "shipping": "Lenovo US store. Availability, pricing, shipping and delivery options are confirmed at checkout."
+    },
+    {
+      "id": "len-us-loq-17irx10",
+      "name": "Lenovo LOQ 17IRX10 (17-inch Intel)",
+      "brand": "Lenovo",
+      "retailer": "Lenovo US",
+      "category": "Gaming",
+      "type": "Gaming Laptops",
+      "badge": "17-INCH LOQ",
+      "description": "A 17.3-inch Lenovo LOQ gaming laptop with Intel Core HX platform. Configurations vary; confirm processor, graphics, memory and display details on Lenovo US.",
+      "image": "https://p4-ofp.static.pub/ShareResource/na/subseries/gallery/lenovo-loq-17irx10-white-keyboard-02.png?height=584&width=584",
+      "affiliateUrl": "https://bednari.com/g/6iia5dppfe20f57aac0acc01b591a8/?ulp=https%3A%2F%2Fwww.lenovo.com%2Fus%2Fen%2Fp%2Flaptops%2Floq-laptops%2Floq-17-series%2Flenovo-loq-17irx10%2F83jhcto1wwus2",
+      "featured": true,
+      "region": "USA",
+      "currency": "USD",
+      "price": null,
+      "also": [
+        "Technology"
+      ],
+      "linkType": "affiliate",
+      "shipping": "Lenovo US store. Availability, pricing, shipping and delivery options are confirmed at checkout."
+    },
+    {
+      "id": "len-us-legion-5a-gen11",
+      "name": "Lenovo Legion 5a Gen 11 (15-inch AMD)",
+      "brand": "Lenovo",
+      "retailer": "Lenovo US",
+      "category": "Gaming",
+      "type": "Gaming Laptops",
+      "badge": "LEGION GEN 11",
+      "description": "A 15-inch Legion gaming laptop powered by AMD Ryzen AI 400 Series processors, with an NVIDIA GeForce RTX 5060 configuration listed by Lenovo. Check Lenovo US for current configuration options.",
+      "image": "https://p4-ofp.static.pub/ShareResource/optimized/pdp/legion/legion-5-series/len101g0048/lenovo-legion-5a-gen-11-15-series-tn.png?height=584&width=584",
+      "affiliateUrl": "https://bednari.com/g/6iia5dppfe20f57aac0acc01b591a8/?ulp=https%3A%2F%2Fwww.lenovo.com%2Fus%2Fen%2Fp%2Flaptops%2Flegion-laptops%2Flegion-series%2Flenovo-legion-5a-gen-11-15-inch-amd%2F83q60001us",
+      "featured": true,
+      "region": "USA",
+      "currency": "USD",
+      "price": null,
+      "also": [
+        "Technology"
+      ],
+      "linkType": "affiliate",
+      "shipping": "Lenovo US store. Availability, pricing, shipping and delivery options are confirmed at checkout."
+    },
+    {
+      "id": "len-us-legion-pro7-gen10-amd",
+      "name": "Lenovo Legion Pro 7 Gen 10 (16-inch AMD)",
+      "brand": "Lenovo",
+      "retailer": "Lenovo US",
+      "category": "Gaming",
+      "type": "Gaming Laptops",
+      "badge": "PRO GAMING",
+      "description": "A high-performance 16-inch Legion Pro gaming laptop powered by AMD Ryzen 9 9955HX, with a GeForce RTX 5070 Ti configuration listed on Lenovo US. Verify the selected build before purchase.",
+      "image": "https://p4-ofp.static.pub/fes/cms/2025/11/25/qoz6ddjv1tlmvowl5uohwckzbo3agd519776.png?height=584&width=584",
+      "affiliateUrl": "https://bednari.com/g/6iia5dppfe20f57aac0acc01b591a8/?ulp=https%3A%2F%2Fwww.lenovo.com%2Fus%2Fen%2Fp%2Flaptops%2Flegion-laptops%2Flegion-pro-series%2Flegion-pro-7-gen-10-16-inch-amd%2F83ructo1wwus1",
+      "featured": true,
+      "region": "USA",
+      "currency": "USD",
+      "price": null,
+      "also": [
+        "Technology"
+      ],
+      "linkType": "affiliate",
+      "shipping": "Lenovo US store. Availability, pricing, shipping and delivery options are confirmed at checkout."
+    },
+    {
+      "id": "len-us-select-wireless-mouse",
+      "name": "Lenovo Select Wireless Basic Mouse",
+      "brand": "Lenovo",
+      "retailer": "Lenovo US",
+      "category": "Technology",
+      "type": "Mice",
+      "badge": "WIRELESS MOUSE",
+      "description": "A simple wireless everyday mouse with an ambidextrous design, three buttons, two-way scroll wheel and 1000 DPI optical sensor. Check Lenovo US for current price and availability.",
+      "image": "https://p4-ofp.static.pub/fes/cms/2021/11/09/87iagusvgc3bh7yvwpcrgvqi2y6cak526145.png?height=584&width=584",
+      "affiliateUrl": "https://bednari.com/g/6iia5dppfe20f57aac0acc01b591a8/?ulp=https%3A%2F%2Fwww.lenovo.com%2Fus%2Fen%2Fp%2Faccessories-and-software%2Fkeyboards-and-mice%2Fmice%2Fgy51f14319",
+      "featured": false,
+      "region": "USA",
+      "currency": "USD",
+      "price": null,
+      "also": [
+        "Accessories"
+      ],
+      "linkType": "affiliate",
+      "shipping": "Lenovo US store. Availability, pricing, shipping and delivery options are confirmed at checkout."
+    },
+    {
+      "id": "len-us-thinkpad-x1-carbon-gen13-aura",
+      "name": "Lenovo ThinkPad X1 Carbon Gen 13 Aura Edition (14-inch)",
+      "brand": "Lenovo",
+      "retailer": "Lenovo US",
+      "category": "Technology",
+      "type": "Business Laptops",
+      "badge": "PREMIUM BUSINESS",
+      "description": "A premium 14-inch ThinkPad X1 Carbon Aura Edition with Intel Core Ultra platform, integrated Intel Arc graphics and a lightweight business-focused design. Check Lenovo US for current availability and configuration.",
+      "image": "https://p2-ofp.static.pub/ShareResource/optimized/pdp/thinkpad/thinkpad-x1-series/len101t0108/lenovo-thinkpad-x1-carbon-gen-13-14-intel-hero.3e298a613b04c277.png?height=584&width=584",
+      "affiliateUrl": "https://bednari.com/g/6iia5dppfe20f57aac0acc01b591a8/?ulp=https%3A%2F%2Fwww.lenovo.com%2Fus%2Fen%2Fp%2Flaptops%2Fthinkpad%2Fthinkpadx1%2Fthinkpad-x1-carbon-gen-13-aura-edition-14-inch-intel%2F21nscto1wwus2",
+      "featured": true,
+      "region": "USA",
+      "currency": "USD",
+      "price": null,
+      "also": [
+        "Accessories"
+      ],
+      "linkType": "affiliate",
+      "shipping": "Lenovo US store. Availability, pricing, shipping and delivery options are confirmed at checkout."
+    }
    ]
   };
   root.APEX_CATALOG = catalog;
