@@ -2859,7 +2859,7 @@
     },
     {
       "id": "len-us-legion-tower-5a-rtx5070ti-16",
-      "name": "Lenovo Legion Tower 5 Gen 10 30L (AMD) – RTX 5070 Ti (90YJ001LUS)",
+      "name": "Lenovo Legion Tower 5 Gen 10 30L (AMD) – RTX 5070 Ti (90YJ0016US)",
       "brand": "Lenovo",
       "retailer": "Lenovo US",
       "category": "Gaming",
