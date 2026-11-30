@@ -4063,7 +4063,7 @@
       "type": "Gaming Mice",
       "badge": "LENOVO UK",
       "description": "Lenovo mouse accessory for your desktop setup. Check Lenovo UK for compatibility and specifications.",
-      "image": "https://p4-ofp.static.pub//fes/cms/2024/10/25/g3ntf6oh3778ugyln9yd1clhx69q912181.png?width=584&height=584",
+      "image": "https://p4-ofp.static.pub//fes/cms/2024/10/25/g3ntf6oh3778ugyln9yd1clhx69q91218131.png?width=584&height=584",
       "affiliateUrl": "https://bednari.com/g/6iia5dppfe535be74251cc01b591a8/?ulp=https%3A%2F%2Fwww.lenovo.com%2Fgb%2Fen%2Fp%2Faccessories-and-software%2Fkeyboards-and-mice%2Fmice%2Fgy51p83012",
       "featured": true,
       "region": "UK",
