@@ -2,7 +2,7 @@
    The owner can override this list from the secure admin dashboard (/admin/).
    Prices are only listed when they were checked on the retailer's site (see priceCheckedOn). */
 (function (root) {
-  var catalog = var catalog = {
+  var catalog = {
   "updated": "2026-11-30",
   "regions": [
     {
