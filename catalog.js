@@ -3061,7 +3061,7 @@
       "type": "Headsets",
       "badge": "CORSAIR AUDIO",
       "description": "Wireless gaming headset in a white finish.",
-      "image": "assets/product-fallback.svg",
+      "image": "https://assets.corsair.com/image/upload/c_pad,q_85,h_1100,w_1100,f_auto/products/Gaming-Headsets/hs80-max-wireless/white/HS80_MAX_WIRELESS_WHT_02.webp",
       "affiliateUrl": "https://ntzgd.com/g/hpl2levo9f20f57aac0a45cfa0a3aa/?ulp=https%3A%2F%2Fwww.corsair.com%2Fus%2Fen%2Fp%2Fgaming-headsets%2Fca-9011296-na%2Fhs80-max-wireless-gaming-headset%2C-white-ca-9011296-na%3Fposition%3D3%26queryID%3D5e572a85f06afbcbcf87595637db087e",
       "featured": true,
       "region": "USA",
