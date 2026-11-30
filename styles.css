@@ -1048,3 +1048,42 @@ dialog::backdrop{background:#0c0b15bf;backdrop-filter:blur(5px)}
 .corsair-disclosure{max-width:430px;margin:10px auto 0;color:var(--muted,#a7a7b5);font-size:11px;line-height:1.55;text-align:center}
 @media(max-width:480px){.corsair-feature{padding-top:16px}.corsair-feature-note{font-size:11px}.corsair-ad{border-radius:13px}}
 @media(prefers-reduced-motion:reduce){.corsair-glow,.corsair-headline,.corsair-product,.corsair-cta{animation:none!important}}
+
+
+/* War Thunder sponsored feature — shown only on the Gaming collection, above the catalog. */
+.war-thunder-feature{padding-top:25px}
+.war-thunder-heading{display:flex;align-items:center;justify-content:space-between;gap:12px;margin-bottom:10px;color:var(--muted);font:600 10px/1.4 var(--mono);letter-spacing:.12em;text-transform:uppercase}
+.war-thunder-sponsored{color:#e6c27a}
+.war-thunder-ad{position:relative;isolation:isolate;display:block;aspect-ratio:16/9;min-height:260px;max-height:510px;overflow:hidden;border:1px solid #75603b;border-radius:10px;background:#080b0b;color:#fff;box-shadow:0 16px 48px #0007}
+.war-thunder-video{position:absolute;z-index:-3;inset:0;width:100%;height:100%;border:0;pointer-events:none}
+.war-thunder-overlay{position:absolute;z-index:-2;inset:0;background:linear-gradient(90deg,rgba(0,0,0,.88) 0%,rgba(0,0,0,.55) 43%,rgba(0,0,0,.12) 100%),linear-gradient(0deg,rgba(0,0,0,.72),transparent 55%)}
+.war-thunder-scanlines{position:absolute;z-index:1;inset:0;pointer-events:none;opacity:.12;background:repeating-linear-gradient(0deg,transparent 0 3px,rgba(255,255,255,.18) 4px)}
+.war-thunder-corner{position:absolute;z-index:2;width:28px;height:28px;border:0 solid #d8ae5b;opacity:.9}
+.wt-tl{top:15px;left:15px;border-top-width:2px;border-left-width:2px}
+.wt-tr{top:15px;right:15px;border-top-width:2px;border-right-width:2px}
+.wt-bl{bottom:15px;left:15px;border-bottom-width:2px;border-left-width:2px}
+.wt-br{bottom:15px;right:15px;border-bottom-width:2px;border-right-width:2px}
+.war-thunder-copy{position:absolute;inset:0;display:flex;align-items:flex-start;justify-content:center;flex-direction:column;width:min(57%,620px);padding:clamp(22px,5vw,62px);text-shadow:0 3px 16px #000}
+.war-thunder-tag{color:#e6c27a;font:800 clamp(8px,1vw,12px)/1.4 var(--mono);letter-spacing:.28em}
+.war-thunder-title{display:block;margin-top:14px;font:900 clamp(42px,8vw,92px)/.88 var(--display);letter-spacing:-.055em}
+.war-thunder-title em{display:block;color:#e5bc68;font-style:normal}
+.war-thunder-rule{width:76px;height:3px;margin:20px 0;background:#d8ae5b;animation:wt-rule 2s ease-in-out infinite alternate}
+.war-thunder-slogan{font:800 clamp(10px,1.5vw,16px)/1.4 var(--font);letter-spacing:.16em}
+.war-thunder-cta{display:inline-flex;align-items:center;gap:18px;margin-top:22px;padding:14px 22px;background:linear-gradient(110deg,#e8c477,#fff0bd,#d6a84d);clip-path:polygon(5% 0,100% 0,95% 100%,0 100%);color:#17130b;font:900 clamp(11px,1.4vw,16px)/1.2 var(--mono);letter-spacing:.12em;box-shadow:0 0 28px #e2b75b66;transition:transform .2s,filter .2s}
+.war-thunder-ad:hover .war-thunder-cta{transform:translateY(-2px);filter:brightness(1.12)}
+.war-thunder-hint{margin-top:14px;color:#ddd;font:600 clamp(8px,1vw,11px)/1.4 var(--mono);letter-spacing:.16em}
+.war-thunder-disclosure{margin:8px 2px 0;color:var(--muted);font-size:12px}
+@keyframes wt-rule{from{width:38px;opacity:.5}to{width:100px;opacity:1}}
+@media(max-width:600px){
+  .war-thunder-feature{padding-top:18px}
+  .war-thunder-heading{font-size:8px;letter-spacing:.07em}
+  .war-thunder-ad{min-height:205px;aspect-ratio:4/3}
+  .war-thunder-copy{width:75%;padding:22px 20px}
+  .war-thunder-title{font-size:clamp(36px,10vw,56px);margin-top:10px}
+  .war-thunder-rule{margin:13px 0}
+  .war-thunder-slogan{font-size:10px;letter-spacing:.1em}
+  .war-thunder-cta{margin-top:14px;padding:12px 16px;font-size:10px;letter-spacing:.08em}
+  .war-thunder-hint{font-size:8px;letter-spacing:.07em;margin-top:10px}
+  .war-thunder-corner{width:18px;height:18px}
+}
+@media(prefers-reduced-motion:reduce){.war-thunder-rule{animation:none}}
