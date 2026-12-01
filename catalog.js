@@ -75,7 +75,10 @@
         {"label": "DeathAdder V3 Pro", "url": "https://razer.a9yw.net/4avM5n"},
         {"label": "BlackWidow V4 Pro", "url": "https://razer.a9yw.net/aNMDkR"},
         {"label": "Wolverine V3 Pro", "url": "https://razer.a9yw.net/E0MAj2"},
-        {"label": "Kraken V4 X", "url": "https://razer.a9yw.net/KBMELa"}
+        {"label": "Kraken V4 X", "url": "https://razer.a9yw.net/KBMELa"},
+        {"label": "Razer Product Link 6", "url": "https://razer.a9yw.net/B5vojB"},
+        {"label": "Razer Product Link 7", "url": "https://razer.a9yw.net/2Rv9O0"},
+        {"label": "Razer Product Link 8", "url": "https://razer.a9yw.net/dyMjxW"}
       ]
     },
     {
