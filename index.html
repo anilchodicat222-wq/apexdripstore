@@ -30,6 +30,44 @@
   <link rel="apple-touch-icon" href="assets/apple-touch-icon.png">
   <link rel="preload" href="assets/chakra-700.woff2" as="font" type="font/woff2" crossorigin>
   <link rel="stylesheet" href="styles.css">
+
+  <style>
+    /* Featured partner banners — scoped to the home-page showcase */
+    .partner-showcase{width:min(100% - 40px,1320px);margin:34px auto 46px}
+    .partner-showcase-head{display:flex;align-items:end;justify-content:space-between;gap:18px;margin-bottom:18px}
+    .partner-showcase-head .eyebrow{color:#ff536b;font-size:11px;font-weight:800;letter-spacing:2.5px}
+    .partner-showcase-head h2{margin-top:8px;color:#fff;font-size:clamp(23px,3vw,34px);line-height:1.1}
+    .partner-showcase-head h2 em{color:#ff3455;font-style:normal}
+    .partner-showcase-head p{max-width:430px;color:#a8a8b2;font-size:12px;line-height:1.6}
+    .partner-ad-grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:18px}
+    .partner-ad{position:relative;display:block;min-width:0;aspect-ratio:16/9;overflow:hidden;isolation:isolate;border:1px solid #34343d;border-radius:16px;background:#08090d;color:#fff;text-decoration:none;box-shadow:0 12px 36px #0008;transition:transform .25s ease,border-color .25s ease,box-shadow .25s ease}
+    .partner-ad:hover,.partner-ad:focus-visible{transform:translateY(-5px);border-color:#ff3153;box-shadow:0 18px 45px #ff173522,0 15px 35px #0009;outline:none}
+    .partner-ad:focus-visible{outline:2px solid #fff;outline-offset:4px}
+    .partner-ad-media{position:absolute;inset:0;z-index:-3;overflow:hidden}
+    .partner-ad-media img,.partner-ad-media iframe{position:absolute;width:100%;height:100%;inset:0;object-fit:contain;object-position:center right;border:0}
+    .partner-ad-media iframe{pointer-events:none;transform:scale(1.28)}
+    .partner-ad-lenovo .partner-ad-media{background:radial-gradient(ellipse at 75% 45%,#6c111d,#16070c 52%,#030304)}
+    .partner-ad-lenovo .partner-ad-media img{width:68%;left:auto;opacity:0;filter:drop-shadow(0 12px 24px #000b);animation:apexLenovoSwap 12s infinite}
+    .partner-ad-lenovo .partner-ad-media img:nth-child(2){animation-delay:6s}
+    @keyframes apexLenovoSwap{0%,4%{opacity:0;transform:translateX(24px) scale(1.05)}12%,40%{opacity:1;transform:translateX(0) scale(1)}48%,100%{opacity:0;transform:translateX(-18px) scale(.96)}}
+    .partner-ad-corsair .partner-ad-media{background:radial-gradient(ellipse at 70% 48%,#5a0b22,#09070c 60%,#030304)}
+    .partner-ad-shade{position:absolute;inset:0;z-index:-2;background:linear-gradient(90deg,#030305 0%,#050508ed 35%,#05050838 100%),linear-gradient(0deg,#000b,transparent 65%)}
+    .partner-ad-copy{position:absolute;left:6%;top:50%;width:55%;transform:translateY(-50%);z-index:1}
+    .partner-ad-brand{display:block;margin-bottom:10px;color:#fff;font-size:clamp(11px,1.4vw,16px);font-weight:950;letter-spacing:3px}
+    .partner-ad-brand span{color:#ff3153}
+    .partner-ad-kicker{display:block;margin-bottom:9px;color:#ff617b;font-size:clamp(7px,.9vw,10px);font-weight:800;letter-spacing:2px}
+    .partner-ad-copy h3{font-size:clamp(24px,3.8vw,46px);font-weight:1000;line-height:.95;letter-spacing:-1.5px;text-shadow:0 3px 18px #000}
+    .partner-ad-copy h3 em{color:#ff3153;font-style:normal}
+    .partner-ad-copy p{margin-top:11px;color:#e1e1e8;font-size:clamp(8px,1vw,11px);font-weight:700;letter-spacing:1px;line-height:1.5}
+    .partner-ad-cta{display:inline-flex;align-items:center;gap:9px;margin-top:17px;padding:10px 15px;border:1px solid #ff7185;background:#ed173c;color:#fff;font-size:clamp(8px,.95vw,11px);font-weight:900;letter-spacing:1.3px;box-shadow:0 0 24px #ed173c66;transition:background .2s ease,color .2s ease}
+    .partner-ad:hover .partner-ad-cta{background:#fff;color:#c9002b}
+    .partner-ad-product{position:absolute;right:5%;bottom:8%;z-index:1;text-align:right;color:#fff;font-size:clamp(12px,1.7vw,19px);font-weight:900;letter-spacing:1.4px;text-shadow:0 2px 14px #000}
+    .partner-ad-product small{display:block;margin-top:5px;color:#ff7890;font-size:clamp(7px,.8vw,9px);letter-spacing:2px}
+    .partner-ad-foot{position:absolute;right:5%;top:7%;z-index:1;padding:7px 9px;border:1px solid #ff315377;background:#05050bbd;color:#fff;font-size:8px;font-weight:800;letter-spacing:1.5px}
+    .partner-ad-lenovo:after,.partner-ad-corsair:after{content:"";position:absolute;inset:0;z-index:0;pointer-events:none;background:repeating-linear-gradient(0deg,transparent 0,transparent 4px,#fff08 5px)}
+    @media(max-width:700px){.partner-showcase{width:min(100% - 24px,1320px);margin:26px auto 34px}.partner-showcase-head{display:block}.partner-showcase-head p{margin-top:8px}.partner-ad-grid{grid-template-columns:1fr;gap:13px}.partner-ad{border-radius:12px}.partner-ad-copy{width:56%;left:5%}.partner-ad-copy h3{font-size:clamp(29px,7vw,43px)}.partner-ad-product{right:4%;bottom:7%;font-size:clamp(13px,3vw,18px)}.partner-ad-foot{font-size:7px}.partner-ad-cta{margin-top:12px;padding:9px 11px}}
+    @media(prefers-reduced-motion:reduce){.partner-ad,.partner-ad-cta{transition:none}.partner-ad-lenovo .partner-ad-media img{animation:none;opacity:0}.partner-ad-lenovo .partner-ad-media img:first-child{opacity:1}}
+  </style>
   <script src="/catalog.js" defer></script>
   <script src="/product-ui.js" defer></script>
   <script src="/app.js" defer></script>
@@ -120,6 +158,46 @@
       </section>
 
       <div class="photo-strip" data-strip="hub" aria-hidden="true"><!--prerender:strip--><div class="strip-track"><span class="strip-tile"><img src="/assets/shop-kreo-swarm75.webp" alt="" width="320" height="210" loading="lazy" decoding="async"></span><span class="strip-tile"><img src="/assets/shop-kreo-hawk.webp" alt="" width="320" height="210" loading="lazy" decoding="async"></span><span class="strip-tile"><img src="/assets/shop-kreo-surge.webp" alt="" width="320" height="210" loading="lazy" decoding="async"></span><span class="strip-tile"><img src="/assets/shop-kreo-terra.webp" alt="" width="320" height="210" loading="lazy" decoding="async"></span><span class="strip-tile"><img src="/assets/shop-rz-deathadder.webp" alt="" width="320" height="210" loading="lazy" decoding="async"></span><span class="strip-tile"><img src="/assets/shop-rz-blackwidow.webp" alt="" width="320" height="210" loading="lazy" decoding="async"></span><span class="strip-tile"><img src="/assets/shop-rz-blackshark.webp" alt="" width="320" height="210" loading="lazy" decoding="async"></span><span class="strip-tile"><img src="/assets/shop-rz-kraken.webp" alt="" width="320" height="210" loading="lazy" decoding="async"></span><span class="strip-tile"><img src="/assets/shop-rz-basilisk.webp" alt="" width="320" height="210" loading="lazy" decoding="async"></span><span class="strip-tile"><img src="/assets/shop-rz-wolverine.webp" alt="" width="320" height="210" loading="lazy" decoding="async"></span><span class="strip-tile"><img src="/assets/shop-rd-k774.webp" alt="" width="320" height="210" loading="lazy" decoding="async"></span><span class="strip-tile"><img src="/assets/shop-rd-k769.webp" alt="" width="320" height="210" loading="lazy" decoding="async"></span><span class="strip-tile"><img src="/assets/shop-rd-h893.webp" alt="" width="320" height="210" loading="lazy" decoding="async"></span><span class="strip-tile"><img src="/assets/shop-rd-g902.webp" alt="" width="320" height="210" loading="lazy" decoding="async"></span><span class="strip-tile"><img src="/assets/shop-rd-pg1m.webp" alt="" width="320" height="210" loading="lazy" decoding="async"></span><span class="strip-tile"><img src="/assets/shop-lg-g502.webp" alt="" width="320" height="210" loading="lazy" decoding="async"></span><span class="strip-tile"><img src="/assets/shop-kreo-swarm75.webp" alt="" width="320" height="210" loading="lazy" decoding="async"></span><span class="strip-tile"><img src="/assets/shop-kreo-hawk.webp" alt="" width="320" height="210" loading="lazy" decoding="async"></span><span class="strip-tile"><img src="/assets/shop-kreo-surge.webp" alt="" width="320" height="210" loading="lazy" decoding="async"></span><span class="strip-tile"><img src="/assets/shop-kreo-terra.webp" alt="" width="320" height="210" loading="lazy" decoding="async"></span><span class="strip-tile"><img src="/assets/shop-rz-deathadder.webp" alt="" width="320" height="210" loading="lazy" decoding="async"></span><span class="strip-tile"><img src="/assets/shop-rz-blackwidow.webp" alt="" width="320" height="210" loading="lazy" decoding="async"></span><span class="strip-tile"><img src="/assets/shop-rz-blackshark.webp" alt="" width="320" height="210" loading="lazy" decoding="async"></span><span class="strip-tile"><img src="/assets/shop-rz-kraken.webp" alt="" width="320" height="210" loading="lazy" decoding="async"></span><span class="strip-tile"><img src="/assets/shop-rz-basilisk.webp" alt="" width="320" height="210" loading="lazy" decoding="async"></span><span class="strip-tile"><img src="/assets/shop-rz-wolverine.webp" alt="" width="320" height="210" loading="lazy" decoding="async"></span><span class="strip-tile"><img src="/assets/shop-rd-k774.webp" alt="" width="320" height="210" loading="lazy" decoding="async"></span><span class="strip-tile"><img src="/assets/shop-rd-k769.webp" alt="" width="320" height="210" loading="lazy" decoding="async"></span><span class="strip-tile"><img src="/assets/shop-rd-h893.webp" alt="" width="320" height="210" loading="lazy" decoding="async"></span><span class="strip-tile"><img src="/assets/shop-rd-g902.webp" alt="" width="320" height="210" loading="lazy" decoding="async"></span><span class="strip-tile"><img src="/assets/shop-rd-pg1m.webp" alt="" width="320" height="210" loading="lazy" decoding="async"></span><span class="strip-tile"><img src="/assets/shop-lg-g502.webp" alt="" width="320" height="210" loading="lazy" decoding="async"></span></div><!--/prerender:strip--></div>
+
+
+      <section class="partner-showcase" id="partner-showcase" aria-labelledby="partner-showcase-title">
+        <div class="partner-showcase-head">
+          <div><span class="eyebrow">POWERED-UP PICKS / FEATURED PARTNERS</span><h2 id="partner-showcase-title">Level up your <em>loadout.</em></h2></div>
+          <p>Explore featured gaming gear and partner offers. Tap a banner to visit the retailer and check the latest availability and pricing.</p>
+        </div>
+        <div class="partner-ad-grid">
+          <a class="partner-ad partner-ad-lenovo" href="https://bednari.com/c/6iia5dppfe535be74251cc01b591a8/" target="_blank" rel="sponsored nofollow noopener" aria-label="Explore Lenovo Legion gaming laptop deals at Lenovo">
+            <div class="partner-ad-media" aria-hidden="true">
+              <img src="https://p3-ofp.static.pub/ShareResource/optimized/pdp/legion/legion-5-series/len101g0050/hero-front-facing.png?height=584&amp;width=584" alt="" loading="lazy" referrerpolicy="no-referrer">
+              <img src="https://ap-img.static.pub/ss/img/2026/06/22/img.20260622053402477696.png" alt="" loading="lazy" referrerpolicy="no-referrer">
+            </div>
+            <div class="partner-ad-shade"></div>
+            <div class="partner-ad-copy">
+              <span class="partner-ad-brand">LENOVO <span>LEGION</span></span>
+              <h3>EPIC<br>GAMING<br><em>DEALS.</em></h3>
+              <p>GREAT DISCOUNTS · EXCLUSIVE OFFERS</p>
+              <span class="partner-ad-cta">SHOP GAMING LAPTOPS <span aria-hidden="true">↗</span></span>
+            </div>
+            <span class="partner-ad-foot">LEGION GAMING SERIES</span>
+            <span class="partner-ad-product">UPGRADE YOUR GAME<small>POWER. PERFORMANCE. PLAY.</small></span>
+          </a>
+          <a class="partner-ad partner-ad-corsair" href="https://ntzgd.com/c/hpl2levo9f535be7425145cfa0a3aa/" target="_blank" rel="sponsored nofollow noopener" aria-label="Discover the Corsair Sabre V3 Pro gaming mouse">
+            <div class="partner-ad-media" aria-hidden="true">
+              <iframe src="https://www.youtube-nocookie.com/embed/1n2ub21JvSg?autoplay=1&amp;mute=1&amp;loop=1&amp;playlist=1n2ub21JvSg&amp;controls=0&amp;playsinline=1&amp;rel=0" title="Corsair Sabre V3 Pro product video" loading="lazy" allow="autoplay; encrypted-media" referrerpolicy="strict-origin-when-cross-origin"></iframe>
+            </div>
+            <div class="partner-ad-shade"></div>
+            <div class="partner-ad-copy">
+              <span class="partner-ad-brand">COR<span>SAIR</span></span>
+              <span class="partner-ad-kicker">THE FUTURE OF AIMING</span>
+              <h3>BUILT FOR<br><em>PRECISION.</em></h3>
+              <p>UNLEASH YOUR GAMING POTENTIAL</p>
+              <span class="partner-ad-cta">DISCOVER NOW <span aria-hidden="true">↗</span></span>
+            </div>
+            <span class="partner-ad-foot">PUREVECTOR SERIES</span>
+            <span class="partner-ad-product">SABRE v3 PRO<small>PRECISION · SPEED · CONTROL</small></span>
+          </a>
+        </div>
+      </section>
 
       <section class="section wrap" id="trending" aria-labelledby="trending-title">
         <div class="section-heading">
