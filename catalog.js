@@ -68,8 +68,15 @@
       "name": "Razer",
       "category": "Gaming",
       "region": "Global / APAC",
-      "url": "https://www.razer.com/ap-en/store",
-      "tag": "Gaming peripherals"
+      "url": "https://razer.a9yw.net/5kvz02",
+      "tag": "Gaming peripherals",
+      "affiliateLinks": [
+        {"label": "Razer Store", "url": "https://razer.a9yw.net/5kvz02"},
+        {"label": "DeathAdder V3 Pro", "url": "https://razer.a9yw.net/4avM5n"},
+        {"label": "BlackWidow V4 Pro", "url": "https://razer.a9yw.net/aNMDkR"},
+        {"label": "Wolverine V3 Pro", "url": "https://razer.a9yw.net/E0MAj2"},
+        {"label": "Kraken V4 X", "url": "https://razer.a9yw.net/KBMELa"}
+      ]
     },
     {
       "name": "Redragon",
@@ -414,7 +421,7 @@
       "badge": "ESPORTS GRADE",
       "description": "An ultra-light ergonomic wireless mouse made for competitive play.",
       "image": "assets/shop-rz-deathadder.webp",
-      "affiliateUrl": "https://www.razer.com/ap-en/gaming-mice/razer-deathadder-v3-pro",
+      "affiliateUrl": "https://razer.a9yw.net/4avM5n",
       "featured": true,
       "region": "International",
       "currency": "",
@@ -422,7 +429,7 @@
       "also": [
         "Accessories"
       ],
-      "linkType": "retailer",
+      "linkType": "affiliate",
       "shipping": "Global or regional store. Availability, currency, duties and shipping depend on your country."
     },
     {
@@ -434,7 +441,7 @@
       "badge": "RGB FLAGSHIP",
       "description": "A full-size mechanical keyboard with a command dial, macro keys and underglow.",
       "image": "assets/shop-rz-blackwidow.webp",
-      "affiliateUrl": "https://www.razer.com/ap-en/gaming-keyboards/razer-blackwidow-v4-pro",
+      "affiliateUrl": "https://razer.a9yw.net/aNMDkR",
       "featured": true,
       "region": "International",
       "currency": "",
@@ -442,7 +449,7 @@
       "also": [
         "Accessories"
       ],
-      "linkType": "retailer",
+      "linkType": "affiliate",
       "shipping": "Global or regional store. Availability, currency, duties and shipping depend on your country."
     },
     {
@@ -514,13 +521,13 @@
       "badge": "XBOX & PC",
       "description": "A wireless esports controller for Xbox and PC with remappable controls.",
       "image": "assets/shop-rz-wolverine.webp",
-      "affiliateUrl": "https://www.razer.com/ap-en/console-controllers/razer-wolverine-v3-pro",
+      "affiliateUrl": "https://razer.a9yw.net/E0MAj2",
       "featured": true,
       "region": "International",
       "currency": "",
       "price": null,
       "also": [],
-      "linkType": "retailer",
+      "linkType": "affiliate",
       "shipping": "Global or regional store. Availability, currency, duties and shipping depend on your country."
     },
     {
