@@ -4940,6 +4940,9 @@
       "badge": "MMO GAMING MOUSE",
       "description": "A configurable multi-button gaming mouse from Razer's Naga V3 Pro lineup, built for MMO controls and custom gaming setups.",
       "image": "https://assets3.razerzone.com/pNvLaNfzJshNVqM_jL3OQ__8Z5c=/1500x1000/https%3A%2F%2Fmedias-p1.phoenix.razer.com%2Fsys-master-phoenix-images-container%2Fhb3%2Fhcd%2F10271821332510%2F260811-naga-v3-pro-1500x1000-1-2.jpg",
+      "alternateImages": [
+        "https://assets3.razerzone.com/3ju2vJNg23o87CcMImzUiwWpoyM=/1500x1000/https%3A%2F%2Fmedias-p1.phoenix.razer.com%2Fsys-master-phoenix-images-container%2Fh8c%2Fhe7%2F10268566847518%2F260811-naga-v3-pro-1500x1000-2.jpg"
+      ],
       "affiliateUrl": "https://razer.a9yw.net/gRxkMX",
       "featured": true,
       "region": "International",
@@ -4980,6 +4983,9 @@
       "badge": "WIRELESS RGB MOUSE",
       "description": "A customizable performance gaming mouse from Razer's Basilisk V4 Pro lineup, featuring programmable controls and RGB styling.",
       "image": "https://assets3.razerzone.com/zyTLOS11kK_cqOOgB3sZ9mRqtsw=/1500x1000/https%3A%2F%2Fmedias-p1.phoenix.razer.com%2Fsys-master-phoenix-images-container%2Fh09%2Fhbd%2F10458042400798%2F261008-basilisk-v4-pro-black-1500X1000-2.png",
+      "alternateImages": [
+        "https://assets3.razerzone.com/e8yzsM_Vc6Qv1sUxTWE5_ebs_3g=/1500x1000/https%3A%2F%2Fmedias-p1.phoenix.razer.com%2Fsys-master-phoenix-images-container%2Fha1%2Fhb9%2F10458042302494%2F261008-basilisk-v4-pro-black-1500X1000-1.png"
+      ],
       "affiliateUrl": "https://razer.a9yw.net/bkM94M",
       "featured": true,
       "region": "International",
