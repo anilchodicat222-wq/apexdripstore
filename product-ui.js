@@ -42,7 +42,7 @@
     }
   }
   function imageUrl(value) {
-    if (/^\/?assets\/[a-z0-9-]+\.(webp|svg|png|jpg)$/i.test(value || "")) return value.charAt(0) === "/" ? value : "/" + value;
+    if (/^\/?assets\/(?:[a-z0-9-]+\/)?[a-z0-9-]+\.(webp|svg|png|jpg)$/i.test(value || "")) return value.charAt(0) === "/" ? value : "/" + value;
     return webUrl(value) || FALLBACK;
   }
   function retailerFor(product) { return product.retailer || product.brand || ""; }
