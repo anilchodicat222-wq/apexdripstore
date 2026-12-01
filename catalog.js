@@ -78,7 +78,11 @@
         {"label": "Kraken V4 X", "url": "https://razer.a9yw.net/KBMELa"},
         {"label": "Razer Product Link 6", "url": "https://razer.a9yw.net/B5vojB"},
         {"label": "Razer Product Link 7", "url": "https://razer.a9yw.net/2Rv9O0"},
-        {"label": "Razer Product Link 8", "url": "https://razer.a9yw.net/dyMjxW"}
+        {"label": "Razer Product Link 8", "url": "https://razer.a9yw.net/dyMjxW"},
+        {"label": "Raiju V3 Pro Signature Edition", "url": "https://razer.a9yw.net/PzMNeR"},
+        {"label": "Kitsune Ryu Edition", "url": "https://razer.a9yw.net/1GvQXz"},
+        {"label": "Wolverine V4 Pro", "url": "https://razer.a9yw.net/bkM96M"},
+        {"label": "Wolverine V3 Pro 8K PC", "url": "https://razer.a9yw.net/dyMj22"}
       ]
     },
     {
@@ -4850,6 +4854,78 @@
       "also": [],
       "linkType": "affiliate",
       "shipping": "Corsair UK store. Confirm product availability, delivery options and shipping costs at checkout."
+    },
+    {
+      "id": "razer-raiju-v3-pro-signature",
+      "name": "Razer Raiju V3 Pro Signature Edition",
+      "brand": "Razer",
+      "category": "Gaming",
+      "type": "Controllers",
+      "badge": "SIGNATURE EDITION",
+      "description": "A premium PlayStation-style wireless controller from Razer's Raiju V3 Pro Signature Edition range.",
+      "image": "https://assets3.razerzone.com/JRe-zCo1nFeM8x0UMWa44cpJ13c=/1500x1000/https%3A%2F%2Fmedias-p1.phoenix.razer.com%2Fsys-master-phoenix-images-container%2Fhd5%2Fhbc%2F10554232930334%2F261110-raiju-v3-pro-se-1500x1000-1.jpg",
+      "affiliateUrl": "https://razer.a9yw.net/PzMNeR",
+      "featured": true,
+      "region": "International",
+      "currency": "",
+      "price": null,
+      "also": [],
+      "linkType": "affiliate",
+      "shipping": "Global or regional store. Availability, currency, duties and shipping depend on your country."
+    },
+    {
+      "id": "razer-kitsune-ryu-edition",
+      "name": "Razer Kitsune — Ryu Edition",
+      "brand": "Razer",
+      "category": "Gaming",
+      "type": "Controllers",
+      "badge": "FIGHTING GAME CONTROLLER",
+      "description": "A Ryu-themed edition of the Razer Kitsune leverless arcade controller, designed for fighting-game play.",
+      "image": "https://assets3.razerzone.com/NgybFiDxfcoxXkcidPsjGti-x0w=/1500x1000/https%3A%2F%2Fmedias-p1.phoenix.razer.com%2Fsys-master-phoenix-images-container%2Fhbf%2Fhf3%2F10149258723358%2F260626-kitsune-ryu-1500x1000-1.jpg",
+      "affiliateUrl": "https://razer.a9yw.net/1GvQXz",
+      "featured": false,
+      "region": "International",
+      "currency": "",
+      "price": null,
+      "also": [],
+      "linkType": "affiliate",
+      "shipping": "Global or regional store. Availability, currency, duties and shipping depend on your country."
+    },
+    {
+      "id": "razer-wolverine-v4-pro",
+      "name": "Razer Wolverine V4 Pro",
+      "brand": "Razer",
+      "category": "Gaming",
+      "type": "Controllers",
+      "badge": "PRO CONTROLLER",
+      "description": "A high-performance pro gaming controller from Razer's Wolverine V4 Pro lineup.",
+      "image": "https://assets3.razerzone.com/w6-gAEKjpnGi1_71Pli4nnxu9hA=/1500x1000/https%3A%2F%2Fmedias-p1.phoenix.razer.com%2Fsys-master-phoenix-images-container%2Fh91%2Fhd6%2F10452000014366%2F261006-wolverine-v4-pro-black-1500x1000-1.jpg",
+      "affiliateUrl": "https://razer.a9yw.net/bkM96M",
+      "featured": true,
+      "region": "International",
+      "currency": "",
+      "price": null,
+      "also": [],
+      "linkType": "affiliate",
+      "shipping": "Global or regional store. Availability, currency, duties and shipping depend on your country."
+    },
+    {
+      "id": "razer-wolverine-v3-pro-8k-pc",
+      "name": "Razer Wolverine V3 Pro 8K PC",
+      "brand": "Razer",
+      "category": "Gaming",
+      "type": "Controllers",
+      "badge": "8K PC PERFORMANCE",
+      "description": "A competitive PC gaming controller from Razer's Wolverine V3 Pro 8K PC range.",
+      "image": "https://assets3.razerzone.com/CfAGaNh58ksbttZOx_hC7ex0NdQ=/1500x1000/https%3A%2F%2Fmedias-p1.phoenix.razer.com%2Fsys-master-phoenix-images-container%2Fh6a%2Fh28%2F9945966411806%2F250812-wolverine-v3-pro-8k-pc-black-1500x1000-1.jpg",
+      "affiliateUrl": "https://razer.a9yw.net/dyMj22",
+      "featured": false,
+      "region": "International",
+      "currency": "",
+      "price": null,
+      "also": [],
+      "linkType": "affiliate",
+      "shipping": "Global or regional store. Availability, currency, duties and shipping depend on your country."
     }
   ]
 }
