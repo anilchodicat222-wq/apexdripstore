@@ -82,7 +82,10 @@
         {"label": "Raiju V3 Pro Signature Edition", "url": "https://razer.a9yw.net/PzMNeR"},
         {"label": "Kitsune Ryu Edition", "url": "https://razer.a9yw.net/1GvQXz"},
         {"label": "Wolverine V4 Pro", "url": "https://razer.a9yw.net/bkM96M"},
-        {"label": "Wolverine V3 Pro 8K PC", "url": "https://razer.a9yw.net/dyMj22"}
+        {"label": "Wolverine V3 Pro 8K PC", "url": "https://razer.a9yw.net/dyMj22"},
+        {"label": "Naga V3 Pro", "url": "https://razer.a9yw.net/gRxkMX"},
+        {"label": "BlackShark V3 Pro", "url": "https://razer.a9yw.net/zzo9ZG"},
+        {"label": "Basilisk V4 Pro", "url": "https://razer.a9yw.net/bkM94M"}
       ]
     },
     {
@@ -4924,6 +4927,67 @@
       "currency": "",
       "price": null,
       "also": [],
+      "linkType": "affiliate",
+      "shipping": "Global or regional store. Availability, currency, duties and shipping depend on your country."
+    }
+    ,
+    {
+      "id": "razer-naga-v3-pro",
+      "name": "Razer Naga V3 Pro",
+      "brand": "Razer",
+      "category": "Gaming",
+      "type": "Mice",
+      "badge": "MMO GAMING MOUSE",
+      "description": "A configurable multi-button gaming mouse from Razer's Naga V3 Pro lineup, built for MMO controls and custom gaming setups.",
+      "image": "https://assets3.razerzone.com/pNvLaNfzJshNVqM_jL3OQ__8Z5c=/1500x1000/https%3A%2F%2Fmedias-p1.phoenix.razer.com%2Fsys-master-phoenix-images-container%2Fhb3%2Fhcd%2F10271821332510%2F260811-naga-v3-pro-1500x1000-1-2.jpg",
+      "affiliateUrl": "https://razer.a9yw.net/gRxkMX",
+      "featured": true,
+      "region": "International",
+      "currency": "",
+      "price": null,
+      "also": [
+        "Accessories"
+      ],
+      "linkType": "affiliate",
+      "shipping": "Global or regional store. Availability, currency, duties and shipping depend on your country."
+    },
+    {
+      "id": "razer-blackshark-v3-pro",
+      "name": "Razer BlackShark V3 Pro",
+      "brand": "Razer",
+      "category": "Gaming",
+      "type": "Headsets",
+      "badge": "PRO WIRELESS AUDIO",
+      "description": "A premium wireless esports headset from Razer's BlackShark V3 Pro range, designed for competitive gaming and clear team communication.",
+      "image": "https://assets3.razerzone.com/mH11iEq5ZNo1_uzOEA8bOMNr_GQ=/1500x1000/https%3A%2F%2Fmedias-p1.phoenix.razer.com%2Fsys-master-phoenix-images-container%2Fh0a%2Fh67%2F9939308150814%2Fbs-v3-pro-black-1500x1000-3.jpg",
+      "affiliateUrl": "https://razer.a9yw.net/zzo9ZG",
+      "featured": true,
+      "region": "International",
+      "currency": "",
+      "price": null,
+      "also": [
+        "Audio"
+      ],
+      "linkType": "affiliate",
+      "shipping": "Global or regional store. Availability, currency, duties and shipping depend on your country."
+    },
+    {
+      "id": "razer-basilisk-v4-pro",
+      "name": "Razer Basilisk V4 Pro",
+      "brand": "Razer",
+      "category": "Gaming",
+      "type": "Mice",
+      "badge": "WIRELESS RGB MOUSE",
+      "description": "A customizable performance gaming mouse from Razer's Basilisk V4 Pro lineup, featuring programmable controls and RGB styling.",
+      "image": "https://assets3.razerzone.com/zyTLOS11kK_cqOOgB3sZ9mRqtsw=/1500x1000/https%3A%2F%2Fmedias-p1.phoenix.razer.com%2Fsys-master-phoenix-images-container%2Fh09%2Fhbd%2F10458042400798%2F261008-basilisk-v4-pro-black-1500X1000-2.png",
+      "affiliateUrl": "https://razer.a9yw.net/bkM94M",
+      "featured": true,
+      "region": "International",
+      "currency": "",
+      "price": null,
+      "also": [
+        "Accessories"
+      ],
       "linkType": "affiliate",
       "shipping": "Global or regional store. Availability, currency, duties and shipping depend on your country."
     }
