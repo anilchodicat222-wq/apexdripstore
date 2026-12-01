@@ -211,6 +211,7 @@ function renderCollection(page, options) {
   catalogFilter = options.get("type") || "All";
   $("#brands").hidden = currentPage !== "discover";
   $("#dealsAds").hidden = currentPage !== "deals";
+  $("#razerDealHero").hidden = currentPage !== "deals";
   $("#techAds").hidden = currentPage !== "technology";
   $("#techSpotlight").hidden = currentPage !== "technology";
   $("#lifestyleAds").hidden = currentPage !== "lifestyle";
