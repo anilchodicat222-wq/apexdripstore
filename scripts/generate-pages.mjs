@@ -12,6 +12,8 @@ await import(path.join(ROOT, "product-ui.js"));
 const catalog = globalThis.APEX_CATALOG;
 const UI = globalThis.ApexUI;
 const { products, regions } = catalog;
+const REGION_PRIORITY = ["usa", "uk", "india", "international", "chile"];
+const orderedRegions = regions.slice().sort((a, b) => REGION_PRIORITY.indexOf(a.key) - REGION_PRIORITY.indexOf(b.key));
 const byId = Object.fromEntries(products.map(product => [product.id, product]));
 const esc = UI.escapeHtml;
 const TODAY = catalog.updated;
@@ -59,7 +61,7 @@ const FOOTER = `<footer class="footer wrap">
     <div class="footer-main"><div><a class="brand" href="/"><img class="brand-logo" src="/assets/logo.webp" alt="APEXDRIP logo" width="38" height="38"><span>APEX<span>DRIP</span></span></a><p>Level up your loot. Independent product discovery for gaming gear, tech, audio, creator gadgets and street style, organised for shoppers in India, the USA, the UK, Chile and worldwide.</p><div class="footer-social"><strong>Follow us</strong><div class="social-links"><a href="https://www.instagram.com/apexdripstore" target="_blank" rel="noopener me" aria-label="APEXDRIP on Instagram (opens in a new tab)"><svg class="icon" viewBox="0 0 24 24" aria-hidden="true"><rect x="3.5" y="3.5" width="17" height="17" rx="5"/><circle cx="12" cy="12" r="4"/><circle cx="17.2" cy="6.8" r=".7" fill="currentColor" stroke="none"/></svg><span>Instagram</span></a><a href="https://www.facebook.com/61596759547447/" target="_blank" rel="noopener me" aria-label="APEXDRIP on Facebook (opens in a new tab)"><svg class="icon" viewBox="0 0 24 24" aria-hidden="true"><path d="M14.5 3.5H17v3.6h-2.1c-.7 0-1.1.4-1.1 1.1v2.3H17l-.5 3.6h-2.7v6.4H10v-6.4H7.5v-3.6H10V7.6c0-2.5 1.6-4.1 4.5-4.1Z"/></svg><span>Facebook</span></a></div></div></div>
       <nav class="footer-cols" aria-label="Footer">
         <div class="footer-links"><strong>Shop</strong><a href="/#gaming">Gaming</a><a href="/#technology">Technology</a><a href="/#audio">Audio accessories</a><a href="/#accessories">Computer accessories</a><a href="/#creator">Creator gadgets</a><a href="/#lifestyle">Lifestyle</a><a href="/#deals">Best deals</a><a href="/#discover">All products</a></div>
-        <div class="footer-links"><strong>Regions</strong>${regions.map(region => `<a href="/regions/${region.key}/">${esc(region.name)}${region.currency ? ` (${region.currency})` : ""}</a>`).join("")}</div>
+        <div class="footer-links"><strong>Regions</strong>${orderedRegions.map(region => `<a href="/regions/${region.key}/">${esc(region.name)}${region.currency ? ` (${region.currency})` : ""}</a>`).join("")}</div>
         <div class="footer-links"><strong>Guides</strong><a href="/guides/best-budget-mechanical-keyboards/">Budget keyboards</a><a href="/guides/best-gaming-mice-competitive/">Competitive mice</a><a href="/guides/top-creator-desk-gadgets/">Creator gadgets</a><a href="/guides/best-gaming-headsets/">Gaming headsets</a><a href="/guides/gaming-setup-essentials/">Setup essentials</a></div>
         <div class="footer-links"><strong>Company</strong><a href="/about">About us</a><a href="/contact">Contact us</a><a href="/disclosure">Affiliate disclosure</a><a href="/privacy">Privacy policy</a><a href="/terms">Terms of use</a></div>
       </nav>
@@ -226,7 +228,7 @@ function diversifyByBrand(items) {
   return result;
 }
 
-for (const region of regions) {
+for (const region of orderedRegions) {
   const list = products.filter(product => UI.regionMatches(product, region.name)).sort((a, b) => Number(UI.hasPrice(b)) - Number(UI.hasPrice(a)) || UI.byFeatured(a, b));
   const used = new Set();
   const sections = SECTION_ORDER.map(([key, label]) => {
@@ -251,7 +253,7 @@ for (const region of regions) {
       <div class="region-info"><h2 id="about-region">Shopping from ${esc(region.name === "International" ? "anywhere" : region.name)}</h2><dl class="region-facts"><div><dt>Currency</dt><dd>${region.currency ? `All prices on this page are in ${esc(region.currency)} (${esc(region.symbol)}).` : "Prices are shown in your local currency on each retailer's site."}</dd></div><div><dt>Shipping</dt><dd>${esc(region.shipping)}</dd></div><div><dt>Stores</dt><dd>${esc(stores.join(", "))}</dd></div></dl></div>
       <div class="info-copy"><p>${region.key === "chile" ? "These offers are <strong>specific to Chile</strong>: they come from Lenovo's Chilean online store, are priced in Chilean pesos (CLP) and are intended for delivery to Chilean addresses. They are not valid in other countries." : region.key === "international" ? "These stores sell in many countries. The currency, price, taxes and delivery options you see depend on where you are; some products may not be available in every country." : `These listings come from stores that sell to customers in ${esc(region.name === "USA" ? "the United States" : region.name === "UK" ? "the United Kingdom" : region.name)}. Prices are never converted from other currencies.`}</p><p>A price with a “Checked” date was confirmed on the retailer's own site on that date. “Price on retailer site” means we haven't verified a current price, so please check it on the store. Cards labelled “Affiliate link” may earn APEXDRIP a commission; “Retailer link” cards link directly to the store.</p>${localNotes}${DISCLOSURE}</div>
     </div>
-    <nav class="related-links" aria-label="Jump to section" style="margin-top:18px">${SECTION_ORDER.filter(([key]) => list.some(product => product.category === key)).map(([key, label]) => `<a href="#${key.toLowerCase()}">${esc(label)}</a>`).join("")}${regions.filter(item => item.key !== region.key).map(item => `<a href="/regions/${item.key}/">${esc(item.name)} offers →</a>`).join("")}</nav>
+    <nav class="related-links" aria-label="Jump to section" style="margin-top:18px">${SECTION_ORDER.filter(([key]) => list.some(product => product.category === key)).map(([key, label]) => `<a href="#${key.toLowerCase()}">${esc(label)}</a>`).join("")}${orderedRegions.filter(item => item.key !== region.key).map(item => `<a href="/regions/${item.key}/">${esc(item.name)} offers →</a>`).join("")}</nav>
   </section>
 ${sections}`;
   write(`regions/${region.key}/index.html`, layout({
@@ -263,7 +265,7 @@ ${sections}`;
 }
 {
   const crumbs = [["/", "The Hub"], [null, "Regions"]];
-  const tiles = regions.map(region => {
+  const tiles = orderedRegions.map(region => {
     const count = products.filter(product => UI.regionMatches(product, region.name)).length;
     return `<a class="region-info" href="/regions/${region.key}/"><div class="region-info-main"><span class="region-flag" aria-hidden="true"><svg class="icon"><use href="#i-globe"/></svg></span><div><h2 style="font-size:24px">${esc(region.name)}</h2><p>${esc(region.summary)}</p></div></div><dl class="region-facts"><div><dt>Currency</dt><dd>${region.currency ? `${esc(region.currency)} (${esc(region.symbol)})` : "Local currency"}</dd></div><div><dt>Listings</dt><dd>${count}</dd></div></dl><span class="text-link">SHOP ${esc(region.name.toUpperCase())} <svg class="icon"><use href="#i-arrow"/></svg></span></a>`;
   }).join("");
@@ -404,7 +406,7 @@ infoPage({
 /* ---------------- sitemap.xml & robots.txt ---------------- */
 const urls = [
   ["/", "daily", "1.0"],
-  ["/regions/", "weekly", "0.9"], ...regions.map(region => [`/regions/${region.key}/`, "weekly", "0.8"]),
+  ["/regions/", "weekly", "0.9"], ...orderedRegions.map(region => [`/regions/${region.key}/`, "weekly", "0.8"]),
   ["/guides/", "weekly", "0.9"], ...guides.map(guide => [`/guides/${guide.slug}/`, "monthly", "0.8"]),
   ["/about", "yearly", "0.5"], ["/contact", "yearly", "0.5"], ["/disclosure", "yearly", "0.5"], ["/privacy", "yearly", "0.4"], ["/terms", "yearly", "0.4"],
 ];
