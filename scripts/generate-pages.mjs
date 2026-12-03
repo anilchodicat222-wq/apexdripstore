@@ -229,7 +229,11 @@ function diversifyByBrand(items) {
 }
 
 for (const region of orderedRegions) {
-  const list = products.filter(product => UI.regionMatches(product, region.name)).sort((a, b) => Number(UI.hasPrice(b)) - Number(UI.hasPrice(a)) || UI.byFeatured(a, b));
+  const list = products.filter(product => UI.regionMatches(product, region.name)).sort((a, b) =>
+    Number(UI.hasPrice(b)) - Number(UI.hasPrice(a)) ||
+    Number(UI.hasAffiliateLink(b)) - Number(UI.hasAffiliateLink(a)) ||
+    UI.byFeatured(a, b)
+  );
   const used = new Set();
   const sections = SECTION_ORDER.map(([key, label]) => {
     const items = diversifyByBrand(list.filter(product => !used.has(product.id) && product.category === key));
