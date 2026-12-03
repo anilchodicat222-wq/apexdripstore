@@ -342,7 +342,7 @@ renderChips($("#regionTabs"), orderedRegions.map(region => region.key), hubRegio
 renderBrands();
 revealIn($("#brandDirectory"));
 revealIn($("#guideGrid"));
-renderStrip($('[data-strip="hub"]'), products.map(product => product.image));
+renderStrip($('[data-strip="hub"]'), UI.homepageProducts(products).map(product => product.image));
 cycleSlides($(".hero-slides"), index => { $("#heroCount").textContent = String(index + 1).padStart(2, "0"); });
 renderProducts();
 route();
