@@ -126,6 +126,45 @@
     .apex-extra-bottom small{color:#ddd;font-size:clamp(6px,.7vw,8px);text-align:right}
     @media(max-width:700px){.apex-extra-deals{width:min(100% - 24px,1320px);margin-bottom:34px}.apex-extra-grid{grid-template-columns:1fr;gap:13px}.apex-extra-link{border-radius:12px}.apex-extra-copy{left:5%;width:75%}.apex-extra-title{font-size:clamp(29px,7vw,42px)}.apex-extra-desc{max-width:320px}.apex-extra-pills{gap:4px;margin-top:8px}.apex-extra-pills span{padding:3px 5px;font-size:7px}.apex-extra-cta{margin-top:10px;padding:7px 10px}.apex-extra-bottom{padding:6px}.apex-extra-corner{top:8px;right:8px}}
     @media(prefers-reduced-motion:reduce){.apex-extra-link,.apex-extra-cta{transition:none;animation:none}.apex-extra-slide,.apex-extra-scene,.apex-extra-glow{animation:none;opacity:0}.apex-extra-slide:first-child,.apex-extra-scene:first-child{opacity:1}}
+  
+    /* Epic Gaming Deals feature — shown only on the Gaming collection */
+    .epic-gaming-feature{width:min(100% - 40px,1320px);margin:24px auto 42px}
+    .epic-gaming-link{position:relative;display:block;width:100%;aspect-ratio:16/7.7;min-height:270px;overflow:hidden;isolation:isolate;border:1px solid #873b70;border-radius:18px;background:#100713;color:#fff;text-decoration:none;box-shadow:0 18px 55px #000b,0 0 35px #b52c7830;transition:transform .25s ease,border-color .25s ease,box-shadow .25s ease}
+    .epic-gaming-link:hover,.epic-gaming-link:focus-visible{transform:translateY(-4px);border-color:#ff7c68;box-shadow:0 22px 60px #000c,0 0 42px #ed3c9c45}
+    .epic-gaming-link:focus-visible{outline:2px solid #fff;outline-offset:4px}
+    .epic-gaming-scenes,.epic-gaming-scene{position:absolute;inset:0;overflow:hidden}
+    .epic-gaming-scenes{z-index:-3}
+    .epic-gaming-scene{background-size:cover;background-position:center;opacity:0;transform:scale(1.1);animation:epicGamingSlide 50s infinite}
+    .epic-gaming-scene:after{content:"";position:absolute;inset:0;background:linear-gradient(90deg,#09040ff5 0%,#100713d9 39%,#10071340 100%),linear-gradient(0deg,#09040fc9,transparent 62%)}
+    .epic-gaming-scene:nth-child(1){background-image:url("https://images.unsplash.com/photo-1542751371-adc38448a05e?auto=format&fit=crop&w=1600&q=85");animation-delay:0s}
+    .epic-gaming-scene:nth-child(2){background-image:url("https://images.unsplash.com/photo-1511512578047-dfb367046420?auto=format&fit=crop&w=1600&q=85");animation-delay:5s}
+    .epic-gaming-scene:nth-child(3){background-image:url("https://images.unsplash.com/photo-1493711662062-fa541adb3fc8?auto=format&fit=crop&w=1600&q=85");animation-delay:10s}
+    .epic-gaming-scene:nth-child(4){background-image:url("https://images.unsplash.com/photo-1547394765-185e1e68f34e?auto=format&fit=crop&w=1600&q=85");animation-delay:15s}
+    .epic-gaming-scene:nth-child(5){background-image:url("https://images.unsplash.com/photo-1535223289827-42f1e9919769?auto=format&fit=crop&w=1600&q=85");animation-delay:20s}
+    .epic-gaming-scene:nth-child(6){background-image:url("https://images.unsplash.com/photo-1593305841991-05c297ba4575?auto=format&fit=crop&w=1600&q=85");animation-delay:25s}
+    .epic-gaming-scene:nth-child(7){background-image:url("https://images.unsplash.com/photo-1519669417670-68775a50919c?auto=format&fit=crop&w=1600&q=85");animation-delay:30s}
+    .epic-gaming-scene:nth-child(8){background-image:url("https://images.unsplash.com/photo-1603481546238-487240415921?auto=format&fit=crop&w=1600&q=85");animation-delay:35s}
+    .epic-gaming-scene:nth-child(9){background-image:url("https://images.unsplash.com/photo-1614294149010-950b698f72c0?auto=format&fit=crop&w=1600&q=85");animation-delay:40s}
+    .epic-gaming-scene:nth-child(10){background-image:url("https://images.unsplash.com/photo-1550745165-9bc0b252726f?auto=format&fit=crop&w=1600&q=85");animation-delay:45s}
+    @keyframes epicGamingSlide{0%{opacity:0;transform:scale(1.1)}2%{opacity:1}10%{opacity:1;transform:scale(1)}12%,100%{opacity:0;transform:scale(1.035)}}
+    .epic-gaming-glow{position:absolute;inset:-35%;z-index:-1;pointer-events:none;background:radial-gradient(circle at 72% 25%,#ff5b263d,transparent 34%),radial-gradient(circle at 48% 78%,#a000ff45,transparent 42%),radial-gradient(circle at 92% 82%,#ff006b30,transparent 35%);animation:epicGamingGlow 9s ease-in-out infinite alternate}
+    @keyframes epicGamingGlow{to{transform:rotate(12deg) scale(1.16)}}
+    .epic-gaming-copy{position:absolute;z-index:2;top:50%;left:6%;width:68%;transform:translateY(-50%)}
+    .epic-gaming-kicker{display:inline-flex;align-items:center;gap:8px;margin-bottom:13px;padding:7px 11px;border:1px solid #ff875e;background:#ff5b251f;color:#ffc078;font-size:clamp(8px,.9vw,11px);font-weight:950;letter-spacing:2px;box-shadow:0 0 22px #ff602c38}
+    .epic-gaming-title{color:#fff;font-size:clamp(29px,5.3vw,66px);font-weight:1000;line-height:.94;letter-spacing:-2px;text-transform:uppercase;text-shadow:0 4px 25px #000}
+    .epic-gaming-title span{display:block;margin-top:5px;background:linear-gradient(90deg,#ffb13b,#ff456d 58%,#c66bff);background-clip:text;-webkit-background-clip:text;color:transparent}
+    .epic-gaming-description{max-width:480px;margin-top:13px;color:#f1e8f4;font-size:clamp(9px,1.1vw,13px);line-height:1.55}
+    .epic-gaming-pills{display:flex;flex-wrap:wrap;gap:6px;margin-top:14px}
+    .epic-gaming-pills span{padding:6px 8px;border:1px solid #ff9aab55;background:#180c20d9;color:#fff;font-size:clamp(7px,.75vw,9px);font-weight:850;letter-spacing:.4px}
+    .epic-gaming-cta{display:inline-flex;align-items:center;gap:12px;margin-top:17px;padding:11px 17px;background:linear-gradient(100deg,#ffb13b,#ff5b62,#ed54c2);color:#210816;font-size:clamp(9px,1vw,12px);font-weight:1000;letter-spacing:1.1px;box-shadow:0 0 26px #ff416477;transition:filter .2s ease,transform .2s ease}
+    .epic-gaming-link:hover .epic-gaming-cta{filter:brightness(1.13);transform:translateX(3px)}
+    .epic-gaming-corner{position:absolute;z-index:2;top:16px;right:18px;color:#ffb36d;font-size:clamp(7px,.8vw,10px);font-weight:950;letter-spacing:2px}
+    .epic-gaming-bottom{position:absolute;z-index:2;left:0;right:0;bottom:0;display:flex;align-items:center;justify-content:space-between;gap:10px;padding:10px 15px;border-top:1px solid #ff668b77;background:#0a0410e8}
+    .epic-gaming-bottom strong{color:#ffb36d;font-size:clamp(8px,.95vw,11px);letter-spacing:1px}
+    .epic-gaming-bottom small{color:#eadfeb;font-size:clamp(7px,.75vw,9px);text-align:right}
+    @media(max-width:700px){.epic-gaming-feature{width:min(100% - 24px,1320px);margin:18px auto 30px}.epic-gaming-link{aspect-ratio:1.18/1;min-height:360px;border-radius:13px}.epic-gaming-copy{left:5%;width:88%;top:47%}.epic-gaming-title{font-size:clamp(31px,8.2vw,47px)}.epic-gaming-description{max-width:90%;font-size:10px}.epic-gaming-pills{gap:4px;margin-top:9px}.epic-gaming-pills span{padding:4px 6px;font-size:7px}.epic-gaming-cta{margin-top:11px;padding:9px 12px}.epic-gaming-corner{top:10px;right:11px}.epic-gaming-bottom{padding:7px 9px}.epic-gaming-bottom small{max-width:48%}}
+    @media(prefers-reduced-motion:reduce){.epic-gaming-link,.epic-gaming-cta{transition:none}.epic-gaming-scene,.epic-gaming-glow{animation:none}.epic-gaming-scene:first-child{opacity:1}.epic-gaming-scene:not(:first-child){opacity:0}}
+
   </style>
   <script src="/catalog.js" defer></script>
   <script src="/product-ui.js" defer></script>
@@ -905,6 +944,27 @@
           <div class="rz-deal-tagline">POWER YOUR GAME <span aria-hidden="true">|</span> APEXDRIPSTORE</div>
         </div>
         <p class="rz-deal-disclosure">Sponsored affiliate link. APEXDRIP may earn a commission from qualifying purchases, at no extra cost to you.</p>
+      </section>
+
+      <section class="epic-gaming-feature" id="epicGamingFeature" aria-label="Epic gaming deals" hidden>
+        <a class="epic-gaming-link" href="https://ficca2021.com/c/ai7w5urbcieed0414bd073f469699a/" target="_blank" rel="sponsored nofollow noopener noreferrer" aria-label="Explore epic gaming deals">
+          <div class="epic-gaming-scenes" aria-hidden="true">
+            <div class="epic-gaming-scene"></div><div class="epic-gaming-scene"></div><div class="epic-gaming-scene"></div><div class="epic-gaming-scene"></div><div class="epic-gaming-scene"></div>
+            <div class="epic-gaming-scene"></div><div class="epic-gaming-scene"></div><div class="epic-gaming-scene"></div><div class="epic-gaming-scene"></div><div class="epic-gaming-scene"></div>
+          </div>
+          <div class="epic-gaming-glow" aria-hidden="true"></div>
+          <span class="epic-gaming-corner">ENTER THE GAME WORLD</span>
+          <div class="epic-gaming-copy">
+            <span class="epic-gaming-kicker">✦ THE ULTIMATE GAMING DESTINATION</span>
+            <h2 class="epic-gaming-title">UNLOCK <span>YOUR NEXT ADVENTURE</span></h2>
+            <p class="epic-gaming-description">Discover epic PC games, digital game keys, blockbuster adventures and exclusive offers. Find your next favourite game and jump straight into the action.</p>
+            <div class="epic-gaming-pills" aria-label="Gaming categories">
+              <span>🎮 PC GAME KEYS</span><span>🔥 BLOCKBUSTER GAMES</span><span>🏎 RACING</span><span>⚔ ACTION &amp; RPG</span><span>🎁 GIFT CARDS</span><span>💎 GAME DLCs</span><span>⚡ DIGITAL DEALS</span>
+            </div>
+            <span class="epic-gaming-cta">EXPLORE EPIC DEALS <span aria-hidden="true">➜</span></span>
+          </div>
+          <div class="epic-gaming-bottom"><strong>🔥 EPIC GAMES. INCREDIBLE PRICES.</strong><small>Digital Game Keys · Great Discounts · More Adventures</small></div>
+        </a>
       </section>
       <section class="section wrap collection-section" aria-labelledby="catalogTitle">
         <div class="section-heading"><div><span class="eyebrow" id="catalogEyebrow">BROWSE THE COLLECTION</span><h2 id="catalogTitle">Shop the <em>Catalog</em></h2></div></div>
