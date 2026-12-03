@@ -25,7 +25,7 @@ export async function prerenderHome(html) {
   const orderedRegions = regions.slice().sort((a, b) => REGION_PRIORITY.indexOf(a.key) - REGION_PRIORITY.indexOf(b.key));
   const region = regions.find(item => item.key === "usa") || regions[0];
   const regionList = UI.regionPicks(products, region.name);
-  const catalogList = marketProducts.slice().sort(UI.byFeatured);
+  const catalogList = UI.mixRegions(marketProducts.slice().sort(UI.byFeatured));
   const sections = {
     strip: UI.stripHtml(marketProducts.map(product => product.image)),
     "hub-filters": UI.chipsHtml(UI.HUB_FILTERS, "All", UI.hubChipLabel),
