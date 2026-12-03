@@ -137,8 +137,15 @@
     return picks.length ? picks : popularPicks(products, limit);
   }
   function regionPicks(products, regionName) {
-    return products.filter(function (product) { return regionMatches(product, regionName); })
-      .sort(function (first, second) { return Number(hasPrice(second)) - Number(hasPrice(first)) || byFeatured(first, second); });
+    var ranked = products.filter(function (product) { return regionMatches(product, regionName); })
+      .sort(function (first, second) {
+        return Number(hasPrice(second)) - Number(hasPrice(first)) ||
+          Number(hasAffiliateLink(second)) - Number(hasAffiliateLink(first)) ||
+          byFeatured(first, second);
+      });
+    // Keep the first screen useful and varied: price-checked products first,
+    // then affiliate-ready offers, with brands interleaved instead of clustered.
+    return mixCategories(ranked, "brand");
   }
   function featuredDeals(products, limit) {
     return products.filter(isDeal).sort(byFeatured).slice(0, limit || 3);
