@@ -220,6 +220,7 @@ function renderCollection(page, options) {
   $("#warThunderGamingAd").hidden = currentPage !== "gaming";
   $("#epicGamingFeature").hidden = currentPage !== "gaming";
   $("#creativeSoftwareFeature").hidden = currentPage !== "software";
+  $("#fashionDiscoverFeature").hidden = currentPage !== "discover";
   const guideLinks = guides.filter(guide => collectionProducts().some(guide.match));
   $("#collectionGuides").hidden = !guideLinks.length;
   $("#collectionGuideLinks").innerHTML = guideLinks.map(guide => `<a href="/guides/${guide.slug}/">${escapeHtml(guide.short)} ${icon("arrow")}</a>`).join("");
