@@ -212,6 +212,7 @@ function renderCollection(page, options) {
   $("#brands").hidden = currentPage !== "discover";
   $("#dealsAds").hidden = currentPage !== "deals";
   $("#razerDealHero").hidden = currentPage !== "deals";
+  $("#bestDealsGamingMega").hidden = currentPage !== "deals";
   $("#techAds").hidden = currentPage !== "technology";
   $("#techSpotlight").hidden = currentPage !== "technology";
   $("#lifestyleAds").hidden = currentPage !== "lifestyle";
