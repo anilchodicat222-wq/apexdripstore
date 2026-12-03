@@ -210,6 +210,51 @@
   @media(max-width:700px){.creative-software-feature{width:min(100% - 24px,1320px);margin:20px auto 32px}.creative-software-link{min-height:250px;aspect-ratio:16/9;border-radius:12px}.creative-software-copy{left:5%;width:82%}.creative-software-title{font-size:clamp(27px,7vw,40px)}.creative-software-tag{margin-bottom:7px;padding:4px 7px}.creative-software-desc{max-width:320px;margin-top:7px;line-height:1.35}.creative-software-pills{gap:4px;margin-top:8px}.creative-software-pills span{padding:3px 5px;font-size:6px}.creative-software-cta{margin-top:10px;padding:7px 10px}.creative-software-bottom{padding:6px}.creative-software-corner{top:8px;right:8px}}
   @media(prefers-reduced-motion:reduce){.creative-software-link,.creative-software-cta{transition:none;animation:none}.creative-software-scene,.creative-software-glow{animation:none;opacity:0}.creative-software-scene:first-child{opacity:1}}
   </style>
+
+  <style id="fashion-discover-feature-styles">
+    #fashionDiscoverFeature{position:relative;isolation:isolate;overflow:hidden;max-width:1240px;margin:18px auto 28px;padding:0 20px}
+    #fashionDiscoverFeature .fd-shell{position:relative;min-height:330px;overflow:hidden;border:1px solid #ffffff30;border-radius:22px;background:#120b12;box-shadow:0 22px 60px #0009}
+    #fashionDiscoverFeature .fd-scene,#fashionDiscoverFeature .fd-shade{position:absolute;inset:0}
+    #fashionDiscoverFeature .fd-scene{background-size:cover;background-position:center;opacity:0;transform:scale(1.08);animation:fdFade 24s infinite}
+    #fashionDiscoverFeature .fd-scene:nth-child(1){background-image:url('https://images.unsplash.com/photo-1542272604-787c3835535d?w=1600');animation-delay:0s}
+    #fashionDiscoverFeature .fd-scene:nth-child(2){background-image:url('https://www.chicme.com/cdn/shop/files/137g944a370i1s0Y2j7K987t6W.jpg?v=1795145731&width=1200');animation-delay:6s}
+    #fashionDiscoverFeature .fd-scene:nth-child(3){background-image:url('https://www.chicme.com/cdn/shop/files/1s7h8c8P974W559y2f7a3B8r1c.jpg?v=1793449601&width=1200');animation-delay:12s}
+    #fashionDiscoverFeature .fd-scene:nth-child(4){background-image:url('https://www.chicme.com/cdn/shop/files/1E7f8h7F6G501f5G616h922o3o.jpg?v=1793331072&width=1200');animation-delay:18s}
+    #fashionDiscoverFeature .fd-shade{z-index:1;background:linear-gradient(90deg,rgba(5,4,7,.96) 0%,rgba(8,5,9,.83) 43%,rgba(8,5,9,.2) 100%),linear-gradient(0deg,#050505aa,transparent 60%);pointer-events:none}
+    #fashionDiscoverFeature .fd-content{position:relative;z-index:2;max-width:760px;padding:34px 38px 30px;pointer-events:none}
+    #fashionDiscoverFeature .fd-kicker{font-size:10px;font-weight:900;letter-spacing:3px;color:#ffb5d1}
+    #fashionDiscoverFeature h2{font-size:clamp(34px,5.4vw,68px);line-height:.94;letter-spacing:-2.5px;font-weight:1000;margin:13px 0 10px;color:#fff}
+    #fashionDiscoverFeature h2 span{color:#ff65a0}
+    #fashionDiscoverFeature .fd-sub{font-size:12px;letter-spacing:2px;color:#f3e9ef;font-weight:700}
+    #fashionDiscoverFeature .fd-offer{display:flex;align-items:center;gap:15px;margin:17px 0 15px}
+    #fashionDiscoverFeature .fd-discount{font-size:clamp(48px,7vw,76px);line-height:.9;font-weight:1000;letter-spacing:-4px;color:#d6ff00;text-shadow:0 0 25px #d6ff0055}
+    #fashionDiscoverFeature .fd-discount small{font-size:19px;letter-spacing:0}
+    #fashionDiscoverFeature .fd-offer-note{font-size:10px;line-height:1.6;letter-spacing:1.5px;color:#fff;font-weight:800}
+    #fashionDiscoverFeature .fd-tags{display:flex;flex-wrap:wrap;gap:7px;margin:14px 0 18px}
+    #fashionDiscoverFeature .fd-tags span{border:1px solid #ffffff75;border-radius:30px;padding:7px 10px;background:#0007;font-size:9px;letter-spacing:1px;font-weight:800;color:#fff}
+    #fashionDiscoverFeature .fd-cta{display:inline-flex;align-items:center;gap:12px;padding:15px 22px;border-radius:5px;background:#d6ff00;color:#080808;font-size:12px;font-weight:1000;letter-spacing:1.4px;box-shadow:0 0 28px #d6ff0040;transition:transform .2s,filter .2s}
+    #fashionDiscoverFeature .fd-cta b{font-size:19px}
+    #fashionDiscoverFeature .fd-sponsored{position:absolute;z-index:3;right:18px;top:17px;border:1px solid #ffffff70;background:#090609a8;padding:8px 11px;border-radius:30px;font-size:9px;font-weight:900;letter-spacing:1.5px;color:#fff;pointer-events:none}
+    #fashionDiscoverFeature .fd-click{position:absolute;inset:0;z-index:4;border-radius:22px}
+    #fashionDiscoverFeature .fd-shell:hover .fd-cta{transform:translateY(-2px);filter:brightness(1.08)}
+    #fashionDiscoverFeature .fd-shell:focus-within{outline:2px solid #d6ff00;outline-offset:4px}
+    @keyframes fdFade{0%{opacity:0;transform:scale(1.08)}5%{opacity:1}23%{opacity:1;transform:scale(1)}28%{opacity:0}100%{opacity:0}}
+    @media(max-width:650px){
+      #fashionDiscoverFeature{padding:0 14px;margin:14px auto 22px}
+      #fashionDiscoverFeature .fd-shell{min-height:390px;border-radius:16px}
+      #fashionDiscoverFeature .fd-content{padding:54px 20px 25px}
+      #fashionDiscoverFeature .fd-shade{background:linear-gradient(90deg,#080609ed 0%,#080609b8 72%,#08060965 100%),linear-gradient(0deg,#050505b5,transparent 70%)}
+      #fashionDiscoverFeature .fd-kicker{font-size:9px;letter-spacing:2px}
+      #fashionDiscoverFeature h2{font-size:clamp(38px,11vw,54px);letter-spacing:-2px}
+      #fashionDiscoverFeature .fd-discount{font-size:62px}
+      #fashionDiscoverFeature .fd-tags{gap:6px}
+      #fashionDiscoverFeature .fd-tags span{font-size:8px;padding:6px 8px}
+      #fashionDiscoverFeature .fd-sponsored{top:13px;right:12px;font-size:8px}
+      #fashionDiscoverFeature .fd-cta{width:100%;justify-content:center;padding:16px 10px;font-size:11px}
+    }
+    @media(prefers-reduced-motion:reduce){#fashionDiscoverFeature .fd-scene{animation:none!important}#fashionDiscoverFeature .fd-scene:first-child{opacity:1;transform:none}}
+  </style>
+
 </head>
 <body>
   <svg xmlns="http://www.w3.org/2000/svg" class="icon-library" aria-hidden="true">
@@ -555,6 +600,40 @@
           <div id="collectionImage" class="collection-slides" aria-hidden="true"></div>
         </div>
       </section>
+
+      <section id="fashionDiscoverFeature" aria-label="Sponsored fashion deals" hidden>
+        <div class="fd-shell">
+          <div class="fd-scene" aria-hidden="true"></div><div class="fd-scene" aria-hidden="true"></div><div class="fd-scene" aria-hidden="true"></div><div class="fd-scene" aria-hidden="true"></div>
+          <div class="fd-shade" aria-hidden="true"></div>
+          <span class="fd-sponsored">✦ SPONSORED STYLE EDIT</span>
+          <div class="fd-content">
+            <div class="fd-kicker">✦ THE ULTIMATE FASHION EDIT ✦</div>
+            <h2>OWN YOUR <span>STYLE.</span></h2>
+            <div class="fd-sub">DENIM · GLAMOUR · NEW SEASON</div>
+            <div class="fd-offer"><div class="fd-discount">70<small>% OFF</small></div><div class="fd-offer-note">FRESH LOOKS<br>BIGGER SAVINGS</div></div>
+            <div class="fd-tags"><span>DENIM &amp; STYLE</span><span>PARTY GLAM</span><span>FASHION &amp; GLAM</span></div>
+            <div class="fd-cta">EXPLORE FASHION DEALS <b aria-hidden="true">↗</b></div>
+          </div>
+          <a class="fd-click" id="fashionDiscoverAffiliateClick" href="https://rzekl.com/c/gf807z8tareed0414bd0312b8f391a/" target="_blank" rel="nofollow sponsored noopener noreferrer" aria-label="Explore fashion deals"></a>
+        </div>
+      </section>
+      <script>
+        (function(){
+          const link=document.getElementById("fashionDiscoverAffiliateClick");
+          if(!link)return;
+          const destinations=[
+            "https://rzekl.com/c/gf807z8tareed0414bd0312b8f391a/",
+            "https://ntzgd.com/c/vdi4nbdn0teed0414bd015fcaa1c5f/"
+          ];
+          let count=0;
+          try{count=parseInt(sessionStorage.getItem("fashionDiscoverClickCount")||"0",10);if(!Number.isFinite(count)||count<0)count=0;}catch(e){}
+          link.addEventListener("click",function(){
+            link.href=destinations[count%destinations.length];
+            count++;
+            try{sessionStorage.setItem("fashionDiscoverClickCount",String(count));}catch(e){}
+          });
+        })();
+      </script>
       <div class="photo-strip" id="collectionStrip" aria-hidden="true"></div>
       <section class="wrap corsair-feature" id="corsairGamingAd" aria-label="Sponsored CORSAIR gaming mouse promotion" hidden>
         <div class="corsair-feature-heading">
