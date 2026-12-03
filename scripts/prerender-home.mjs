@@ -20,6 +20,8 @@ async function load() {
 export async function prerenderHome(html) {
   const { catalog, UI } = await load();
   const { products, regions } = catalog;
+  const REGION_PRIORITY = ["usa", "uk", "india", "international", "chile"];
+  const orderedRegions = regions.slice().sort((a, b) => REGION_PRIORITY.indexOf(a.key) - REGION_PRIORITY.indexOf(b.key));
   const region = regions.find(item => item.key === "usa") || regions[0];
   const regionList = UI.regionPicks(products, region.name);
   const catalogList = products.slice().sort(UI.byFeatured);
@@ -27,7 +29,7 @@ export async function prerenderHome(html) {
     strip: UI.stripHtml(products.map(product => product.image)),
     "hub-filters": UI.chipsHtml(UI.HUB_FILTERS, "All", UI.hubChipLabel),
     trending: UI.trendingPicks(products, "All", TRENDING_COUNT).map(product => UI.productCard(product)).join(""),
-    "region-tabs": UI.chipsHtml(regions.map(item => item.key), region.key, UI.regionChipLabel(regions)),
+    "region-tabs": UI.chipsHtml(orderedRegions.map(item => item.key), region.key, UI.regionChipLabel(orderedRegions)),
     "region-info": UI.regionInfoHtml(region, regionList.length),
     "region-grid": regionList.slice(0, REGION_COUNT).map(product => UI.productCard(product)).join(""),
     deals: UI.featuredDeals(products, 3).map(UI.dealRow).join(""),
