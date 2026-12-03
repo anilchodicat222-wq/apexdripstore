@@ -20,13 +20,14 @@ async function load() {
 export async function prerenderHome(html) {
   const { catalog, UI } = await load();
   const { products, regions } = catalog;
+  const marketProducts = UI.homepageProducts(products);
   const REGION_PRIORITY = ["usa", "uk", "india", "international", "chile"];
   const orderedRegions = regions.slice().sort((a, b) => REGION_PRIORITY.indexOf(a.key) - REGION_PRIORITY.indexOf(b.key));
   const region = regions.find(item => item.key === "usa") || regions[0];
   const regionList = UI.regionPicks(products, region.name);
-  const catalogList = products.slice().sort(UI.byFeatured);
+  const catalogList = marketProducts.slice().sort(UI.byFeatured);
   const sections = {
-    strip: UI.stripHtml(products.map(product => product.image)),
+    strip: UI.stripHtml(marketProducts.map(product => product.image)),
     "hub-filters": UI.chipsHtml(UI.HUB_FILTERS, "All", UI.hubChipLabel),
     trending: UI.trendingPicks(products, "All", TRENDING_COUNT).map(product => UI.productCard(product)).join(""),
     "region-tabs": UI.chipsHtml(orderedRegions.map(item => item.key), region.key, UI.regionChipLabel(orderedRegions)),
