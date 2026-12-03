@@ -138,7 +138,7 @@
     var tiers = {};
     list.forEach(function (product) { (tiers[trendScore(product)] = tiers[trendScore(product)] || []).push(product); });
     return Object.keys(tiers).map(Number).sort(function (a, b) { return b - a; }).reduce(function (ranked, score) {
-      return ranked.concat(mixRegions(mixCategories(tiers[score].sort(byFeatured), "brand")));
+      return ranked.concat(mixCategories(tiers[score].sort(byFeatured), "brand"));
     }, []);
   }
   // Trending Products on The Hub. Used by the browser and by the page generator, so both show the same cards.
@@ -146,7 +146,7 @@
   function trendingPicks(products, filter, limit) {
     limit = limit || 12;
     var marketProducts = homepageProducts(products);
-    var pool = rankForTrending(marketProducts.filter(function (product) { return filter === "All" ? !isDeal(product) : inCollection(product, filter); }));
+    var pool = mixRegions(rankForTrending(marketProducts.filter(function (product) { return filter === "All" ? !isDeal(product) : inCollection(product, filter); })));
     var picks = filter === "All" ? mixRegions(mixCategories(pool.slice(0, limit))) : pool.slice(0, limit);
     return picks.length ? picks : popularPicks(marketProducts, limit);
   }
@@ -229,7 +229,7 @@
     productCard: productCard, inCollection: inCollection, regionMatches: regionMatches, byFeatured: byFeatured, loadLiveCatalog: loadLiveCatalog,
     DEPARTMENTS: DEPARTMENTS, inDepartment: inDepartment, departmentCards: departmentCards, chipsHtml: chipsHtml, hubChipLabel: hubChipLabel, HUB_FILTERS: HUB_FILTERS,
     regionChipLabel: regionChipLabel, dealRow: dealRow, regionInfoHtml: regionInfoHtml, stripHtml: stripHtml,
-    isDeal: isDeal, hasAffiliateLink: hasAffiliateLink, homepageProducts: homepageProducts, mixCategories: mixCategories, popularPicks: popularPicks, trendingPicks: trendingPicks, regionPicks: regionPicks, featuredDeals: featuredDeals,
+    isDeal: isDeal, hasAffiliateLink: hasAffiliateLink, homepageProducts: homepageProducts, mixCategories: mixCategories, mixRegions: mixRegions, popularPicks: popularPicks, trendingPicks: trendingPicks, regionPicks: regionPicks, featuredDeals: featuredDeals,
     REGION_FLAGS: REGION_FLAGS, FALLBACK: FALLBACK
   };
   if (typeof module !== "undefined") module.exports = root.ApexUI;
