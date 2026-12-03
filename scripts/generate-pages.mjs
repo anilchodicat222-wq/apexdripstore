@@ -206,11 +206,31 @@ ${renderGuideBody(guide)}
 
 /* ---------------- Regions ---------------- */
 const SECTION_ORDER = [["Gaming", "Gaming"], ["Technology", "Technology"], ["Audio", "Audio Accessories"], ["Accessories", "Computer Accessories"], ["Creator", "Creator Gadgets"], ["Gadgets", "Gadgets"], ["Lifestyle", "Lifestyle"], ["Software", "Software & Tools"], ["Deals", "Deals & Promotions"]];
+
+// Rotate brands within each category so regional pages do not show long runs from one retailer.
+function diversifyByBrand(items) {
+  const groups = new Map();
+  for (const product of items) {
+    const brand = product.brand || "Other";
+    if (!groups.has(brand)) groups.set(brand, []);
+    groups.get(brand).push(product);
+  }
+  const result = [];
+  while (groups.size) {
+    for (const [brand, queue] of groups) {
+      const product = queue.shift();
+      if (product) result.push(product);
+      if (!queue.length) groups.delete(brand);
+    }
+  }
+  return result;
+}
+
 for (const region of regions) {
   const list = products.filter(product => UI.regionMatches(product, region.name)).sort((a, b) => Number(UI.hasPrice(b)) - Number(UI.hasPrice(a)) || UI.byFeatured(a, b));
   const used = new Set();
   const sections = SECTION_ORDER.map(([key, label]) => {
-    const items = list.filter(product => !used.has(product.id) && product.category === key);
+    const items = diversifyByBrand(list.filter(product => !used.has(product.id) && product.category === key));
     items.forEach(product => used.add(product.id));
     if (!items.length) return "";
     const anchor = key.toLowerCase();
@@ -220,11 +240,16 @@ for (const region of regions) {
   const stores = [...new Set(list.map(UI.retailerFor))].sort();
   const crumbs = [["/", "The Hub"], ["/regions/", "Regions"], [null, region.name]];
   const facts = `<div class="region-hero-facts"><span>Currency: ${region.currency ? `${region.currency} (${esc(region.symbol)})` : "local, at checkout"}</span><span>${list.length} listings</span><span>${priced} verified prices</span></div>`;
+  const localNotes = region.key === "usa"
+    ? "<h3>US shopping checklist</h3><ul><li>Sales tax can vary by state and locality; confirm the final total at checkout.</li><li>Check delivery estimates and shipping charges for your ZIP code before ordering.</li><li>Review the retailer return window and US warranty coverage, especially for electronics.</li></ul>"
+    : region.key === "uk"
+      ? "<h3>UK shopping checklist</h3><ul><li>Check the product page and checkout for VAT treatment and the final GBP total.</li><li>Confirm delivery availability, shipping charges and estimated arrival for your postcode.</li><li>Review the retailer UK returns process and warranty terms before ordering.</li></ul>"
+      : "";
   const body = `${banner({ crumbs, eyebrow: `<svg class="icon"><use href="#i-globe"/></svg> REGIONAL SHOP / ${esc(region.name.toUpperCase())}`, titleHtml: `${esc(region.name.toUpperCase())} <em>${region.key === "international" ? "STORES." : "OFFERS."}</em>`, intro: esc(region.summary), images: list.slice(0, 4).map(product => product.image.replace(/^\//, "")), extra: facts })}
   <section class="section wrap" aria-labelledby="about-region">
     <div class="region-panel">
       <div class="region-info"><h2 id="about-region">Shopping from ${esc(region.name === "International" ? "anywhere" : region.name)}</h2><dl class="region-facts"><div><dt>Currency</dt><dd>${region.currency ? `All prices on this page are in ${esc(region.currency)} (${esc(region.symbol)}).` : "Prices are shown in your local currency on each retailer's site."}</dd></div><div><dt>Shipping</dt><dd>${esc(region.shipping)}</dd></div><div><dt>Stores</dt><dd>${esc(stores.join(", "))}</dd></div></dl></div>
-      <div class="info-copy"><p>${region.key === "chile" ? "These offers are <strong>specific to Chile</strong>: they come from Lenovo's Chilean online store, are priced in Chilean pesos (CLP) and are intended for delivery to Chilean addresses. They are not valid in other countries." : region.key === "international" ? "These stores sell in many countries. The currency, price, taxes and delivery options you see depend on where you are; some products may not be available in every country." : `These listings come from stores that sell to customers in ${esc(region.name === "USA" ? "the United States" : region.name === "UK" ? "the United Kingdom" : region.name)}. Prices are never converted from other currencies.`}</p><p>A price with a “Checked” date was confirmed on the retailer's own site on that date. “Price on retailer site” means we haven't verified a current price, so please check it on the store. Cards labelled “Affiliate link” may earn APEXDRIP a commission; “Retailer link” cards link directly to the store.</p>${DISCLOSURE}</div>
+      <div class="info-copy"><p>${region.key === "chile" ? "These offers are <strong>specific to Chile</strong>: they come from Lenovo's Chilean online store, are priced in Chilean pesos (CLP) and are intended for delivery to Chilean addresses. They are not valid in other countries." : region.key === "international" ? "These stores sell in many countries. The currency, price, taxes and delivery options you see depend on where you are; some products may not be available in every country." : `These listings come from stores that sell to customers in ${esc(region.name === "USA" ? "the United States" : region.name === "UK" ? "the United Kingdom" : region.name)}. Prices are never converted from other currencies.`}</p><p>A price with a “Checked” date was confirmed on the retailer's own site on that date. “Price on retailer site” means we haven't verified a current price, so please check it on the store. Cards labelled “Affiliate link” may earn APEXDRIP a commission; “Retailer link” cards link directly to the store.</p>${localNotes}${DISCLOSURE}</div>
     </div>
     <nav class="related-links" aria-label="Jump to section" style="margin-top:18px">${SECTION_ORDER.filter(([key]) => list.some(product => product.category === key)).map(([key, label]) => `<a href="#${key.toLowerCase()}">${esc(label)}</a>`).join("")}${regions.filter(item => item.key !== region.key).map(item => `<a href="/regions/${item.key}/">${esc(item.name)} offers →</a>`).join("")}</nav>
   </section>
