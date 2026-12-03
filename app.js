@@ -5,6 +5,8 @@ const UI = window.ApexUI;
 const CATALOG = window.APEX_CATALOG;
 const brands = CATALOG.brands;
 const regions = CATALOG.regions;
+const REGION_PRIORITY = ["usa", "uk", "india", "international", "chile"];
+const orderedRegions = regions.slice().sort((a, b) => REGION_PRIORITY.indexOf(a.key) - REGION_PRIORITY.indexOf(b.key));
 let products = CATALOG.products.slice();
 let currentPage = "hub";
 let hubFilter = "All";
@@ -336,7 +338,7 @@ $(".skip-link").addEventListener("click", event => {
 });
 $("#year").textContent = new Date().getFullYear();
 renderChips($("#hubFilters"), UI.HUB_FILTERS, hubFilter, value => { hubFilter = value; renderHubPicks(); });
-renderChips($("#regionTabs"), regions.map(region => region.key), hubRegion, value => { hubRegion = value; renderRegionHub(); }, UI.regionChipLabel(regions));
+renderChips($("#regionTabs"), orderedRegions.map(region => region.key), hubRegion, value => { hubRegion = value; renderRegionHub(); }, UI.regionChipLabel(orderedRegions));
 renderBrands();
 revealIn($("#brandDirectory"));
 revealIn($("#guideGrid"));
