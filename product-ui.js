@@ -100,6 +100,19 @@
   }
   function byFeatured(first, second) { return Number(Boolean(second.featured)) - Number(Boolean(first.featured)); }
   function isDeal(product) { return product.category === "Deals"; }
+  // The Hub is aimed at USA and UK shoppers. Keep its default picks market-relevant;
+  // other regions remain available through the region tabs and full catalogue.
+  function homepageProducts(products) {
+    return products.filter(function (product) { return product.region === "USA" || product.region === "UK"; });
+  }
+  // Interleave markets so one region does not dominate the first screen.
+  function mixRegions(list) {
+    var groups = { USA: [], UK: [] };
+    list.forEach(function (product) { if (groups[product.region]) groups[product.region].push(product); });
+    var mixed = [];
+    for (var index = 0; mixed.length < list.length; index++) ["USA", "UK"].forEach(function (region) { if (groups[region][index]) mixed.push(groups[region][index]); });
+    return mixed;
+  }
   // Interleave by a field (category by default) so a list shows a mix of departments or brands.
   function mixCategories(list, field) {
     field = field || "category";
@@ -125,16 +138,17 @@
     var tiers = {};
     list.forEach(function (product) { (tiers[trendScore(product)] = tiers[trendScore(product)] || []).push(product); });
     return Object.keys(tiers).map(Number).sort(function (a, b) { return b - a; }).reduce(function (ranked, score) {
-      return ranked.concat(mixCategories(tiers[score].sort(byFeatured), "brand"));
+      return ranked.concat(mixRegions(mixCategories(tiers[score].sort(byFeatured), "brand")));
     }, []);
   }
   // Trending Products on The Hub. Used by the browser and by the page generator, so both show the same cards.
   // Never returns an empty list: a filter with no products falls back to popular picks.
   function trendingPicks(products, filter, limit) {
     limit = limit || 12;
-    var pool = rankForTrending(products.filter(function (product) { return filter === "All" ? !isDeal(product) : inCollection(product, filter); }));
-    var picks = filter === "All" ? mixCategories(pool.slice(0, limit)) : pool.slice(0, limit);
-    return picks.length ? picks : popularPicks(products, limit);
+    var marketProducts = homepageProducts(products);
+    var pool = rankForTrending(marketProducts.filter(function (product) { return filter === "All" ? !isDeal(product) : inCollection(product, filter); }));
+    var picks = filter === "All" ? mixRegions(mixCategories(pool.slice(0, limit))) : pool.slice(0, limit);
+    return picks.length ? picks : popularPicks(marketProducts, limit);
   }
   function regionPicks(products, regionName) {
     var ranked = products.filter(function (product) { return regionMatches(product, regionName); })
@@ -215,7 +229,7 @@
     productCard: productCard, inCollection: inCollection, regionMatches: regionMatches, byFeatured: byFeatured, loadLiveCatalog: loadLiveCatalog,
     DEPARTMENTS: DEPARTMENTS, inDepartment: inDepartment, departmentCards: departmentCards, chipsHtml: chipsHtml, hubChipLabel: hubChipLabel, HUB_FILTERS: HUB_FILTERS,
     regionChipLabel: regionChipLabel, dealRow: dealRow, regionInfoHtml: regionInfoHtml, stripHtml: stripHtml,
-    isDeal: isDeal, hasAffiliateLink: hasAffiliateLink, mixCategories: mixCategories, popularPicks: popularPicks, trendingPicks: trendingPicks, regionPicks: regionPicks, featuredDeals: featuredDeals,
+    isDeal: isDeal, hasAffiliateLink: hasAffiliateLink, homepageProducts: homepageProducts, mixCategories: mixCategories, popularPicks: popularPicks, trendingPicks: trendingPicks, regionPicks: regionPicks, featuredDeals: featuredDeals,
     REGION_FLAGS: REGION_FLAGS, FALLBACK: FALLBACK
   };
   if (typeof module !== "undefined") module.exports = root.ApexUI;
