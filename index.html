@@ -255,6 +255,55 @@
     @media(prefers-reduced-motion:reduce){#fashionDiscoverFeature .fd-scene{animation:none!important}#fashionDiscoverFeature .fd-scene:first-child{opacity:1;transform:none}}
   </style>
 
+
+  <style id="tech-gadgets-feature-styles">
+    #techGadgetsFeature{max-width:1240px;margin:18px auto 28px;padding:0 20px}
+    #techGadgetsFeature .tg-shell{position:relative;isolation:isolate;min-height:340px;overflow:hidden;border:1px solid #00dfff55;border-radius:20px;background:#07101c;box-shadow:0 22px 60px #0009}
+    #techGadgetsFeature .tg-scenes,#techGadgetsFeature .tg-scene,#techGadgetsFeature .tg-shade{position:absolute;inset:0}
+    #techGadgetsFeature .tg-scene{background-size:cover;background-position:center;opacity:0;transform:scale(1.1);animation:tgScene 24s infinite}
+    #techGadgetsFeature .tg-scene:nth-child(1){background-image:url('https://images.unsplash.com/photo-1518770660439-4636190af475?w=1600');animation-delay:0s}
+    #techGadgetsFeature .tg-scene:nth-child(2){background-image:url('https://images.unsplash.com/photo-1593305841991-05c297ba4575?w=1600');animation-delay:6s}
+    #techGadgetsFeature .tg-scene:nth-child(3){background-image:url('https://images.unsplash.com/photo-1498049794561-7780e7231661?w=1600');animation-delay:12s}
+    #techGadgetsFeature .tg-scene:nth-child(4){background-image:url('https://images.unsplash.com/photo-1593640408182-31c70c8268f5?w=1600');animation-delay:18s}
+    #techGadgetsFeature .tg-shade{z-index:1;background:linear-gradient(90deg,rgba(2,6,15,.97) 0%,rgba(2,8,18,.87) 45%,rgba(2,8,18,.2) 100%),linear-gradient(0deg,#03050acc,transparent 75%);pointer-events:none}
+    #techGadgetsFeature .tg-glow{position:absolute;z-index:1;width:260px;height:260px;right:7%;top:10%;border-radius:50%;background:#00dfff;filter:blur(100px);opacity:.2;pointer-events:none}
+    #techGadgetsFeature .tg-layout{position:relative;z-index:2;display:grid;grid-template-columns:minmax(0,1.25fr) minmax(260px,.75fr);align-items:center;gap:25px;min-height:340px;padding:34px 38px;pointer-events:none}
+    #techGadgetsFeature .tg-kicker{font-size:10px;letter-spacing:3px;font-weight:950;color:#00eaff}
+    #techGadgetsFeature h2{font-size:clamp(36px,5.2vw,66px);line-height:.94;letter-spacing:-2.5px;font-weight:1000;text-transform:uppercase;margin:14px 0;color:#fff}
+    #techGadgetsFeature h2 span{display:block;color:#00eaff}
+    #techGadgetsFeature .tg-sub{font-size:11px;letter-spacing:2px;color:#e2eaf2;font-weight:800}
+    #techGadgetsFeature .tg-offer{margin-top:22px;font-size:12px;letter-spacing:2px;color:#d7e2ed;font-weight:800}
+    #techGadgetsFeature .tg-offer strong{display:block;margin-top:7px;font-size:clamp(25px,3.2vw,39px);letter-spacing:-1.5px;color:#fff;text-shadow:0 0 25px #00dfff66}
+    #techGadgetsFeature .tg-offer strong span{color:#00eaff}
+    #techGadgetsFeature .tg-description{max-width:480px;margin-top:11px;font-size:12px;line-height:1.7;color:#d1d9e2}
+    #techGadgetsFeature .tg-cta{display:inline-flex;align-items:center;gap:12px;margin-top:21px;padding:15px 21px;background:linear-gradient(100deg,#00eaff,#8cf7ff);border-radius:4px;color:#03101c;font-size:11px;font-weight:1000;letter-spacing:1.5px;box-shadow:0 0 28px #00dfff55;transition:transform .2s,filter .2s}
+    #techGadgetsFeature .tg-cta b{font-size:18px}
+    #techGadgetsFeature .tg-products{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:10px;align-items:center}
+    #techGadgetsFeature .tg-product{min-width:0;padding:7px;background:#071321d9;border:1px solid #00dfff80;border-radius:10px;box-shadow:0 0 24px #00dfff20;backdrop-filter:blur(7px);animation:tgFloat 4s ease-in-out infinite}
+    #techGadgetsFeature .tg-product:nth-child(2){animation-delay:.65s}
+    #techGadgetsFeature .tg-product:nth-child(3){animation-delay:1.3s}
+    #techGadgetsFeature .tg-product img{display:block;width:100%;height:120px;object-fit:cover;border-radius:6px}
+    #techGadgetsFeature .tg-product span{display:block;padding:9px 2px 4px;text-align:center;font-size:8px;letter-spacing:1px;font-weight:950;color:#00eaff}
+    #techGadgetsFeature .tg-pill{position:absolute;z-index:3;top:16px;right:18px;padding:8px 12px;border:1px solid #00eaff99;border-radius:30px;background:#06101ccc;color:#00eaff;font-size:9px;font-weight:950;letter-spacing:1.5px;pointer-events:none}
+    #techGadgetsFeature .tg-click{position:absolute;z-index:4;inset:0;border-radius:20px}
+    #techGadgetsFeature .tg-shell:hover .tg-cta{transform:translateY(-2px);filter:brightness(1.08)}
+    #techGadgetsFeature .tg-shell:focus-within{outline:2px solid #00eaff;outline-offset:4px}
+    @keyframes tgScene{0%{opacity:0;transform:scale(1.1)}7%{opacity:1}23%{opacity:1;transform:scale(1)}29%{opacity:0}100%{opacity:0}}
+    @keyframes tgFloat{0%,100%{transform:translateY(0)}50%{transform:translateY(-8px)}}
+    @media(max-width:760px){
+      #techGadgetsFeature{padding:0 14px;margin:14px auto 22px}
+      #techGadgetsFeature .tg-shell{min-height:460px;border-radius:16px}
+      #techGadgetsFeature .tg-layout{grid-template-columns:1fr;gap:18px;padding:48px 20px 22px}
+      #techGadgetsFeature .tg-shade{background:linear-gradient(90deg,#020711f2 0%,#020711c9 75%,#02071180 100%),linear-gradient(0deg,#03050add,transparent 80%)}
+      #techGadgetsFeature h2{font-size:clamp(39px,10vw,55px)}
+      #techGadgetsFeature .tg-products{max-width:420px;margin-top:2px}
+      #techGadgetsFeature .tg-product img{height:95px}
+      #techGadgetsFeature .tg-cta{width:100%;justify-content:center}
+      #techGadgetsFeature .tg-pill{top:12px;right:12px;font-size:8px}
+    }
+    @media(prefers-reduced-motion:reduce){#techGadgetsFeature .tg-scene,#techGadgetsFeature .tg-product{animation:none!important}#techGadgetsFeature .tg-scene:first-child{opacity:1;transform:none}}
+  </style>
+
 </head>
 <body>
   <svg xmlns="http://www.w3.org/2000/svg" class="icon-library" aria-hidden="true">
@@ -601,6 +650,49 @@
         </div>
       </section>
 
+
+      <section id="techGadgetsFeature" aria-label="Sponsored global technology and gadget deals" hidden>
+        <div class="tg-shell">
+          <div class="tg-scenes" aria-hidden="true">
+            <div class="tg-scene"></div><div class="tg-scene"></div><div class="tg-scene"></div><div class="tg-scene"></div>
+          </div>
+          <div class="tg-shade" aria-hidden="true"></div><div class="tg-glow" aria-hidden="true"></div>
+          <span class="tg-pill">✦ GLOBAL SHOPPING</span>
+          <div class="tg-layout">
+            <div class="tg-copy">
+              <div class="tg-kicker">✦ THE ULTIMATE TECH SALE ✦</div>
+              <h2>LEVEL UP <span>YOUR TECH.</span></h2>
+              <div class="tg-sub">GADGETS · GAMING · ELECTRONICS</div>
+              <div class="tg-offer">BIG DEALS. SMARTER SHOPPING.<strong>GRAB <span>THE DEALS!</span></strong></div>
+              <p class="tg-description">Discover tech finds, gaming gear and must-have gadgets from SUNSKY and Geekbuying.</p>
+              <div class="tg-cta">EXPLORE THE BEST DEALS <b aria-hidden="true">↗</b></div>
+            </div>
+            <div class="tg-products" aria-hidden="true">
+              <div class="tg-product"><img src="https://images.unsplash.com/photo-1593305841991-05c297ba4575?w=500" alt=""><span>GAMING GEAR</span></div>
+              <div class="tg-product"><img src="https://images.unsplash.com/photo-1523275335684-37898b6baf30?w=500" alt=""><span>SMART GADGETS</span></div>
+              <div class="tg-product"><img src="https://images.unsplash.com/photo-1498049794561-7780e7231661?w=500" alt=""><span>TECH FINDS</span></div>
+            </div>
+          </div>
+          <a href="https://dorinebeaumont.com/c/7npkd4cs1i535be74251869a299fda/" class="tg-click" id="techGadgetsAffiliateClick" target="_blank" rel="nofollow sponsored noopener noreferrer" aria-label="Explore SUNSKY and Geekbuying technology deals"></a>
+        </div>
+      </section>
+      <script>
+        (function(){
+          const link=document.getElementById("techGadgetsAffiliateClick");
+          if(!link)return;
+          const destinations=[
+            "https://dorinebeaumont.com/c/7npkd4cs1i535be74251869a299fda/",
+            "https://bywiola.com/c/78tuvzaw8k535be742510267b86f6e/"
+          ];
+          let count=0;
+          try{count=parseInt(sessionStorage.getItem("techGadgetsAffiliateClickCount")||"0",10);if(!Number.isFinite(count)||count<0)count=0;}catch(e){}
+          link.addEventListener("click",function(){
+            link.href=destinations[count%destinations.length];
+            count++;
+            try{sessionStorage.setItem("techGadgetsAffiliateClickCount",String(count));}catch(e){}
+          });
+        })();
+      </script>
       <section id="fashionDiscoverFeature" aria-label="Sponsored fashion deals" hidden>
         <div class="fd-shell">
           <div class="fd-scene" aria-hidden="true"></div><div class="fd-scene" aria-hidden="true"></div><div class="fd-scene" aria-hidden="true"></div><div class="fd-scene" aria-hidden="true"></div>
