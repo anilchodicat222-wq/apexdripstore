@@ -51,9 +51,11 @@
     return region + (product.currency ? " · " + product.currency : "");
   }
   function priceHtml(product) {
-    if (!hasPrice(product)) return '<span class="price price-check">Price on retailer site</span>';
+    if (!hasPrice(product)) {
+      return '<span class="price price-check">Check retailer for current price</span><span class="price-checked">Price and availability may change</span>';
+    }
     var checked = product.priceCheckedOn ? '<span class="price-checked">Checked ' + escapeHtml(formatDate(product.priceCheckedOn)) + "</span>" : "";
-    return '<span class="price">' + (product.priceFrom ? "<small>From</small> " : "") + escapeHtml(money(product.price, product.currency)) + "</span>" + checked;
+    return '<span class="price">' + (product.priceFrom ? "<small>From</small> " : "") + escapeHtml(money(product.price, product.currency)) + "</span>" + checked + '<span class="price-checked">Price and availability may change; confirm with retailer</span>';
   }
   function linkTag(product) {
     if (!webUrl(product.affiliateUrl)) return '<span class="link-tag link-pending">Awaiting store link</span>';
