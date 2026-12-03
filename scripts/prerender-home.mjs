@@ -20,7 +20,7 @@ async function load() {
 export async function prerenderHome(html) {
   const { catalog, UI } = await load();
   const { products, regions } = catalog;
-  const region = regions[0];
+  const region = regions.find(item => item.key === "usa") || regions[0];
   const regionList = UI.regionPicks(products, region.name);
   const catalogList = products.slice().sort(UI.byFeatured);
   const sections = {
