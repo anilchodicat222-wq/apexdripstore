@@ -1258,3 +1258,31 @@ dialog::backdrop{background:#0c0b15bf;backdrop-filter:blur(5px)}
 .editorial-faq details p{margin-top:8px}
 .guide-method-note{margin-top:20px}
 @media(max-width:760px){.editorial-grid{grid-template-columns:1fr}.editorial-card,.editorial-method,.editorial-faq,.guide-method-note{padding:15px}}
+
+/* Give editorial reviews and buying guides a stronger place on THE HUB. */
+.section[aria-labelledby="product-reviews-title"]{
+  padding-top:clamp(68px,7vw,96px);
+  padding-bottom:34px;
+}
+.section[aria-labelledby="product-reviews-title"] .guide-grid{
+  grid-template-columns:repeat(4,minmax(0,1fr));
+  gap:18px;
+}
+.section[aria-labelledby="product-reviews-title"] .guide-card{
+  min-height:100%;
+  border-radius:12px;
+}
+.section[aria-labelledby="product-reviews-title"] .guide-card img{
+  aspect-ratio:16/10;
+}
+@media(max-width:900px){
+  .section[aria-labelledby="product-reviews-title"] .guide-grid{
+    grid-template-columns:repeat(2,minmax(0,1fr));
+  }
+}
+@media(max-width:560px){
+  .section[aria-labelledby="product-reviews-title"] .guide-grid{
+    grid-template-columns:1fr;
+  }
+}
+
