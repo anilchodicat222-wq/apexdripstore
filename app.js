@@ -218,12 +218,13 @@ function renderCollection(page, options) {
   $("#techAds").hidden = currentPage !== "technology";
   $("#techSpotlight").hidden = currentPage !== "technology";
   $("#lifestyleAds").hidden = currentPage !== "lifestyle";
+  $("#italo-jewelry-collection").hidden = currentPage !== "lifestyle";
   $("#gamingBanners").hidden = currentPage !== "gaming";
   $("#corsairGamingAd").hidden = currentPage !== "gaming";
   $("#warThunderGamingAd").hidden = currentPage !== "gaming";
   $("#epicGamingFeature").hidden = currentPage !== "gaming";
   $("#creativeSoftwareFeature").hidden = currentPage !== "software";
-  $("#fashionDiscoverFeature").hidden = currentPage !== "discover";
+  $("#fashionDiscoverFeature").hidden = currentPage !== "lifestyle";
   $("#techGadgetsFeature").hidden = currentPage !== "gadgets";
   const guideLinks = guides.filter(guide => collectionProducts().some(guide.match));
   $("#collectionGuides").hidden = !guideLinks.length;
