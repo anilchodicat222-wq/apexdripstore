@@ -109,10 +109,21 @@
   }
   // Interleave markets so one region does not dominate the first screen.
   function mixRegions(list) {
-    var groups = { USA: [], UK: [] };
-    list.forEach(function (product) { if (groups[product.region]) groups[product.region].push(product); });
+    // Interleave USA and UK first, then retain every other region in the result.
+    // The full catalogue includes India and international listings too; omitting
+    // them from the groups made the loop run forever when list contained them.
+    var groups = { USA: [], UK: [], OTHER: [] };
+    list.forEach(function (product) {
+      var region = product.region;
+      if (region === "USA" || region === "UK") groups[region].push(product);
+      else groups.OTHER.push(product);
+    });
     var mixed = [];
-    for (var index = 0; mixed.length < list.length; index++) ["USA", "UK"].forEach(function (region) { if (groups[region][index]) mixed.push(groups[region][index]); });
+    for (var index = 0; mixed.length < list.length; index++) {
+      ["USA", "UK", "OTHER"].forEach(function (region) {
+        if (groups[region][index]) mixed.push(groups[region][index]);
+      });
+    }
     return mixed;
   }
   // Interleave by a field (category by default) so a list shows a mix of departments or brands.
