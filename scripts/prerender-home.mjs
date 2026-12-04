@@ -25,7 +25,7 @@ export async function prerenderHome(html) {
   const orderedRegions = regions.slice().sort((a, b) => REGION_PRIORITY.indexOf(a.key) - REGION_PRIORITY.indexOf(b.key));
   const region = regions.find(item => item.key === "usa") || regions[0];
   const regionList = UI.regionPicks(products, region.name);
-  const catalogList = UI.mixRegions(marketProducts.slice().sort(UI.byFeatured));
+  const catalogList = UI.mixRegions(products.slice().sort(UI.byFeatured));
   const sections = {
     strip: UI.stripHtml(marketProducts.map(product => product.image)),
     "hub-filters": UI.chipsHtml(UI.HUB_FILTERS, "All", UI.hubChipLabel),
@@ -35,7 +35,7 @@ export async function prerenderHome(html) {
     "region-grid": regionList.slice(0, REGION_COUNT).map(product => UI.productCard(product)).join(""),
     deals: UI.featuredDeals(products, 3).map(UI.dealRow).join(""),
     departments: UI.departmentCards(products),
-    "results-count": `${catalogList.length} USA &amp; UK listings · ${products.length} total across all regions`,
+    "results-count": `${catalogList.length} products across all regions`,
     catalog: catalogList.slice(0, CATALOG_COUNT).map(product => UI.productCard(product)).join(""),
   };
   for (const [name, content] of Object.entries(sections)) {
