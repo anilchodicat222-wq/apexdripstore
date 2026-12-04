@@ -461,7 +461,8 @@ const urls = [
   ["/reviews/", "weekly", "0.9"], ...discoveredReviewUrls,
   ["/review-methodology/", "yearly", "0.7"], ["/about", "yearly", "0.5"], ["/contact", "yearly", "0.5"], ["/disclosure", "yearly", "0.5"], ["/privacy", "yearly", "0.4"], ["/terms", "yearly", "0.4"],
 ];
-const uniqueUrls = [...new Map(urls.map(item => [item[0], item])).values()];\nfs.writeFileSync(path.join(ROOT, "sitemap.xml"), `<?xml version="1.0" encoding="UTF-8"?>
+const uniqueUrls = [...new Map(urls.map(item => [item[0], item])).values()];
+fs.writeFileSync(path.join(ROOT, "sitemap.xml"), `<?xml version="1.0" encoding="UTF-8"?>
 <urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">
 ${uniqueUrls.map(([loc, freq, priority]) => `  <url><loc>${SITE}${loc}</loc><lastmod>${TODAY}</lastmod><changefreq>${freq}</changefreq><priority>${priority}</priority></url>`).join("\n")}
 </urlset>
