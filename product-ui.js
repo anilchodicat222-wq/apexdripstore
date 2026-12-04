@@ -229,11 +229,32 @@
     return unique.length ? '<div class="strip-track">' + tiles + tiles + "</div>" : "";
   }
   function loadLiveCatalog(fallback) {
-    // Public, read-only. The owner publishes catalog changes from /admin/.
+    // Keep the GitHub catalog as the complete baseline. The public API may contain
+    // only records previously published from /admin/, so it must not replace
+    // newer static products that have not been copied into that database.
+    var base = Array.isArray(fallback) ? fallback.slice() : [];
     return fetch("/api/products", { headers: { accept: "application/json" } })
       .then(function (response) { return response.ok ? response.json() : null; })
-      .then(function (data) { return data && Array.isArray(data.products) && data.products.length ? data.products : fallback; })
-      .catch(function () { return fallback; });
+      .then(function (data) {
+        if (!data || !Array.isArray(data.products) || !data.products.length) return base;
+        var byId = Object.create(null);
+        base.forEach(function (product) { if (product && product.id) byId[product.id] = product; });
+        data.products.forEach(function (product) { if (product && product.id) byId[product.id] = Object.assign({}, byId[product.id] || {}, product); });
+        var merged = [];
+        var seen = Object.create(null);
+        base.forEach(function (product) {
+          if (!product || !product.id || seen[product.id]) return;
+          merged.push(byId[product.id]);
+          seen[product.id] = true;
+        });
+        data.products.forEach(function (product) {
+          if (!product || !product.id || seen[product.id]) return;
+          merged.push(byId[product.id]);
+          seen[product.id] = true;
+        });
+        return merged;
+      })
+      .catch(function () { return base; });
   }
 
   root.ApexUI = {
