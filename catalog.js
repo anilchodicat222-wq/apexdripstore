@@ -1427,7 +1427,7 @@
       "category": "Gaming",
       "type": "Gaming Laptops",
       "badge": "TUF TOUGH",
-      "description": "A 16-inch gaming laptop with up to AMD Ryzen 7 260, NVIDIA GeForce RTX 5070, a 2.5K 165Hz display, a 90Wh battery and MIL-STD durability.",
+      "description": "A 16-inch gaming laptop family with multiple 2025 configurations. India SKUs vary: Ryzen 7 260 models may pair with RTX 5050 or RTX 5060 graphics, while the RTX 5070 option is listed with a Ryzen 9 8940HX. Confirm the exact model number, display and GPU power limit before buying.",
       "image": "assets/shop-asus-tuf-a16.webp",
       "affiliateUrl": "https://tjzuh.com/g/9d2vnaf4jqeed0414bd003be1d2ce2/",
       "featured": true,
