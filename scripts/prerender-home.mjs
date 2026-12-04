@@ -35,7 +35,7 @@ export async function prerenderHome(html) {
     "region-grid": regionList.slice(0, REGION_COUNT).map(product => UI.productCard(product)).join(""),
     deals: UI.featuredDeals(products, 3).map(UI.dealRow).join(""),
     departments: UI.departmentCards(products),
-    "results-count": `${catalogList.length} USA &amp; UK finds`,
+    "results-count": `${catalogList.length} USA &amp; UK listings · ${products.length} total across all regions`,
     catalog: catalogList.slice(0, CATALOG_COUNT).map(product => UI.productCard(product)).join(""),
   };
   for (const [name, content] of Object.entries(sections)) {
