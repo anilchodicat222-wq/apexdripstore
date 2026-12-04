@@ -187,6 +187,9 @@ for (const guide of guides) {
     ${DISCLOSURE}
     <div class="article-body">
 ${renderGuideBody(guide)}
+<h2 id="evidence-and-benchmarks">Evidence, benchmarks and configuration limits</h2>
+<p>Specifications in this guide should be checked against the exact manufacturer model number and regional retailer configuration. We do not treat a product-family name as proof that two systems share the same CPU, GPU, display, memory or cooling. Where benchmark evidence is discussed, it must come from a published test with an identifiable model and configuration; results from a different GPU power limit, chassis, firmware, driver or test method are not presented as a like-for-like result. APEXDRIP does not invent benchmark scores or imply that third-party tests were performed by our editors.</p>
+<p>For independent testing context, consult <a href="https://www.notebookcheck.net/" target="_blank" rel="noopener">Notebookcheck</a>, <a href="https://www.rtings.com/" target="_blank" rel="noopener">RTINGS</a> and <a href="https://www.tomshardware.com/" target="_blank" rel="noopener">Tom's Hardware</a>; compare their exact tested SKU and methodology before applying results to a retailer listing. Our product tables and advantages/disadvantages explain the configuration-specific trade-offs we can substantiate from the cited specifications.</p>
 <h2 id="how-we-choose">How we choose products</h2>
 <p>We shortlist products from established brands with official stores in each region, compare published specifications and the features that matter for each use case, and only list prices we've checked on the retailer's own site, with the date shown. Prices and stock change, so always confirm the final price, delivery and warranty at checkout. Spotted something out of date? <a href="/contact">Tell us</a>.</p>
 <h2 id="keep-exploring">Keep exploring</h2>
