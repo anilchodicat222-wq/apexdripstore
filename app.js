@@ -348,7 +348,7 @@ cycleSlides($(".hero-slides"), index => { $("#heroCount").textContent = String(i
 renderProducts();
 route();
 window.addEventListener("hashchange", () => route(true));
-UI.loadLiveCatalog(null).then(live => {
+UI.loadLiveCatalog(products).then(live => {
   if (!live) return;
   products = live;
   renderProducts();
