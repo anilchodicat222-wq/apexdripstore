@@ -71,21 +71,66 @@
       "url": "https://razer.a9yw.net/5kvz02",
       "tag": "Gaming peripherals",
       "affiliateLinks": [
-        {"label": "Razer Store", "url": "https://razer.a9yw.net/5kvz02"},
-        {"label": "DeathAdder V3 Pro", "url": "https://razer.a9yw.net/4avM5n"},
-        {"label": "BlackWidow V4 Pro", "url": "https://razer.a9yw.net/aNMDkR"},
-        {"label": "Wolverine V3 Pro", "url": "https://razer.a9yw.net/E0MAj2"},
-        {"label": "Kraken V4 X", "url": "https://razer.a9yw.net/KBMELa"},
-        {"label": "Razer Product Link 6", "url": "https://razer.a9yw.net/B5vojB"},
-        {"label": "Razer Product Link 7", "url": "https://razer.a9yw.net/2Rv9O0"},
-        {"label": "Razer Product Link 8", "url": "https://razer.a9yw.net/dyMjxW"},
-        {"label": "Raiju V3 Pro Signature Edition", "url": "https://razer.a9yw.net/PzMNeR"},
-        {"label": "Kitsune Ryu Edition", "url": "https://razer.a9yw.net/1GvQXz"},
-        {"label": "Wolverine V4 Pro", "url": "https://razer.a9yw.net/bkM96M"},
-        {"label": "Wolverine V3 Pro 8K PC", "url": "https://razer.a9yw.net/dyMj22"},
-        {"label": "Naga V3 Pro", "url": "https://razer.a9yw.net/gRxkMX"},
-        {"label": "BlackShark V3 Pro", "url": "https://razer.a9yw.net/zzo9ZG"},
-        {"label": "Basilisk V4 Pro", "url": "https://razer.a9yw.net/bkM94M"}
+        {
+          "label": "Razer Store",
+          "url": "https://razer.a9yw.net/5kvz02"
+        },
+        {
+          "label": "DeathAdder V3 Pro",
+          "url": "https://razer.a9yw.net/4avM5n"
+        },
+        {
+          "label": "BlackWidow V4 Pro",
+          "url": "https://razer.a9yw.net/aNMDkR"
+        },
+        {
+          "label": "Wolverine V3 Pro",
+          "url": "https://razer.a9yw.net/E0MAj2"
+        },
+        {
+          "label": "Kraken V4 X",
+          "url": "https://razer.a9yw.net/KBMELa"
+        },
+        {
+          "label": "Razer Product Link 6",
+          "url": "https://razer.a9yw.net/B5vojB"
+        },
+        {
+          "label": "Razer Product Link 7",
+          "url": "https://razer.a9yw.net/2Rv9O0"
+        },
+        {
+          "label": "Razer Product Link 8",
+          "url": "https://razer.a9yw.net/dyMjxW"
+        },
+        {
+          "label": "Raiju V3 Pro Signature Edition",
+          "url": "https://razer.a9yw.net/PzMNeR"
+        },
+        {
+          "label": "Kitsune Ryu Edition",
+          "url": "https://razer.a9yw.net/1GvQXz"
+        },
+        {
+          "label": "Wolverine V4 Pro",
+          "url": "https://razer.a9yw.net/bkM96M"
+        },
+        {
+          "label": "Wolverine V3 Pro 8K PC",
+          "url": "https://razer.a9yw.net/dyMj22"
+        },
+        {
+          "label": "Naga V3 Pro",
+          "url": "https://razer.a9yw.net/gRxkMX"
+        },
+        {
+          "label": "BlackShark V3 Pro",
+          "url": "https://razer.a9yw.net/zzo9ZG"
+        },
+        {
+          "label": "Basilisk V4 Pro",
+          "url": "https://razer.a9yw.net/bkM94M"
+        }
       ]
     },
     {
@@ -4638,35 +4683,39 @@
       "category": "Gaming",
       "type": "Gaming PCs",
       "badge": "CORSAIR UK",
-      "description": "CORSAIR ONE i600 Gaming PC — Wood Dark. View specifications, availability and current options on the Corsair UK store.",
+      "description": "CORSAIR ONE i600 Wood Dark: Intel Core Ultra 7 270K, GeForce RTX 5070, 32GB DDR5-6000 and 1TB NVMe SSD. UK store price checked 4 December 2026.",
       "image": "https://assets.corsair.com/image/upload/c_limit,f_auto,q_85,w_1600,h_1600/products/Corsair-One/i600/CS-9020066/i600-wddrk_11.webp",
       "affiliateUrl": "https://ntzgd.com/g/hpl2levo9f535be7425145cfa0a3aa/?ulp=https%3A%2F%2Fwww.corsair.com%2Fuk%2Fen%2Fp%2Fgaming-computers%2Fcs-9020066-pe%2Fcorsair-one-i600-pc-wood-dark-intel-core-ultra-7-270k-geforce-rtx-5070-32gb-ddr5-1tb-m-2-ssd-win11-home-pe-cs-9020066-pe",
       "featured": false,
       "region": "UK",
       "currency": "GBP",
-      "price": null,
+      "price": 2599.99,
       "also": [],
       "linkType": "affiliate",
-      "shipping": "Corsair UK store. Confirm product availability, delivery options and shipping costs at checkout."
+      "shipping": "Corsair UK store. Confirm product availability, delivery options and shipping costs at checkout.",
+      "priceCheckedOn": "2026-12-04",
+      "priceFrom": false
     },
     {
       "id": "corsair-one-a600-metal-dark",
-      "name": "CORSAIR ONE A600 Gaming PC — Metal Dark",
+      "name": "CORSAIR ONE a600 Gaming PC — Wood Dark",
       "brand": "Corsair",
       "retailer": "Corsair UK",
       "category": "Gaming",
       "type": "Gaming PCs",
       "badge": "CORSAIR UK",
-      "description": "CORSAIR ONE A600 Gaming PC — Metal Dark. View specifications, availability and current options on the Corsair UK store.",
-      "image": "https://assets.corsair.com/image/upload/c_limit,f_auto,q_85,w_1600,h_1600/products/Corsair-One/a600/gallery/metal-dark/c1_a600_metaldark_11.webp",
+      "description": "CORSAIR ONE a600 Wood Dark: AMD Ryzen 7 9800X3D, GeForce RTX 5080, 32GB DDR5-6000 and 2TB NVMe SSD. UK store price checked 4 December 2026.",
+      "image": "https://assets.corsair.com/image/upload/c_limit,f_auto,q_85,w_1600,h_1600/products/Corsair-One/a600/gallery/wood-dark/c1_a600_wooddark_01.webp",
       "affiliateUrl": "https://ntzgd.com/g/hpl2levo9f535be7425145cfa0a3aa/?ulp=https%3A%2F%2Fwww.corsair.com%2Fuk%2Fen%2Fp%2Fgaming-computers%2Fcs-9020069-pe%2Fcorsair-one-a600-pc-metal-dark-liquid-cooled-amd-ryzen-7-9800x3d-geforce-rtx-5080-32gb-ddr5-2tb-m2-ssd-win11-home-pe-cs-9020069-pe",
       "featured": false,
       "region": "UK",
       "currency": "GBP",
-      "price": null,
+      "price": 4299.99,
       "also": [],
       "linkType": "affiliate",
-      "shipping": "Corsair UK store. Confirm product availability, delivery options and shipping costs at checkout."
+      "shipping": "Corsair UK store. Confirm product availability, delivery options and shipping costs at checkout.",
+      "priceCheckedOn": "2026-12-04",
+      "priceFrom": false
     },
     {
       "id": "corsair-xeneon-edge-smoke",
@@ -4929,8 +4978,7 @@
       "also": [],
       "linkType": "affiliate",
       "shipping": "Global or regional store. Availability, currency, duties and shipping depend on your country."
-    }
-    ,
+    },
     {
       "id": "razer-naga-v3-pro",
       "name": "Razer Naga V3 Pro",
@@ -4996,9 +5044,51 @@
       ],
       "linkType": "affiliate",
       "shipping": "Global or regional store. Availability, currency, duties and shipping depend on your country."
+    },
+    {
+      "id": "corsair-us-one-i600-wood-dark",
+      "name": "CORSAIR ONE i600 Gaming PC — Wood Dark (USA)",
+      "brand": "Corsair",
+      "retailer": "Corsair US",
+      "category": "Gaming",
+      "type": "Gaming PCs",
+      "badge": "CORSAIR USA",
+      "description": "CORSAIR ONE i600 Wood Dark: Intel Core Ultra 7 270K, GeForce RTX 5070, 32GB DDR5-6000 and 1TB NVMe SSD. US store price checked 4 December 2026.",
+      "image": "https://assets.corsair.com/image/upload/c_limit,f_auto,q_85,w_1600,h_1600/products/Corsair-One/i600/CS-9020066/i600-wddrk_11.webp",
+      "affiliateUrl": "https://ntzgd.com/g/hpl2levo9f20f57aac0a45cfa0a3aa/?ulp=https%3A%2F%2Fwww.corsair.com%2Fus%2Fen%2Fp%2Fgaming-computers%2Fcs-9020066-na%2Fcorsair-one-i600-pc-wood-dark-intel-core-ultra-7-270k-geforce-rtx-5070-32gb-ddr5-1tb-m-2-ssd-win11-home-cs-9020066-na",
+      "featured": true,
+      "region": "USA",
+      "currency": "USD",
+      "price": 2899.99,
+      "priceCheckedOn": "2026-12-04",
+      "priceFrom": false,
+      "also": [],
+      "linkType": "affiliate",
+      "shipping": "Corsair US store. Confirm final price, stock, sales tax and delivery at checkout."
+    },
+    {
+      "id": "corsair-us-one-a600-wood-dark",
+      "name": "CORSAIR ONE a600 Gaming PC — Wood Dark (USA)",
+      "brand": "Corsair",
+      "retailer": "Corsair US",
+      "category": "Gaming",
+      "type": "Gaming PCs",
+      "badge": "CORSAIR USA",
+      "description": "CORSAIR ONE a600 Wood Dark: AMD Ryzen 9 9900X3D, GeForce RTX 5080, 32GB DDR5-6000 and 2TB NVMe SSD. US store price checked 4 December 2026.",
+      "image": "https://assets.corsair.com/image/upload/c_limit,f_auto,q_85,w_1600,h_1600/products/Corsair-One/a600/gallery/wood-dark/c1_a600_wooddark_01.webp",
+      "affiliateUrl": "https://ntzgd.com/g/hpl2levo9f20f57aac0a45cfa0a3aa/?ulp=https%3A%2F%2Fwww.corsair.com%2Fus%2Fen%2Fp%2Fgaming-computers%2Fcs-9020071-na%2Fcorsair-one-a600-pc-wood-dark-liquid-cooled-amd-ryzen-9-9900x3d-geforce-rtx-5080-32gb-ddr5-2tb-m-2-ssd-win11-pro-cs-9020071-na",
+      "featured": true,
+      "region": "USA",
+      "currency": "USD",
+      "price": 4499.99,
+      "priceCheckedOn": "2026-12-04",
+      "priceFrom": false,
+      "also": [],
+      "linkType": "affiliate",
+      "shipping": "Corsair US store. Confirm final price, stock, sales tax and delivery at checkout."
     }
   ]
-}
+};
   root.APEX_CATALOG = catalog;
   if (typeof module !== "undefined") module.exports = catalog;
 })(typeof window !== "undefined" ? window : globalThis);
