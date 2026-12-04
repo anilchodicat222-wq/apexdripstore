@@ -2490,10 +2490,10 @@
       "affiliateUrl": "https://www.logitechg.com/en-gb/shop/p/g915-x-wireless-mechanical-gaming-keyboard",
       "region": "UK",
       "currency": "GBP",
-      "price": 159.99,
+      "price": null,
       "priceFrom": true,
       "shipping": "UK store (logitechg.com/en-gb). Delivery to UK addresses; options are shown at checkout.",
-      "priceCheckedOn": "2026-11-25",
+      "priceCheckedOn": null,
       "linkType": "retailer"
     },
     {
@@ -2557,10 +2557,10 @@
       "affiliateUrl": "https://www.lenovo.com/cl/es/p/notebooks/legion-laptops/serie-5/lenovo-legion-5-gen-10-15-inch-amd/83f1004fcl",
       "region": "Chile",
       "currency": "CLP",
-      "price": 2299992,
+      "price": null,
       "priceFrom": false,
       "shipping": "Lenovo Chile online store. Delivery within Chile; payment and instalment options are shown at checkout.",
-      "priceCheckedOn": "2026-11-25",
+      "priceCheckedOn": null,
       "linkType": "retailer"
     },
     {
