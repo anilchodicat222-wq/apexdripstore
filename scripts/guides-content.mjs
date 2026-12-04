@@ -364,7 +364,6 @@ export const guides = [
 </ul>
 <p>Browse our <a href="/guides/gaming-setup-essentials/">gaming setup guide</a> for advice on desk height, monitor position and cable management. A well-matched chair is only one part of a comfortable workspace.</p>`
   },
-,
   {
     "slug": "build-your-first-gaming-pc",
     "title": "How to Build a Gaming PC: Parts, Compatibility & Setup",
