@@ -17,6 +17,12 @@ const orderedRegions = regions.slice().sort((a, b) => REGION_PRIORITY.indexOf(a.
 const byId = Object.fromEntries(products.map(product => [product.id, product]));
 const esc = UI.escapeHtml;
 const TODAY = catalog.updated;
+const EDITORIAL_AUTHOR = {
+  "@type": "Organization",
+  "@id": `${SITE}/about#editorial-team`,
+  name: "APEXDRIP Editorial Team",
+  url: `${SITE}/about#editorial-team`
+};
 const written = [];
 
 function write(relative, html) {
@@ -177,7 +183,7 @@ for (const guide of guides) {
   const pickedIds = [...guide.body.matchAll(/\{\{(?:pick|grid|table):([^}|]+)/g)].flatMap(match => match[1].split(",")).map(id => id.trim());
   const body = `${banner({ crumbs, eyebrow: `<svg class="icon"><use href="#i-book"/></svg> BUYING GUIDE / ${guide.kicker}`, titleHtml: guideTitle(guide.title), images: [guide.hero, "assets/gaming-setup.webp", "assets/keyboard.webp"] })}
   <article class="wrap article">
-    <p class="article-meta"><span>By the APEXDRIP editors</span><span>Updated ${esc(UI.formatDate(TODAY))}</span><span>${esc(guide.reading)}</span></p>
+    <p class="article-meta"><span>By <a href="/about#editorial-team">APEXDRIP Editorial Team</a></span><span>Updated ${esc(UI.formatDate(TODAY))}</span><span>${esc(guide.reading)}</span></p>
     ${DISCLOSURE}
     <div class="article-body">
 ${renderGuideBody(guide)}
@@ -190,7 +196,7 @@ ${renderGuideBody(guide)}
   write(`guides/${guide.slug}/index.html`, layout({
     title: guide.metaTitle, description: guide.description, canonical, image: `/${guide.hero}`, type: "article", active: "guides", body,
     jsonLd: [
-      { "@type": "Article", headline: guide.title, description: guide.description, image: `${SITE}/${guide.hero}`, datePublished: TODAY, dateModified: TODAY, author: { "@type": "Organization", name: "APEXDRIP" }, publisher: { "@type": "Organization", name: "APEXDRIP", logo: { "@type": "ImageObject", url: `${SITE}/assets/logo.webp` } }, mainEntityOfPage: `${SITE}${canonical}` },
+      { "@type": "Article", headline: guide.title, description: guide.description, image: `${SITE}/${guide.hero}`, datePublished: TODAY, dateModified: TODAY, author: EDITORIAL_AUTHOR, publisher: { "@type": "Organization", name: "APEXDRIP", logo: { "@type": "ImageObject", url: `${SITE}/assets/logo.webp` } }, mainEntityOfPage: `${SITE}${canonical}` },
       breadcrumbLd(crumbs),
       { "@type": "ItemList", name: `${guide.title}: products mentioned`, itemListElement: [...new Set(pickedIds)].map((id, index) => ({ "@type": "ListItem", position: index + 1, name: byId[id].name, url: byId[id].affiliateUrl })) },
     ],
@@ -395,7 +401,7 @@ infoPage({
   title: "About APEXDRIP | Independent Gaming & Tech Product Discovery", description: "APEXDRIP is an independent product discovery site for gaming gear, tech, audio and creator gadgets, with region-specific offers for India, the USA, the UK, Chile and worldwide.",
   eyebrow: "WHO WE ARE", titleHtml: "ABOUT <em>APEXDRIP.</em>", images: ["assets/gaming-setup.webp", "assets/keyboard.webp", "assets/creator-gear.webp", "assets/streetwear.webp"],
   content: `${UPDATED}
-<p><strong>APEXDRIP helps gamers, creators and tech fans find their next upgrade.</strong> We collect gaming gear, computer accessories, audio, creator gadgets, software and lifestyle finds from established brands in one place, and point you to the official store for your country.</p>
+<section id="editorial-team"><h2>Editorial team and author profile</h2><p><strong>APEXDRIP Editorial Team</strong> researches product specifications, regional retailer listings, warranty terms and independent testing references. Our articles distinguish research-based comparisons from hands-on testing; we do not claim lab results or personal testing unless a page explicitly documents it. Read our <a href="/review-methodology/">review methodology</a> for sourcing, comparison and correction standards.</p></section>\n<p><strong>APEXDRIP helps gamers, creators and tech fans find their next upgrade.</strong> We collect gaming gear, computer accessories, audio, creator gadgets, software and lifestyle finds from established brands in one place, and point you to the official store for your country.</p>
 <h2>What makes us different</h2>
 <ul>
 <li><strong>Organised by region.</strong> Every product shows the country and currency of the store that sells it, with dedicated pages for <a href="/regions/india/">India</a>, the <a href="/regions/usa/">USA</a>, the <a href="/regions/uk/">UK</a>, <a href="/regions/chile/">Chile</a> and <a href="/regions/international/">international stores</a>.</li>
@@ -437,16 +443,24 @@ infoPage({
 }
 
 /* ---------------- sitemap.xml & robots.txt ---------------- */
+// Discover published standalone review pages from the output tree. This prevents
+// newly added review folders from being silently omitted from the sitemap.
+const reviewRoot = path.join(ROOT, "reviews");
+const discoveredReviewUrls = fs.existsSync(reviewRoot)
+  ? fs.readdirSync(reviewRoot, { withFileTypes: true })
+      .filter(entry => entry.isDirectory() && fs.existsSync(path.join(reviewRoot, entry.name, "index.html")))
+      .map(entry => [`/reviews/${entry.name}/`, "monthly", "0.8"])
+  : [];
 const urls = [
   ["/", "daily", "1.0"],
   ["/regions/", "weekly", "0.9"], ...orderedRegions.map(region => [`/regions/${region.key}/`, "weekly", "0.8"]),
   ["/guides/", "weekly", "0.9"], ...guides.map(guide => [`/guides/${guide.slug}/`, "monthly", "0.8"]),
-  ["/reviews/", "weekly", "0.9"], ["/reviews/lenovo-legion-vs-loq-usa-uk-2026/", "monthly", "0.8"], ["/reviews/corsair-one-i600-vs-a600-usa-uk-2026/", "monthly", "0.8"], ["/reviews/gaming-laptop-buying-guide-usa-uk-2026/", "monthly", "0.8"],
+  ["/reviews/", "weekly", "0.9"], ...discoveredReviewUrls,
   ["/review-methodology/", "yearly", "0.7"], ["/about", "yearly", "0.5"], ["/contact", "yearly", "0.5"], ["/disclosure", "yearly", "0.5"], ["/privacy", "yearly", "0.4"], ["/terms", "yearly", "0.4"],
 ];
-fs.writeFileSync(path.join(ROOT, "sitemap.xml"), `<?xml version="1.0" encoding="UTF-8"?>
+const uniqueUrls = [...new Map(urls.map(item => [item[0], item])).values()];\nfs.writeFileSync(path.join(ROOT, "sitemap.xml"), `<?xml version="1.0" encoding="UTF-8"?>
 <urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">
-${urls.map(([loc, freq, priority]) => `  <url><loc>${SITE}${loc}</loc><lastmod>${TODAY}</lastmod><changefreq>${freq}</changefreq><priority>${priority}</priority></url>`).join("\n")}
+${uniqueUrls.map(([loc, freq, priority]) => `  <url><loc>${SITE}${loc}</loc><lastmod>${TODAY}</lastmod><changefreq>${freq}</changefreq><priority>${priority}</priority></url>`).join("\n")}
 </urlset>
 `);
 fs.writeFileSync(path.join(ROOT, "robots.txt"), `User-agent: *
@@ -457,4 +471,4 @@ Disallow: /downloads/
 
 Sitemap: ${SITE}/sitemap.xml
 `);
-console.log(`Wrote ${written.length} pages + sitemap.xml + robots.txt`);
+console.log(`Wrote ${written.length} pages + sitemap.xml (${uniqueUrls.length} URLs) + robots.txt`);
