@@ -62,8 +62,8 @@ const FOOTER = `<footer class="footer wrap">
       <nav class="footer-cols" aria-label="Footer">
         <div class="footer-links"><strong>Shop</strong><a href="/#gaming">Gaming</a><a href="/#technology">Technology</a><a href="/#audio">Audio accessories</a><a href="/#accessories">Computer accessories</a><a href="/#creator">Creator gadgets</a><a href="/#lifestyle">Lifestyle</a><a href="/#deals">Best deals</a><a href="/#discover">All products</a></div>
         <div class="footer-links"><strong>Regions</strong>${orderedRegions.map(region => `<a href="/regions/${region.key}/">${esc(region.name)}${region.currency ? ` (${region.currency})` : ""}</a>`).join("")}</div>
-        <div class="footer-links"><strong>Guides</strong><a href="/guides/best-budget-mechanical-keyboards/">Budget keyboards</a><a href="/guides/best-gaming-mice-competitive/">Competitive mice</a><a href="/guides/top-creator-desk-gadgets/">Creator gadgets</a><a href="/guides/best-gaming-headsets/">Gaming headsets</a><a href="/guides/gaming-setup-essentials/">Setup essentials</a></div>
-        <div class="footer-links"><strong>Company</strong><a href="/about">About us</a><a href="/contact">Contact us</a><a href="/disclosure">Affiliate disclosure</a><a href="/privacy">Privacy policy</a><a href="/terms">Terms of use</a></div>
+        <div class="footer-links"><strong>Guides</strong><a href="/guides/best-budget-mechanical-keyboards/">Budget keyboards</a><a href="/guides/best-gaming-mice-competitive/">Competitive mice</a><a href="/guides/top-creator-desk-gadgets/">Creator gadgets</a><a href="/guides/best-gaming-headsets/">Gaming headsets</a><a href="/guides/gaming-setup-essentials/">Setup essentials</a><a href="/guides/build-your-first-gaming-pc/">Build a gaming PC</a><a href="/guides/gaming-laptops-comparison/">Laptop comparisons</a><a href="/guides/best-gaming-accessories/">PC accessories</a><a href="/guides/best-gaming-monitors/">Gaming monitors</a><a href="/guides/gaming-pc-vs-gaming-laptop/">PC vs laptop</a><a href="/guides/gaming-mouse-comparison/">Mouse comparison</a><a href="/guides/asus-tuf-a16-buying-review/">ASUS TUF A16 review</a><a href="/guides/asus-tuf-t500-buying-review/">ASUS TUF T500 review</a></div>
+        <div class="footer-links"><strong>Company</strong><a href="/review-methodology/">Review methodology</a><a href="/about">About us</a><a href="/contact">Contact us</a><a href="/disclosure">Affiliate disclosure</a><a href="/privacy">Privacy policy</a><a href="/terms">Terms of use</a></div>
       </nav>
     </div>
     <div class="footer-bottom"><span>© <span id="year">2026</span> APEXDRIP</span><p>APEXDRIP may earn a commission when you buy through qualifying links, at no extra cost to you.</p></div>
@@ -197,13 +197,14 @@ ${renderGuideBody(guide)}
 }
 {
   const crumbs = [["/", "The Hub"], [null, "Buying Guides"]];
-  const body = `${banner({ crumbs, eyebrow: '<svg class="icon"><use href="#i-book"/></svg> BUY SMARTER', titleHtml: "BUYING <em>GUIDES.</em>", intro: "Original, practical advice on gaming keyboards, mice, headsets, creator gadgets and desk setups, with picks from our catalog and clear regional pricing.", images: ["assets/gaming-setup.webp", "assets/keyboard.webp", "assets/headphones.webp", "assets/creator-gear.webp"] })}
+  const body = `${banner({ crumbs, eyebrow: '<svg class="icon"><use href="#i-book"/></svg> BUY SMARTER', titleHtml: "BUYING <em>GUIDES.</em>", intro: "Practical PC-building advice, product comparisons and buying guides for gaming laptops, monitors, keyboards, mice, headsets and creator gadgets, with clear regional shopping information.", images: ["assets/gaming-setup.webp", "assets/keyboard.webp", "assets/headphones.webp", "assets/creator-gear.webp"] })}
   <section class="section wrap" aria-labelledby="guides-list">
     <h2 id="guides-list" class="visually-hidden">All guides</h2>
     <div class="guide-grid">${guides.map(guide => `<a class="guide-card" href="/guides/${guide.slug}/"><img src="/${guide.hero}" alt="${esc(guide.heroAlt)}" width="820" height="500" loading="lazy" decoding="async"><span class="guide-kicker">${esc(guide.kicker)} · ${esc(guide.reading.toUpperCase())}</span><h3>${esc(guide.title)}</h3><p>${esc(guide.description)}</p></a>`).join("")}</div>
+    <p>Read our <a href="/review-methodology/">product review and comparison methodology</a> to understand how we research specifications, distinguish hands-on tests from research-based analysis and handle affiliate links.</p>
     <p class="brand-note">Our guides contain affiliate links. APEXDRIP may earn a commission on qualifying purchases at no extra cost to you. <a href="/disclosure">Learn more</a>.</p>
   </section>`;
-  write("guides/index.html", layout({ title: "Buying Guides: Gaming Gear, Audio & Creator Tech | APEXDRIP", description: "APEXDRIP buying guides for budget mechanical keyboards, competitive gaming mice, gaming headsets, creator desk gadgets and gaming setup essentials.", canonical: "/guides/", active: "guides", body, jsonLd: [breadcrumbLd(crumbs), { "@type": "CollectionPage", name: "APEXDRIP Buying Guides", url: `${SITE}/guides/` }] }));
+  write("guides/index.html", layout({ title: "Buying Guides: Gaming Gear, Audio & Creator Tech | APEXDRIP", description: "APEXDRIP buying guides, product comparisons and practical advice for building gaming PCs, choosing laptops, monitors, keyboards, mice, headsets and creator accessories.", canonical: "/guides/", active: "guides", body, jsonLd: [breadcrumbLd(crumbs), { "@type": "CollectionPage", name: "APEXDRIP Buying Guides", url: `${SITE}/guides/` }] }));
 }
 
 /* ---------------- Regions ---------------- */
@@ -362,6 +363,32 @@ infoPage({
 <p><a class="btn btn-primary" href="/">BACK TO THE HUB ↗</a></p>`,
 });
 infoPage({
+  file: "review-methodology/index.html", canonical: "/review-methodology/", crumb: "Review Methodology",
+  title: "How APEXDRIP Reviews and Compares Products | APEXDRIP", description: "Learn how APEXDRIP researches products, compares specifications, labels hands-on tests, handles affiliate links and checks prices and regional availability.",
+  eyebrow: "EDITORIAL POLICY", titleHtml: "HOW WE <em>REVIEW.</em>", images: ["assets/gaming-setup.webp", "assets/laptop.webp", "assets/keyboard.webp", "assets/creator-gear.webp"],
+  content: `${UPDATED}
+<p>A product recommendation should explain why a product suits a particular buyer, what its limitations are and what evidence supports the comparison. This page explains how APEXDRIP selects products and how to read our guides and buying reviews.</p>
+<h2>Sources we use</h2>
+<p>We start with the exact manufacturer product page, technical specifications, manuals and support information. We also review retailer listings for the model number, regional configuration, availability, warranty and delivery details. For performance-sensitive comparisons, we look for independent specialist reviews that publish their testing method and results. We aim to link to primary sources when a specification could materially affect a purchase.</p>
+<h2>Research-based analysis vs hands-on testing</h2>
+<p>Not every product on APEXDRIP has been physically tested by our editors. A guide labelled specification-based or research-based uses publicly available manufacturer and retailer information, plus comparison research. It must not be read as a personal-use review or lab benchmark.</p>
+<p>When we publish a genuine hands-on test, the page should say which sample was tested, how long it was used, what tasks or measurements were performed and any limitations. We will not invent benchmark scores, battery results, thermal measurements, personal experience or original product photographs.</p>
+<h2>How we compare products</h2>
+<p>We compare products by the features that affect the buyer's use case, not by marketing language alone. For laptops this can include exact CPU/GPU configuration, GPU power limit, screen, memory, storage, cooling, ports and warranty. For mice it can include dimensions, shape, weight, sensor behaviour and wireless support. For monitors it can include resolution, refresh rate, response behaviour, colour, HDR, adaptive sync and connectivity.</p>
+<p>We avoid declaring one product best for everyone when the right choice depends on hand size, workload, budget, country or other preferences. Where evidence is incomplete, we say what still needs checking.</p>
+<h2>Affiliate links do not decide our conclusions</h2>
+<p>Some links may earn APEXDRIP a commission if a reader makes a qualifying purchase, at no extra cost to the reader. Some retailer links may be direct links while an affiliate programme is pending. We aim to identify affiliate relationships clearly and keep the full <a href="/disclosure">affiliate disclosure</a> available.</p>
+<p>Commission rates, campaign participation or retailer relationships should not determine whether a product is described as suitable. We may include alternatives and explain drawbacks even when a product has an affiliate link.</p>
+<h2>Prices, availability and regional differences</h2>
+<p>Prices and stock can change quickly. APEXDRIP does not convert one country's price into another country's currency and present it as a local offer. Where a current price has not been checked, the page should direct readers to the retailer for the latest amount rather than inventing a price. Shipping, tax, duties, return rights, warranty and keyboard layout can vary between India, the USA, the UK and international stores.</p>
+<p>Product families often contain multiple SKUs. A laptop model name may cover different CPUs, GPUs, screens and memory. Always compare the full model number and the retailer's checkout configuration with the manufacturer's specification page.</p>
+<h2>Updates and corrections</h2>
+<p>We update pages when a material specification, model, regional listing or buying recommendation changes. A date should reflect a substantive review of the page, not a cosmetic change. If you spot an incorrect specification, broken product link or misleading regional detail, contact us through the <a href="/contact">Contact page</a> and include the page URL and the source that supports the correction.</p>
+<h2>What readers should do before buying</h2>
+<ul><li>Confirm the exact model number and configuration with the manufacturer.</li><li>Compare independent tests when performance, thermals, noise or battery life are important.</li><li>Check the local retailer's final price, shipping, tax, return policy and warranty.</li><li>Make sure the product fits your own workload, desk, hand size, country and budget.</li><li>Do not rely on a single headline specification or a generic product-family name.</li></ul>
+<p class="brand-note">Our goal is to help readers make informed decisions. We welcome corrections and will distinguish research-based buying analysis from genuine hands-on testing.</p>`,
+});
+infoPage({
   file: "about.html", canonical: "/about", crumb: "About Us",
   title: "About APEXDRIP | Independent Gaming & Tech Product Discovery", description: "APEXDRIP is an independent product discovery site for gaming gear, tech, audio and creator gadgets, with region-specific offers for India, the USA, the UK, Chile and worldwide.",
   eyebrow: "WHO WE ARE", titleHtml: "ABOUT <em>APEXDRIP.</em>", images: ["assets/gaming-setup.webp", "assets/keyboard.webp", "assets/creator-gear.webp", "assets/streetwear.webp"],
@@ -412,7 +439,7 @@ const urls = [
   ["/", "daily", "1.0"],
   ["/regions/", "weekly", "0.9"], ...orderedRegions.map(region => [`/regions/${region.key}/`, "weekly", "0.8"]),
   ["/guides/", "weekly", "0.9"], ...guides.map(guide => [`/guides/${guide.slug}/`, "monthly", "0.8"]),
-  ["/about", "yearly", "0.5"], ["/contact", "yearly", "0.5"], ["/disclosure", "yearly", "0.5"], ["/privacy", "yearly", "0.4"], ["/terms", "yearly", "0.4"],
+  ["/review-methodology/", "yearly", "0.7"], ["/about", "yearly", "0.5"], ["/contact", "yearly", "0.5"], ["/disclosure", "yearly", "0.5"], ["/privacy", "yearly", "0.4"], ["/terms", "yearly", "0.4"],
 ];
 fs.writeFileSync(path.join(ROOT, "sitemap.xml"), `<?xml version="1.0" encoding="UTF-8"?>
 <urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">
