@@ -258,4 +258,110 @@ export const guides = [
 <li><strong>Buy within your region.</strong> Local stores make warranty claims and returns much easier. Every APEXDRIP card shows the store's country and currency, and the <a href="/regions/">regional pages</a> collect offers for India, the USA, the UK, Chile and international stores.</li>
 </ol>`,
   },
+
+  {
+    slug: "how-to-choose-gaming-laptop",
+    title: "How to Choose a Gaming Laptop",
+    metaTitle: "How to Choose a Gaming Laptop: GPU, Display & Cooling Guide | APEXDRIP",
+    description: "A practical gaming laptop buying guide covering graphics, processor balance, display, cooling, memory, storage, ports, warranty and regional configurations, with Lenovo examples.",
+    kicker: "LAPTOPS",
+    hero: "assets/laptop.webp",
+    heroAlt: "Gaming laptop on a desk",
+    reading: "8 min read",
+    collection: "#gaming",
+    related: ["gaming-setup-essentials", "best-gaming-headsets"],
+    columns: ["Model family", "Configuration to verify", "Shopping context"],
+    specs: {
+      "len-us-loq-15ahp10": ["LOQ 15-inch AMD", "Confirm the exact GPU, panel, memory and storage on the retailer page", "Value-oriented comparison"],
+      "len-us-legion-5a-gen11": ["Legion 5a 15-inch AMD", "Confirm the selected processor, GPU and display configuration", "Midrange comparison"],
+      "len-us-legion-pro7-gen10-amd": ["Legion Pro 7 16-inch AMD", "Check the selected Ryzen 9 and RTX 5070 Ti build details", "Higher-performance comparison"],
+      "lenovo-uk-01": ["Legion Pro 7i 16-inch Intel", "Verify the configured GPU, memory, screen and exact SKU", "UK premium configuration"],
+      "lenovo-uk-03": ["Legion 5i 15-inch Intel", "Compare the exact GPU, panel, RAM and storage options", "UK mainstream configuration"]
+    },
+    body: `
+<p class="article-lede">A gaming laptop is a bundle of trade-offs. The graphics chip sets the broad performance class, but the screen, cooling system, memory, keyboard, ports and warranty determine whether the machine is pleasant to own. Compare the exact configuration—not just the product-family name—before you buy.</p>
+<p>This guide explains the checks that matter and uses current Lenovo LOQ and Legion listings in our catalog as examples. We do not claim hands-on testing; use the retailer's specification page to confirm the exact SKU you are considering.</p>
+<div class="toc"><strong>In this guide</strong><ol><li><a href="#graphics">Start with the graphics chip</a></li><li><a href="#processor">Balance the processor and GPU</a></li><li><a href="#display">Check the display</a></li><li><a href="#cooling">Look beyond headline performance</a></li><li><a href="#memory">Memory, storage and ports</a></li><li><a href="#regional">Compare regional configurations</a></li></ol></div>
+<h2 id="graphics">1. Start with the graphics chip</h2>
+<p>For most modern games, the dedicated GPU is the biggest performance decision. Decide which games you play, the resolution you want to use and whether high frame rates matter more than visual settings. A laptop GPU with the same name as a desktop GPU is not automatically equivalent: laptop power limits and cooling affect sustained performance. Read reviews for the exact laptop model and GPU configuration.</p>
+<p>Do not choose from a retailer's broad series page alone. A single family can be sold with several graphics options, and the product title may not show every difference. Confirm the GPU model and power specification in the selected configuration before checkout.</p>
+<h2 id="processor">2. Balance the processor and GPU</h2>
+<p>The CPU matters for simulation-heavy games, strategy titles, high-refresh competitive play, streaming and creative workloads. A stronger processor cannot compensate for a GPU that is below your target, and a top-tier GPU paired with an unsuitable processor can waste budget. Compare independent benchmarks for the games and applications you actually use.</p>
+<h2 id="display">3. Check the display, not just the refresh-rate badge</h2>
+<p>Look at resolution, refresh rate, brightness, colour coverage, response behaviour and screen size together. A high refresh rate is useful for fast games only if the GPU can deliver the frames. For editing or design, colour coverage and calibration may matter more. Check whether the listed panel specification applies to the exact SKU rather than another configuration in the same family.</p>
+<h2 id="cooling">4. Look beyond headline performance</h2>
+<p>Gaming laptops share a compact chassis between the CPU, GPU, fans and battery. Read reviews that measure sustained performance, fan noise and surface temperatures after a longer gaming session. A short benchmark burst does not tell you how the laptop behaves after an hour. Also check whether the memory and storage can be upgraded and whether opening the chassis affects the warranty.</p>
+<h2 id="memory">5. Memory, storage and ports</h2>
+<ul>
+<li><strong>Memory:</strong> Check the installed capacity, whether it is soldered or replaceable, and the maximum supported configuration.</li>
+<li><strong>Storage:</strong> Confirm the included SSD capacity and whether there is a second M.2 slot for future expansion.</li>
+<li><strong>Ports:</strong> Count the USB-A, USB-C, display output, Ethernet and audio connections you will actually use. Check whether USB-C supports charging or video output; the connector shape alone does not guarantee either.</li>
+<li><strong>Power:</strong> Check the included adapter and charging requirements. Gaming performance on battery is often different from performance while plugged in.</li>
+</ul>
+<h2 id="regional">6. Compare regional configurations carefully</h2>
+<p>Lenovo and other brands may sell different model numbers, keyboards, screen options, chargers and warranty packages in the USA and UK. A similarly named laptop is not necessarily the same build. Check the full part number, keyboard layout, local warranty, return window, shipping destination and final checkout currency. Do not compare a US price with a UK price without accounting for taxes, delivery and support.</p>
+<h2 id="comparison">Lenovo gaming laptop examples in our catalog</h2>
+{{table:len-us-loq-15ahp10,len-us-legion-5a-gen11,len-us-legion-pro7-gen10-amd,lenovo-uk-01,lenovo-uk-03}}
+<h2 id="picks">Models to compare</h2>
+{{pick:len-us-loq-15ahp10|Value-oriented starting point|A named 15-inch LOQ configuration to use as a baseline;Retailer listing provides the selected build and availability|Verify the exact GPU, display and memory before comparing prices;A series name alone does not confirm performance}}
+{{pick:len-us-legion-5a-gen11|Midrange Legion option|A 15-inch Legion family with current configuration options;Useful comparison against the LOQ range|Check the selected processor and GPU rather than assuming every build is identical;Compare display and cooling reviews for the exact model}}
+{{pick:len-us-legion-pro7-gen10-amd|Higher-performance Legion option|A 16-inch Legion Pro family with a listed high-performance configuration;Useful for comparing premium GPU and CPU combinations|Higher-performance laptops can be heavier and louder;Confirm the exact GPU, power limit, display and adapter}}
+<h2 id="checklist">Before you order</h2>
+<ol>
+<li>Save the exact SKU or part number from the retailer page.</li>
+<li>Confirm CPU, GPU, screen, memory and SSD for that exact configuration.</li>
+<li>Read independent reviews of the same chassis and GPU, not just the series name.</li>
+<li>Check keyboard layout, charger, warranty coverage, return terms and delivery to your country.</li>
+<li>Compare the final checkout total in one currency, including taxes and shipping.</li>
+</ol>
+<p>If you mainly play at a desk, compare the total cost of a laptop plus monitor, keyboard and cooling accessories against a desktop. If portability is essential, the laptop's weight, battery behaviour and charger size deserve equal attention to frame rates.</p>`
+  },
+  {
+    slug: "how-to-choose-gaming-chair",
+    title: "How to Choose a Gaming Chair",
+    metaTitle: "How to Choose a Gaming Chair: Fit, Support & Materials | APEXDRIP",
+    description: "A practical guide to gaming chair fit, seat depth, lumbar adjustment, armrests, recline, materials, assembly, returns and regional buying checks.",
+    kicker: "CHAIRS",
+    hero: "assets/gaming-setup.webp",
+    heroAlt: "Gaming chair and desk setup",
+    reading: "8 min read",
+    collection: "#gaming",
+    related: ["gaming-setup-essentials", "top-creator-desk-gadgets"],
+    columns: ["Chair / range", "Details to verify", "Who should compare it"],
+    specs: {
+      "n19": ["Secretlab TITAN Evo", "Check size chart, seat depth, lumbar adjustment and armrest range", "Shoppers comparing adjustable premium chairs"],
+      "gtracing-sovrn-chair": ["GTRACING listing", "Confirm exact model, dimensions, recline and included support features", "Shoppers comparing retailer offers"],
+      "corsair-tc500-luxe-shadow": ["CORSAIR TC500 LUXE", "Check upholstery, dimensions, adjustment range and local warranty", "Shoppers comparing fabric chair options"],
+      "corsair-tc100-relaxed-black-grey": ["CORSAIR TC100 RELAXED", "Check seat width, depth, height range and return terms", "Shoppers comparing relaxed-style seating"]
+    },
+    body: `
+<p class="article-lede">A chair should fit your body and desk—not just match the colour of your setup. Seat height, seat depth, backrest shape, armrest range and return terms matter more than racing-style styling. Use this checklist to compare the actual dimensions and adjustment features before ordering.</p>
+<p>Chair comfort is personal, and a product description cannot tell you exactly how a chair will feel after several hours. We do not make medical or posture-treatment claims. Where possible, try a chair in person and check the retailer's return policy before buying.</p>
+<div class="toc"><strong>In this guide</strong><ol><li><a href="#fit">Start with fit and dimensions</a></li><li><a href="#support">Check lumbar and back support</a></li><li><a href="#arms">Adjust the armrests and seat</a></li><li><a href="#materials">Compare materials and build</a></li><li><a href="#returns">Assembly, warranty and returns</a></li></ol></div>
+<h2 id="fit">1. Start with fit and dimensions</h2>
+<p>Check the manufacturer's size guide against your height and the chair's stated user range. Compare seat width, usable seat depth, backrest height and minimum/maximum seat height. Your feet should rest comfortably on the floor, and the seat should leave room behind the knees rather than pressing into them. If you share the chair, make sure its adjustment range works for everyone who will use it.</p>
+<h2 id="support">2. Check lumbar and back support</h2>
+<p>Some chairs use a shaped cushion, some use an adjustable lumbar mechanism and others rely on the backrest's contour. These are not interchangeable. Read how the support is adjusted, whether it moves vertically or in/out, and whether it can be positioned where you need it. A removable cushion may shift during use, while an integrated system may have a narrower adjustment range. Neither design guarantees a comfortable fit for every person.</p>
+<h2 id="arms">3. Adjust the armrests and seat</h2>
+<p>Armrests should be adjustable enough to sit close to your desk without forcing your shoulders upward. Check height, width, forward/back and pivot adjustment where available. Also look for seat-height range, tilt tension, recline lock and whether the seat pan slides. A chair with many adjustments is only useful if those adjustments fit your desk and sitting habits.</p>
+<h2 id="materials">4. Compare materials and construction</h2>
+<p>Fabric, mesh and synthetic leather have different maintenance and temperature characteristics. Fabric may feel less slippery but can be harder to clean; mesh can improve airflow but varies in tension and support; coated materials are easy to wipe but may feel warmer. Check the frame, base, casters, upholstery warranty and replacement-part availability. Avoid choosing solely from product photos.</p>
+<h2 id="returns">5. Assembly, warranty and returns</h2>
+<p>Gaming chairs can be bulky and heavy to ship back. Before ordering, check the box dimensions, assembly requirements, delivery access, return shipping costs and warranty exclusions. Read whether the warranty covers the upholstery, mechanism, gas lift and frame for the same period. For international orders, confirm import charges and whether local support is available.</p>
+<h2 id="comparison">Chair ranges to compare</h2>
+{{table:n19,gtracing-sovrn-chair,corsair-tc500-luxe-shadow,corsair-tc100-relaxed-black-grey}}
+<h2 id="picks">Examples in our catalog</h2>
+{{pick:n19|Adjustable premium chair range|Catalog listing describes built-in lumbar support and 4D armrests;A useful reference point for comparing adjustment features|Check the current size chart and exact adjustment range;Comfort and fit remain individual}}
+{{pick:gtracing-sovrn-chair|Retailer offer to compare|A retailer listing that lets you check current colour and availability options;Useful for comparing delivered price|Confirm the exact model and all included features;Check Walmart delivery and return terms for your location}}
+{{pick:corsair-tc500-luxe-shadow|Fabric chair option|A named CORSAIR TC500 LUXE model to compare with other fabric chairs;Check the brand page for detailed dimensions and adjustment options|Verify upholstery and configuration on the retailer page;Compare local warranty and shipping}}
+<h2 id="checklist">A quick fit checklist</h2>
+<ul>
+<li>Measure desk height and available chair space.</li>
+<li>Compare seat height, seat depth and seat width with your needs.</li>
+<li>Check lumbar adjustment, armrest movement and recline controls.</li>
+<li>Review material care, assembly and replacement-part availability.</li>
+<li>Confirm return shipping costs and warranty coverage before checkout.</li>
+</ul>
+<p>Browse our <a href="/guides/gaming-setup-essentials/">gaming setup guide</a> for advice on desk height, monitor position and cable management. A well-matched chair is only one part of a comfortable workspace.</p>`
+  },
 ];

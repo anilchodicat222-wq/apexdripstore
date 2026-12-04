@@ -145,7 +145,7 @@ function renderCatalog() {
   const shown = empty ? popularPicks() : list;
   $("#allProductGrid").innerHTML = shown.map(productCard).join("");
   revealIn($("#allProductGrid"));
-  $("#resultsCount").textContent = empty ? "" : `${list.length} ${list.length === 1 ? "find" : "finds"}${region ? ` in ${region}` : ""}`;
+  $("#resultsCount").textContent = empty ? "" : `${list.length} ${list.length === 1 ? "product" : "products"}${region ? ` in ${region}` : ""}`;
   $("#emptyState").hidden = !empty;
   // The message only exists once a search or filter really comes up empty, so it never appears in the page source.
   $("#emptyMessage").innerHTML = empty ? `Nothing in this collection matches <strong>${term ? `“${escapeHtml($("#searchInput").value.trim())}”` : "those filters"}</strong>, so here are popular picks from across the store.` : "";

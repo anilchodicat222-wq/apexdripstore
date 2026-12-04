@@ -3,7 +3,7 @@
    Prices are only listed when they were checked on the retailer's site (see priceCheckedOn). */
 (function (root) {
   var catalog = {
-  "updated": "2026-11-30",
+  "updated": "2026-12-04",
   "regions": [
     {
       "key": "india",
@@ -355,9 +355,9 @@
       "featured": true,
       "region": "India",
       "currency": "INR",
-      "price": 5299,
+      "price": null,
       "priceFrom": false,
-      "priceCheckedOn": "2026-11-25",
+      "priceCheckedOn": null,
       "also": [
         "Accessories"
       ],
@@ -553,9 +553,9 @@
       "featured": false,
       "region": "USA",
       "currency": "USD",
-      "price": 82.99,
+      "price": null,
       "priceFrom": false,
-      "priceCheckedOn": "2026-11-25",
+      "priceCheckedOn": null,
       "also": [
         "Accessories"
       ],
@@ -575,9 +575,9 @@
       "featured": false,
       "region": "USA",
       "currency": "USD",
-      "price": 69.99,
+      "price": null,
       "priceFrom": false,
-      "priceCheckedOn": "2026-11-25",
+      "priceCheckedOn": null,
       "also": [
         "Accessories"
       ],
@@ -597,9 +597,9 @@
       "featured": false,
       "region": "USA",
       "currency": "USD",
-      "price": 49.99,
+      "price": null,
       "priceFrom": false,
-      "priceCheckedOn": "2026-11-25",
+      "priceCheckedOn": null,
       "also": [
         "Audio"
       ],
@@ -619,9 +619,9 @@
       "featured": false,
       "region": "USA",
       "currency": "USD",
-      "price": 39.99,
+      "price": null,
       "priceFrom": false,
-      "priceCheckedOn": "2026-11-25",
+      "priceCheckedOn": null,
       "also": [],
       "linkType": "affiliate",
       "shipping": "US store. Shipping options, taxes and delivery estimates are shown at the retailer's checkout."
@@ -639,9 +639,9 @@
       "featured": false,
       "region": "USA",
       "currency": "USD",
-      "price": 64.99,
+      "price": null,
       "priceFrom": false,
-      "priceCheckedOn": "2026-11-25",
+      "priceCheckedOn": null,
       "also": [
         "Accessories"
       ],
@@ -779,9 +779,9 @@
       "featured": false,
       "region": "USA",
       "currency": "USD",
-      "price": 79.99,
+      "price": null,
       "priceFrom": false,
-      "priceCheckedOn": "2026-11-25",
+      "priceCheckedOn": null,
       "also": [
         "Audio"
       ],
@@ -2216,10 +2216,10 @@
       "affiliateUrl": "https://hyperx.com/products/hyperx-cloud-iii-wired-gaming-headset",
       "region": "USA",
       "currency": "USD",
-      "price": 57.99,
+      "price": null,
       "priceFrom": false,
       "shipping": "US store (hyperx.com). Shipping options, taxes and delivery estimates are shown at checkout.",
-      "priceCheckedOn": "2026-11-25",
+      "priceCheckedOn": null,
       "linkType": "retailer"
     },
     {
@@ -2239,10 +2239,10 @@
       "affiliateUrl": "https://hyperx.com/products/hyperx-pulsefire-haste-3-wireless-gaming-mouse",
       "region": "USA",
       "currency": "USD",
-      "price": 79.99,
+      "price": null,
       "priceFrom": false,
       "shipping": "US store (hyperx.com). Shipping options, taxes and delivery estimates are shown at checkout.",
-      "priceCheckedOn": "2026-11-25",
+      "priceCheckedOn": null,
       "linkType": "retailer"
     },
     {
@@ -2262,10 +2262,10 @@
       "affiliateUrl": "https://hyperx.com/products/hyperx-origins-2-65-gaming-keyboard",
       "region": "USA",
       "currency": "USD",
-      "price": 79.99,
+      "price": null,
       "priceFrom": true,
       "shipping": "US store (hyperx.com). Shipping options, taxes and delivery estimates are shown at checkout.",
-      "priceCheckedOn": "2026-11-25",
+      "priceCheckedOn": null,
       "linkType": "retailer"
     },
     {
@@ -2285,10 +2285,10 @@
       "affiliateUrl": "https://hyperx.com/products/hyperx-quadcast-s-usb-microphone",
       "region": "USA",
       "currency": "USD",
-      "price": 89.99,
+      "price": null,
       "priceFrom": false,
       "shipping": "US store (hyperx.com). Shipping options, taxes and delivery estimates are shown at checkout.",
-      "priceCheckedOn": "2026-11-25",
+      "priceCheckedOn": null,
       "linkType": "retailer"
     },
     {
@@ -2306,10 +2306,10 @@
       "affiliateUrl": "https://hyperx.com/products/hyperx-clutch-tachi-leverless-gaming-arcade-controller",
       "region": "USA",
       "currency": "USD",
-      "price": 159.99,
+      "price": null,
       "priceFrom": false,
       "shipping": "US store (hyperx.com). Shipping options, taxes and delivery estimates are shown at checkout.",
-      "priceCheckedOn": "2026-11-25",
+      "priceCheckedOn": null,
       "linkType": "retailer"
     },
     {
@@ -2329,10 +2329,10 @@
       "affiliateUrl": "https://kreo-tech.com/products/hive75-he-wired-magnetic-hall-effect-gaming-keyboard",
       "region": "India",
       "currency": "INR",
-      "price": 3899,
+      "price": null,
       "priceFrom": false,
       "shipping": "Ships within India from the brand's Indian store. Delivery times and COD options are shown at checkout.",
-      "priceCheckedOn": "2026-11-25",
+      "priceCheckedOn": null,
       "linkType": "retailer"
     },
     {
@@ -2352,10 +2352,10 @@
       "affiliateUrl": "https://kreo-tech.com/products/beluga-gaming-headphone",
       "region": "India",
       "currency": "INR",
-      "price": 2199,
+      "price": null,
       "priceFrom": false,
       "shipping": "Ships within India from the brand's Indian store. Delivery times and COD options are shown at checkout.",
-      "priceCheckedOn": "2026-11-25",
+      "priceCheckedOn": null,
       "linkType": "retailer"
     },
     {
@@ -2375,10 +2375,10 @@
       "affiliateUrl": "https://kreo-tech.com/products/kreo-kast-dynamic-microphone",
       "region": "India",
       "currency": "INR",
-      "price": 4799,
+      "price": null,
       "priceFrom": false,
       "shipping": "Ships within India from the brand's Indian store. Delivery times and COD options are shown at checkout.",
-      "priceCheckedOn": "2026-11-25",
+      "priceCheckedOn": null,
       "linkType": "retailer"
     },
     {
@@ -2398,10 +2398,10 @@
       "affiliateUrl": "https://kreo-tech.com/products/owl-4k-pro-streaming-webcam",
       "region": "India",
       "currency": "INR",
-      "price": 4999,
+      "price": null,
       "priceFrom": false,
       "shipping": "Ships within India from the brand's Indian store. Delivery times and COD options are shown at checkout.",
-      "priceCheckedOn": "2026-11-25",
+      "priceCheckedOn": null,
       "linkType": "retailer"
     },
     {
@@ -2421,10 +2421,10 @@
       "affiliateUrl": "https://www.logitechg.com/en-gb/shop/p/pro-x2-superlight-wireless-mouse",
       "region": "UK",
       "currency": "GBP",
-      "price": 99.99,
+      "price": null,
       "priceFrom": true,
       "shipping": "UK store (logitechg.com/en-gb). Delivery to UK addresses; options are shown at checkout.",
-      "priceCheckedOn": "2026-11-25",
+      "priceCheckedOn": null,
       "linkType": "retailer"
     },
     {
@@ -2444,10 +2444,10 @@
       "affiliateUrl": "https://www.logitechg.com/en-gb/shop/p/pro-x-tkl-wireless-keyboard",
       "region": "UK",
       "currency": "GBP",
-      "price": 139.99,
+      "price": null,
       "priceFrom": true,
       "shipping": "UK store (logitechg.com/en-gb). Delivery to UK addresses; options are shown at checkout.",
-      "priceCheckedOn": "2026-11-25",
+      "priceCheckedOn": null,
       "linkType": "retailer"
     },
     {
@@ -2467,10 +2467,10 @@
       "affiliateUrl": "https://www.logitechg.com/en-gb/shop/p/g733-rgb-wireless-headset",
       "region": "UK",
       "currency": "GBP",
-      "price": 79.99,
+      "price": null,
       "priceFrom": true,
       "shipping": "UK store (logitechg.com/en-gb). Delivery to UK addresses; options are shown at checkout.",
-      "priceCheckedOn": "2026-11-25",
+      "priceCheckedOn": null,
       "linkType": "retailer"
     },
     {
@@ -2490,10 +2490,10 @@
       "affiliateUrl": "https://www.logitechg.com/en-gb/shop/p/g915-x-wireless-mechanical-gaming-keyboard",
       "region": "UK",
       "currency": "GBP",
-      "price": 159.99,
+      "price": null,
       "priceFrom": true,
       "shipping": "UK store (logitechg.com/en-gb). Delivery to UK addresses; options are shown at checkout.",
-      "priceCheckedOn": "2026-11-25",
+      "priceCheckedOn": null,
       "linkType": "retailer"
     },
     {
@@ -2511,10 +2511,10 @@
       "affiliateUrl": "https://www.logitech.com/en-gb/shop/p/litra-glow.946-000002",
       "region": "UK",
       "currency": "GBP",
-      "price": 34.99,
+      "price": null,
       "priceFrom": true,
       "shipping": "UK store (logitech.com/en-gb). Delivery to UK addresses; options are shown at checkout.",
-      "priceCheckedOn": "2026-11-25",
+      "priceCheckedOn": null,
       "linkType": "retailer"
     },
     {
@@ -2534,10 +2534,10 @@
       "affiliateUrl": "https://www.lenovo.com/cl/es/p/notebooks/legion-laptops/serie-5/lenovo-legion-5i-gen-10-15-inch-intel/83f0002bcl",
       "region": "Chile",
       "currency": "CLP",
-      "price": 2299992,
+      "price": null,
       "priceFrom": false,
       "shipping": "Lenovo Chile online store. Delivery within Chile; payment and instalment options are shown at checkout.",
-      "priceCheckedOn": "2026-11-25",
+      "priceCheckedOn": null,
       "linkType": "retailer"
     },
     {
@@ -2557,10 +2557,10 @@
       "affiliateUrl": "https://www.lenovo.com/cl/es/p/notebooks/legion-laptops/serie-5/lenovo-legion-5-gen-10-15-inch-amd/83f1004fcl",
       "region": "Chile",
       "currency": "CLP",
-      "price": 2299992,
+      "price": null,
       "priceFrom": false,
       "shipping": "Lenovo Chile online store. Delivery within Chile; payment and instalment options are shown at checkout.",
-      "priceCheckedOn": "2026-11-25",
+      "priceCheckedOn": null,
       "linkType": "retailer"
     },
     {
@@ -2580,10 +2580,10 @@
       "affiliateUrl": "https://www.lenovo.com/cl/es/p/notebooks/loq-laptops/lenovo-loq-15ahp10/len101q0012",
       "region": "Chile",
       "currency": "CLP",
-      "price": 2378535,
+      "price": null,
       "priceFrom": true,
       "shipping": "Lenovo Chile online store. Delivery within Chile; payment and instalment options are shown at checkout.",
-      "priceCheckedOn": "2026-11-25",
+      "priceCheckedOn": null,
       "linkType": "retailer"
     },
     {
