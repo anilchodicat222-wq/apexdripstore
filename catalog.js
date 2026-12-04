@@ -5086,6 +5086,25 @@
       "also": [],
       "linkType": "affiliate",
       "shipping": "Corsair US store. Confirm final price, stock, sales tax and delivery at checkout."
+    },
+    {
+      "id": "len-uk-legion-tower-5a-gen10",
+      "name": "Lenovo Legion Tower 5 Gen 10 30L (AMD) — RTX 5070 Ti (90YJ002GUK)",
+      "brand": "Lenovo",
+      "retailer": "Lenovo UK",
+      "category": "Gaming",
+      "type": "Gaming Desktops",
+      "badge": "LEGION UK",
+      "description": "UK Legion Tower 5 Gen 10 configuration: AMD Ryzen 7 7800X3D, GeForce RTX 5070 Ti 16GB GDDR7, 32GB DDR5-5600, 1TB PCIe Gen4 SSD and 850W PSU. Check Lenovo UK for current price and stock.",
+      "image": "https://p4-ofp.static.pub//fes/cms/2025/02/10/q2r1i28k3xvjrekj8bom7cqrzv2bh1893530.png?height=584&width=584",
+      "affiliateUrl": "https://bednari.com/g/6iia5dppfe535be74251cc01b591a8/?ulp=https%3A%2F%2Fwww.lenovo.com%2Fgb%2Fen%2Fp%2Fdesktops%2Flegion-desktops%2Flegion-t-series-towers%2Flenovo-legion-tower-5a-gen-10-30l-amd%2F90yj002guk",
+      "featured": true,
+      "region": "UK",
+      "currency": "GBP",
+      "price": null,
+      "also": [],
+      "linkType": "affiliate",
+      "shipping": "Lenovo UK store. Confirm current price, VAT treatment, stock and delivery at checkout."
     }
   ]
 };
