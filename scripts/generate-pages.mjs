@@ -333,10 +333,10 @@ infoPage({
 <p>This policy explains what information APEXDRIP (apexdripstore.com) collects and how it's used. APEXDRIP is a product discovery website: we do not offer public user accounts, on-site checkout or payment processing.</p>
 <h2>Information you give us</h2>
 <p>When you send a message through our <a href="/contact">contact form</a>, we receive the name, email address, optional company name and message you provide. We use it only to reply to you and keep a record of the conversation. The form is delivered to us by FormSubmit, a third-party form delivery service. FormSubmit processes the submission to deliver it; its privacy terms also apply. We do not sell this information.</p>
-<h2>Owner sign-in</h2>
-<p>The site has a private management area used only by the site owner. Signing in uses Netlify Identity, which sets cookies needed to keep the owner signed in. Visitors who don't sign in are not affected.</p>
-<h2>Cookies and affiliate links</h2>
-<p>We don't use advertising cookies on our own pages. When you click an affiliate link, the retailer or affiliate network may set cookies or use similar technology to record that you came from APEXDRIP, so a commission can be attributed if you make a qualifying purchase. Those cookies are controlled by the retailer or network under their own privacy policies.</p>
+<h2>Private site administration</h2>
+<p>The private Control Room is restricted to the site owner using Cloudflare Access email one-time PIN authentication. Cloudflare processes the sign-in email and authentication session to protect the administrative area. This does not create public visitor accounts.</p>
+<h2>Analytics, advertising and affiliate links</h2>
+<p>We use Google Tag Manager and Google Analytics 4 to measure website visits and interactions. Google AdSense may use cookies or similar technologies to serve and measure advertising, subject to Google's settings and applicable consent requirements. When you click an affiliate link, the retailer or affiliate network may also use cookies or similar technologies to attribute a qualifying purchase. These third parties process information under their own privacy policies.</p>
 <h2>Server logs</h2>
 <p>Like most websites, our hosting provider automatically processes technical data such as IP address, browser type and pages requested in order to deliver the site, keep it secure and diagnose problems.</p>
 <h2>Third-party websites</h2>
