@@ -327,12 +327,12 @@ infoPage({
 });
 infoPage({
   file: "privacy.html", canonical: "/privacy", crumb: "Privacy Policy",
-  title: "Privacy Policy | APEXDRIP", description: "How APEXDRIP handles information: contact form messages, the owner sign-in, cookies used by affiliate links and third-party retailers.",
+  title: "Privacy Policy | APEXDRIP", description: "How APEXDRIP handles contact messages, Cloudflare-hosted website security, analytics, advertising and affiliate links.",
   eyebrow: "YOUR DATA", titleHtml: "PRIVACY <em>POLICY.</em>", images: ["assets/cybersecurity.webp", "assets/web-tools.webp", "assets/laptop.webp", "assets/phones.webp"],
   content: `${UPDATED}
 <p>This policy explains what information APEXDRIP (apexdripstore.com) collects and how it's used. APEXDRIP is a product discovery website: we do not offer public user accounts, on-site checkout or payment processing.</p>
 <h2>Information you give us</h2>
-<p>When you send a message through our <a href="/contact">contact form</a>, we receive the name, email address, optional company name and message you provide. We use it only to reply to you and keep a record of the conversation. The form is processed by our hosting provider, Netlify, which stores submissions for us. We do not sell this information.</p>
+<p>When you send a message through our <a href="/contact">contact form</a>, we receive the name, email address, optional company name and message you provide. We use it only to reply to you and keep a record of the conversation. The form is delivered to us by FormSubmit, a third-party form delivery service. FormSubmit processes the submission to deliver it; its privacy terms also apply. We do not sell this information.</p>
 <h2>Owner sign-in</h2>
 <p>The site has a private management area used only by the site owner. Signing in uses Netlify Identity, which sets cookies needed to keep the owner signed in. Visitors who don't sign in are not affected.</p>
 <h2>Cookies and affiliate links</h2>
@@ -344,7 +344,7 @@ infoPage({
 <h2>Your choices</h2>
 <p>You can block or delete cookies in your browser settings. To ask about, correct or delete a message you've sent us, contact us through the <a href="/contact">contact form</a>. Please don't submit sensitive personal information through this website.</p>
 <h2>Changes</h2>
-<p>If we add analytics, advertising or other services, we'll update this policy to describe them before they're used. The date at the top shows when it last changed.</p>
+<p>We may update this policy when our services or legal requirements change. The date at the top shows when it was last changed.</p>
 <p><a class="btn btn-primary" href="/">BACK TO THE HUB ↗</a></p>`,
 });
 infoPage({
