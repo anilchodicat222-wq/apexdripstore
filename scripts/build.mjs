@@ -6,7 +6,7 @@ import { packageDownload } from "./package-download.mjs";
 
 const ROOT = path.resolve(path.dirname(new URL(import.meta.url).pathname), "..");
 const OUT = path.resolve(ROOT, process.env.OUT_DIR || "dist");
-const SKIP = new Set(["node_modules", "dist", "scripts", "admin", "db", "netlify", ".git", ".netlify", "package.json", "package-lock.json", "drizzle.config.ts", "netlify.toml", "readme.md", ".gitignore", "admin.src.mjs"]);
+const SKIP = new Set(["node_modules", "dist", "scripts", "admin", "db", ".git", "package.json", "package-lock.json", "drizzle.config.ts", "readme.md", ".gitignore", "admin.src.mjs"]);
 
 // Regenerate every SEO and regional page from the current catalog before copying the site.
 await import("./generate-pages.mjs");
