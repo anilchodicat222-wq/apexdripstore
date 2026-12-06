@@ -57,6 +57,6 @@ Redeploy after adding variables.
 
 - The public storefront does not require sign-in.
 - The admin API independently validates the Cloudflare Access JWT and checks the exact owner email; hiding the admin page is not the only protection.
-- Keep `/api/admin/*` protected by Access as well as `/admin/*`.
+- Keep `/api/admin/*` protected by Access as well as `/admin/*`. If you create separate Access applications for the two paths, set `CF_ACCESS_AUD` to the audience tag for the `/api/admin/*` application.
 - D1 starts empty and the site falls back to the catalogue bundled from `catalog.js` until you publish your first update.
-- Contact messages continue to use FormSubmit; that is a separate contact-form service, not Netlify.
+- Contact messages continue to use FormSubmit; this migration does not change the contact form.
