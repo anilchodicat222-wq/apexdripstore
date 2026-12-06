@@ -3,7 +3,7 @@
 //   /downloads/apexdripstore-html.zip     The complete public website, ready to open offline or host anywhere
 //   /downloads/pages/<page>.html          Any single page as one HTML file (loads styles and images from the live site)
 //   /downloads/files/<file>               The shared stylesheet and scripts
-// The owner Control Room (/admin/) is left out on purpose: it only works with the site's secure server.
+// The legacy admin area has been removed; this package contains only the public static storefront.
 import fs from "node:fs";
 import path from "node:path";
 import zlib from "node:zlib";
