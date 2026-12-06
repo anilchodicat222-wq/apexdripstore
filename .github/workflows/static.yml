@@ -1,5 +1,5 @@
-# Simple workflow for deploying static content to GitHub Pages
-name: Deploy static content to Pages
+# Regenerate SEO and regional pages; Cloudflare Workers Builds deploys every push to main.
+name: Regenerate static SEO pages
 
 on:
   push:
@@ -8,18 +8,13 @@ on:
 
 permissions:
   contents: write
-  pages: write
-  id-token: write
 
 concurrency:
-  group: "pages"
+  group: "seo-pages"
   cancel-in-progress: false
 
 jobs:
-  deploy:
-    environment:
-      name: github-pages
-      url: ${{ steps.deployment.outputs.page_url }}
+  generate:
     runs-on: ubuntu-latest
     steps:
       - name: Checkout
@@ -33,7 +28,7 @@ jobs:
       - name: Regenerate SEO pages, regional catalogs and sitemap
         run: npm run pages
 
-      - name: Commit regenerated regional pages and sitemap
+      - name: Commit regenerated pages and sitemap
         run: |
           git config user.name "github-actions[bot]"
           git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
@@ -42,22 +37,3 @@ jobs:
             git commit -m "Regenerate regional pages from latest catalog"
             git push
           fi
-
-      - name: Setup Pages
-        uses: actions/configure-pages@v5
-
-      - name: Upload artifact
-        uses: actions/upload-pages-artifact@v3
-        with:
-          path: '.'
-          # Unique for each run/attempt, so retries cannot leave duplicate artifacts.
-          name: github-pages-${{ github.run_id }}-${{ github.run_attempt }}
-
-      - name: Wait for Pages artifact registration
-        run: sleep 20
-
-      - name: Deploy to GitHub Pages
-        id: deployment
-        uses: actions/deploy-pages@v5
-        with:
-          artifact_name: github-pages-${{ github.run_id }}-${{ github.run_attempt }}
