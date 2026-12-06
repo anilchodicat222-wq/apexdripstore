@@ -18,6 +18,14 @@ const orderedRegions = regions.slice().sort((a, b) => REGION_PRIORITY.indexOf(a.
 const byId = Object.fromEntries(products.map(product => [product.id, product]));
 const esc = UI.escapeHtml;
 const TODAY = catalog.updated;
+// Explicit last-modified dates for pages changed independently of the product catalog.
+// Keep these overrides tied to real page edits; do not refresh every URL on each build.
+const SITEMAP_LASTMOD_OVERRIDES = new Map([
+  ["/", "2026-12-06"],
+  ["/review-methodology/", "2026-12-06"],
+  ["/about", "2026-12-06"],
+  ["/privacy", "2026-12-06"],
+]);
 const EDITORIAL_AUTHOR = {
   "@type": "Organization",
   "@id": `${SITE}/about#editorial-team`,
@@ -482,7 +490,7 @@ const urls = [
 const uniqueUrls = [...new Map(urls.map(item => [item[0], item])).values()];
 fs.writeFileSync(path.join(ROOT, "sitemap.xml"), `<?xml version="1.0" encoding="UTF-8"?>
 <urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">
-${uniqueUrls.map(([loc, freq, priority]) => `  <url><loc>${SITE}${loc}</loc><lastmod>${TODAY}</lastmod><changefreq>${freq}</changefreq><priority>${priority}</priority></url>`).join("\n")}
+${uniqueUrls.map(([loc, freq, priority]) => `  <url><loc>${SITE}${loc}</loc><lastmod>${SITEMAP_LASTMOD_OVERRIDES.get(loc) || TODAY}</lastmod><changefreq>${freq}</changefreq><priority>${priority}</priority></url>`).join("\n")}
 </urlset>
 `);
 fs.writeFileSync(path.join(ROOT, "robots.txt"), `User-agent: *
