@@ -30,9 +30,9 @@ export const guides = [
 <p>The layout decides how much room your mouse gets, and that affects aim more than any switch. A full-size board with a number pad is about 44 cm wide; a tenkeyless (TKL) board drops the number pad; a 75% layout tucks the function row and arrows into a tighter frame; a 65% layout drops the function row entirely. If you play shooters at low sensitivity, a 65% or 75% board gives you several extra centimetres of swipe space. If you also work in spreadsheets, a TKL or full-size board will annoy you less.</p>
 <h3>2. Switch type</h3>
 <ul>
-<li><strong>Linear</strong> switches go straight down with no bump. Most competitive players prefer them because double-taps and quick strafes feel predictable.</li>
+<li><strong>Linear</strong> switches go straight down with no bump. Some players prefer them for their consistent, uninterrupted keystroke feel; others prefer tactile feedback. Switch choice is personal, so try a board before buying when possible.</li>
 <li><strong>Tactile</strong> switches have a small bump that tells your finger the key has registered. They suit mixed gaming and typing.</li>
-<li><strong>Magnetic Hall-effect</strong> switches measure how far a key is pressed with a magnet and sensor. That allows adjustable actuation and <em>rapid trigger</em>, where a key resets the instant you start lifting it. In tactical shooters this makes counter-strafing noticeably snappier.</li>
+<li><strong>Magnetic Hall-effect</strong> switches measure how far a key is pressed with a magnet and sensor. That allows adjustable actuation and <em>rapid trigger</em>, where a key resets the instant you start lifting it. In games that support rapid input changes, rapid trigger can let a key reset earlier as you release it. Whether that feels useful depends on the game, settings and your own technique; it is not a guaranteed performance improvement.</li>
 </ul>
 <h3>3. Wired vs wireless</h3>
 <p>Wired boards are cheaper for the same build quality and never need charging. Modern 2.4 GHz wireless is fast enough for competitive play, but at budget prices you usually trade something else, such as case quality or switch choice, to get it.</p>
@@ -41,7 +41,7 @@ export const guides = [
 <p>Prices come from each retailer's own store in that country and are only shown when we've checked them; the date sits next to the price on every product card.</p>
 <h2 id="picks">Our picks</h2>
 {{pick:kr1|Best value rapid trigger (India)|Hall-effect switches with adjustable actuation at an entry-level price;75% layout keeps arrows and a function row;Sold through Kreo's Indian store in INR|Wired only;Sold mainly for Indian customers}}
-{{pick:n12|Rapid trigger from a US store|Magnetic switches with rapid trigger for fast resets;Ordered through Redragon's US store with our APEX10 code link|Price changes often during sales, so check the current offer;Software is less polished than bigger brands'}}
+{{pick:n12|Rapid trigger from a US store|Magnetic switches with rapid trigger for fast resets;Ordered through Redragon's US store with our APEX10 code link|Price changes often during sales, so check the current offer;Check the current software features, compatibility and setup instructions on the retailer or manufacturer's product page'}}
 {{pick:hx3|Best compact layout|65% layout frees up the most mouse space;Per-key RGB and a solid HyperX build;Clear USD pricing from HyperX's US store|No function row, so F-keys need a shortcut;Traditional mechanical switches, not rapid trigger}}
 {{pick:n11|Budget RGB all-rounder|Compact board with per-key RGB and a handy volume knob;Affiliate link includes the APEX10 discount code|Standard mechanical switches, no adjustable actuation;Check the switch options on the product page}}
 {{pick:n1|Best budget wireless|75% wireless layout with a clean white look;Choice of linear or tactile switches;Indian store pricing in INR|Costs more than wired boards with similar switches;Battery needs charging}}
@@ -57,7 +57,7 @@ export const guides = [
 <h3>Is a Hall-effect keyboard worth it for casual players?</h3>
 <p>Not essential. If you mostly play single-player games or MOBAs, a regular mechanical board with switches you enjoy is the better value. Rapid trigger shines in games where you constantly stop and start moving.</p>
 <h3>Can a budget keyboard last?</h3>
-<p>Yes. Switches are rated for tens of millions of presses. The parts that wear first are keycaps and stabilisers, which are cheap to replace.</p>`,
+<p>Yes. Some manufacturers publish switch-life ratings, but the rating and test conditions vary by model. Check the exact keyboard's specification and warranty; keycaps, stabilisers, cables and batteries (on wireless models) can also affect long-term ownership.</p>`,
   },
   {
     slug: "best-gaming-mice-competitive",
