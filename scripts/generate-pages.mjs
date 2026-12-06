@@ -302,6 +302,7 @@ ${content}
   write(file, layout({ title, description, canonical, active, body, extraScripts, jsonLd: [breadcrumbLd(crumbs)] }));
 }
 const UPDATED = `<p class="article-meta"><span>Last updated ${esc(UI.formatDate(TODAY))}</span></p>`;
+const POLICY_UPDATED = `<p class="article-meta"><span>Last updated 6 Dec 2026</span></p>`;
 infoPage({
   file: "disclosure.html", canonical: "/disclosure", crumb: "Affiliate Disclosure",
   title: "Affiliate Disclosure | APEXDRIP", description: "How APEXDRIP earns money: we may earn a commission when you buy through qualifying links, at no extra cost to you. Learn how we label links and choose products.",
@@ -330,7 +331,7 @@ infoPage({
   file: "privacy.html", canonical: "/privacy", crumb: "Privacy Policy",
   title: "Privacy Policy | APEXDRIP", description: "How APEXDRIP handles contact messages, website analytics, advertising, affiliate links, cookies and privacy choices.",
   eyebrow: "YOUR DATA", titleHtml: "PRIVACY <em>POLICY.</em>", images: ["assets/cybersecurity.webp", "assets/web-tools.webp", "assets/laptop.webp", "assets/phones.webp"],
-  content: \`\${UPDATED}
+  content: `${POLICY_UPDATED}
 <p>This policy explains how APEXDRIP (apexdripstore.com) handles information when you visit our independent product-discovery and buying-research website. Visitors do not need an account to browse. We do not provide visitor accounts, member profiles, on-site checkout or payment processing.</p>
 <h2>Information you provide</h2>
 <p>If you contact us through our <a href="/contact">contact form</a>, the information you submit may include your name, email address, company or brand, topic and message. The form is delivered using FormSubmit, a third-party form service. FormSubmit processes the submission so it can be delivered to us; its own privacy terms also apply. We use your message to respond and handle the inquiry. Please do not send sensitive personal information.</p>
@@ -343,7 +344,7 @@ infoPage({
 <h2>Affiliate links and partner technologies</h2>
 <p>Some links are affiliate links. Retailers or affiliate networks may use cookies, tracking links or similar technologies to attribute a visit or qualifying purchase. APEXDRIP may use affiliate measurement services, including Impact and Skimlinks, which can process click, referral, device and transaction-attribution information. Third-party partners control their own technologies and privacy practices.</p>
 <h2>Cookies and your choices</h2>
-<p>Cookies and similar technologies may be used by analytics, advertising, affiliate measurement, security and third-party services. You can manage or delete cookies through your browser settings. Blocking cookies may affect some site features or affiliate attribution. Google also provides controls through Google My Ad Center and its privacy settings. APEXDRIP does not currently provide a separate on-site cookie preference centre. Where local law requires consent before non-essential advertising or analytics technologies are used, those technologies must be configured to respect the applicable consent requirements.</p>
+<p>Cookies and similar technologies may be used by analytics, advertising, affiliate measurement, security and third-party services. You can manage or delete cookies through your browser settings. Blocking cookies may affect some site features or affiliate attribution. Google also provides controls through Google My Ad Center and its privacy settings. APEXDRIP does not currently provide a separate on-site cookie preference centre. For personalised advertising to visitors in the UK, EEA or Switzerland, Google requires publishers to use a Google-certified CMP integrated with the IAB Transparency and Consent Framework. APEXDRIP is not claiming that a CMP is already configured; the publisher must complete the relevant consent setup in AdSense before serving personalised ads in those regions. Applicable local consent requirements must be respected.</p>
 <h2>Third-party websites</h2>
 <p>Product links may take you to retailers, marketplaces, social networks or other third-party websites. Their privacy policies, cookies, prices, shipping terms and conditions apply once you leave APEXDRIP. We do not control those websites.</p>
 <h2>Data retention and your rights</h2>
@@ -352,7 +353,7 @@ infoPage({
 <p>This website is intended for a general audience and is not designed to knowingly collect personal information from children. If you believe a child has provided personal information to us, contact us so we can review the request.</p>
 <h2>Changes to this policy</h2>
 <p>We may update this policy when our website, services or legal obligations change. The date above indicates the latest substantive revision.</p>
-<p><a class="btn btn-primary" href="/">BACK TO THE HUB ↗</a></p>\`,,
+<p><a class="btn btn-primary" href="/">BACK TO THE HUB ↗</a></p>`,
 });
 infoPage({
   file: "terms.html", canonical: "/terms", crumb: "Terms of Use",
@@ -384,7 +385,7 @@ infoPage({
   file: "review-methodology/index.html", canonical: "/review-methodology/", crumb: "Review Methodology",
   title: "How APEXDRIP Reviews and Compares Products | APEXDRIP", description: "Learn how APEXDRIP researches products, compares specifications, labels hands-on tests, handles affiliate links and checks prices and regional availability.",
   eyebrow: "EDITORIAL POLICY", titleHtml: "HOW WE <em>REVIEW.</em>", images: ["assets/gaming-setup.webp", "assets/laptop.webp", "assets/keyboard.webp", "assets/creator-gear.webp"],
-  content: `${UPDATED}
+  content: `${POLICY_UPDATED}
 <p>A product recommendation should explain why a product suits a particular buyer, what its limitations are and what evidence supports the comparison. This page explains how APEXDRIP selects products and how to read our guides and buying reviews.</p>
 <h2>Editorial responsibility and author information</h2>
 <p>Our buying guides and specification comparisons are published under the <a href="/about#editorial-team">APEXDRIP Editorial Team</a> byline. The team researches product specifications, model identifiers, regional retailer listings and publicly available independent testing. The byline identifies the responsible editorial publisher; it does not mean every product has been physically tested by a named individual.</p>
@@ -413,7 +414,7 @@ infoPage({
   file: "about.html", canonical: "/about", crumb: "About Us",
   title: "About APEXDRIP | Independent Gaming & Tech Product Discovery", description: "APEXDRIP is an independent product discovery site for gaming gear, tech, audio and creator gadgets, with region-specific offers for India, the USA, the UK, Chile and worldwide.",
   eyebrow: "WHO WE ARE", titleHtml: "ABOUT <em>APEXDRIP.</em>", images: ["assets/gaming-setup.webp", "assets/keyboard.webp", "assets/creator-gear.webp", "assets/streetwear.webp"],
-  content: `${UPDATED}
+  content: `${POLICY_UPDATED}
 <section id="editorial-team"><h2>Editorial team and author profile</h2><p><strong>APEXDRIP Editorial Team</strong> researches product specifications, regional retailer listings, warranty terms and independent testing references. Our articles distinguish research-based comparisons from hands-on testing; we do not claim lab results or personal testing unless a page explicitly documents it. Read our <a href="/review-methodology/">review methodology</a> for sourcing, comparison and correction standards.</p></section>\n<p><strong>APEXDRIP helps gamers, creators and tech fans find their next upgrade.</strong> We collect gaming gear, computer accessories, audio, creator gadgets, software and lifestyle finds from established brands in one place, and point you to the official store for your country.</p>
 <h2>What makes us different</h2>
 <ul>
