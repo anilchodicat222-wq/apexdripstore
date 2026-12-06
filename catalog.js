@@ -1,5 +1,5 @@
-/* APEXDRIP catalog. Shared by the storefront, guides and regional pages.
-   The owner can override this list from the secure admin dashboard (/admin/).
+/* APEXDRIP catalog. Shared by the public storefront, guides and regional pages.
+   Product and price updates are maintained in this file and published through GitHub.
    Prices are only listed when they were checked on the retailer's site (see priceCheckedOn). */
 (function (root) {
   var catalog = {
