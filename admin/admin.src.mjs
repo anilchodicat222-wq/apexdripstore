@@ -1,7 +1,4 @@
-// APEXDRIP Control Room. Bundled at build time with @netlify/identity.
-// Nothing here is a secret: every read or write of private data goes through /api/admin/*,
-// which checks the signed-in user's "admin" role on the server.
-import { login, logout, getUser, handleAuthCallback, requestPasswordRecovery, updateUser, acceptInvite, refreshSession, AuthError, MissingIdentityError } from "@netlify/identity";
+// APEXDRIP Control Room. Authentication is enforced by Cloudflare Access and the Pages API.
 
 const UI = window.ApexUI;
 const BUNDLED = window.APEX_CATALOG.products;
@@ -17,7 +14,6 @@ let products = [];
 let source = "bundled";
 let dirty = false;
 let editingId = null;
-let pendingInviteToken = null;
 
 function message(target, text, isError = false) {
   const element = $(target);
@@ -38,10 +34,10 @@ function token() {
   return match ? decodeURIComponent(match[1]) : "";
 }
 async function api(path, options = {}) {
-  await refreshSession().catch(() => null);
   const response = await fetch(path, {
     ...options,
-    headers: { accept: "application/json", authorization: `Bearer ${token()}`, ...(options.body ? { "content-type": "application/json" } : {}) },
+    credentials: "same-origin",
+    headers: { accept: "application/json", ...(options.body ? { "content-type": "application/json" } : {}) },
   });
   const data = await response.json().catch(() => ({}));
   if (!response.ok) {
@@ -58,28 +54,23 @@ function setDirty(value) {
 }
 window.addEventListener("beforeunload", event => { if (dirty) event.preventDefault(); });
 
-/* ---------- Auth flow ---------- */
-function showAuth(title, help, mode = "login") {
+/* ---------- Cloudflare Access auth ---------- */
+function showAuth(title, help) {
   $("#adminShell").hidden = true;
   $("#authScreen").hidden = false;
   $("#authTitle").textContent = title;
   $("#authHelp").textContent = help;
-  $("#loginForm").hidden = mode !== "login";
-  $("#passwordForm").hidden = mode !== "password";
 }
 async function enterDashboard() {
   try {
     const session = await api("/api/admin/session");
     $("#adminUser").textContent = `Signed in as ${session.email}`;
   } catch (error) {
-    if (error.status === 403) {
-      showAuth("No owner access", "You are signed in, but this account does not have the owner role. Ask the site owner to add the admin role to your account.");
-      $("#loginForm").hidden = false;
-      await logout().catch(() => {});
-      return;
-    }
-    showAuth("Owner sign-in", "Sign in with the account that has owner access.");
-    if (error.status !== 401) message("#authMessage", error.message, true);
+    showAuth(error.status === 403 ? "Email not authorised" : "Cloudflare sign-in required",
+      error.status === 403
+        ? "This Control Room is restricted to anilchodicat222@gmail.com. Sign out of the other Cloudflare account and try again."
+        : "Use the secure Cloudflare email one-time PIN screen to access the private Control Room.");
+    if (error.status !== 401 && error.status !== 403) message("#authMessage", error.message, true);
     return;
   }
   $("#authScreen").hidden = true;
@@ -92,48 +83,11 @@ async function loadProducts() {
   source = data.source;
   products = data.products.length ? data.products : structuredClone(BUNDLED);
   setDirty(false);
-  if (source === "bundled") message("#adminMessage", "The live site is using the catalog bundled with the website. Publishing saves your edited catalog to the database and the live site switches to it.");
+  if (source === "bundled") message("#adminMessage", "The live site is using the catalog bundled with the website. Publishing saves your edited catalog to Cloudflare D1 and the live site switches to it.");
 }
-$("#loginForm").addEventListener("submit", async event => {
-  event.preventDefault();
-  const form = new FormData(event.target);
-  message("#authMessage", "Signing in…");
-  try {
-    await login(String(form.get("email")), String(form.get("password")));
-    message("#authMessage", "");
-    await enterDashboard();
-  } catch (error) {
-    message("#authMessage", authError(error), true);
-  }
-});
-$("#forgotBtn").addEventListener("click", async () => {
-  const email = $("#loginForm").elements.email.value.trim();
-  if (!email) return message("#authMessage", "Enter your email first, then choose Forgot password.", true);
-  try {
-    await requestPasswordRecovery(email);
-    message("#authMessage", "If that account exists, a reset link is on its way.");
-  } catch (error) {
-    message("#authMessage", authError(error), true);
-  }
-});
-$("#passwordForm").addEventListener("submit", async event => {
-  event.preventDefault();
-  const password = String(new FormData(event.target).get("password"));
-  try {
-    if (pendingInviteToken) await acceptInvite(pendingInviteToken, password);
-    else await updateUser({ password });
-    pendingInviteToken = null;
-    history.replaceState(null, "", "/admin/");
-    await enterDashboard();
-  } catch (error) {
-    message("#authMessage", authError(error), true);
-  }
-});
-$("#logoutBtn").addEventListener("click", async () => {
+$("#logoutBtn").addEventListener("click", () => {
   if (dirty && !confirm("You have unpublished changes. Sign out anyway?")) return;
-  await logout().catch(() => {});
-  dirty = false;
-  showAuth("Signed out", "Sign in again to manage the catalog.");
+  window.location.href = "/cdn-cgi/access/logout";
 });
 
 /* ---------- Views ---------- */
@@ -287,18 +241,4 @@ function importProducts(event) {
 }
 
 /* ---------- Start ---------- */
-(async function start() {
-  try {
-    const result = await handleAuthCallback();
-    if (result?.type === "invite") {
-      pendingInviteToken = result.token;
-      return showAuth("Accept your invite", "Choose a password to finish setting up your owner account.", "password");
-    }
-    if (result?.type === "recovery") return showAuth("Reset your password", "Choose a new password for your account.", "password");
-  } catch (error) {
-    message("#authMessage", authError(error), true);
-  }
-  const user = await getUser();
-  if (user) await enterDashboard();
-  else showAuth("Owner sign-in", "This area is for the site owner. Sign in with the account that has owner access.");
-})();
+enterDashboard();
