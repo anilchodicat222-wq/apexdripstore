@@ -1,32 +1,39 @@
 # APEXDRIP STORE
 
-An affiliate-first product discovery website for gaming gear, tech, audio, computer accessories, creator gadgets and lifestyle finds, organised by region (India, USA, UK, Chile and International).
+An independent product-discovery and buying-research website for gaming gear, technology, audio, computer accessories, creator gadgets, software and lifestyle products. Regional listings are organised for India, the USA, the UK, Chile and international stores.
 
-## What's in the project
-- **Storefront** (`index.html`, `app.js`, `styles.css`): The Hub, department pages (`#gaming`, `#technology`, `#audio`, `#accessories`, `#creator`, `#gadgets`, `#lifestyle`, `#software`, `#deals`, `#discover`), a Shop by Region section, buying guide cards and the existing sponsored banners.
-- **Catalog data** (`catalog.js`): every product, with region, currency, retailer, link type (affiliate or retailer), shipping note and, only where checked, a price with the date it was checked.
-- **Shared product cards** (`product-ui.js`): used by the storefront, guides and regional pages.
-- **Static SEO pages** (generated): `/guides/` with five buying guides, `/regions/` with five regional shops, plus `/about`, `/contact`, `/disclosure`, `/privacy`, `/terms`, `sitemap.xml` and `robots.txt`.
-- **Owner dashboard** (`/admin/`, APEXDRIP / CONTROL ROOM): sign-in with Netlify Identity; product changes are published to Netlify Database through the server API.
-- **Server API** (`netlify/server/`): `GET /api/products` (public, read-only) and `/api/admin/*` (owner only, checked on the server).
+## Site structure
 
-## Editing content
-- Guide text: `scripts/guides-content.mjs`. Page templates: `scripts/generate-pages.mjs`.
-- After changing the catalog or guide text, run `npm run pages` and commit the regenerated HTML.
-- The homepage product sections (Trending Products, Shop by Region, Featured Deals, Departments and the default catalog) are pre-rendered into `index.html` from `catalog.js` by `scripts/prerender-home.mjs`, so cards show without JavaScript. This runs with `npm run pages` and again on every deploy. Keep the `<!--prerender:…-->` markers in `index.html`. Trending Products shows 12 cards and puts products with a checked price and an affiliate link first, then other checked prices, then other affiliate links (`trendingPicks` in `product-ui.js`). Change the count in both `app.js` and `scripts/prerender-home.mjs`.
-- Day-to-day product edits can be made in the Control Room instead. Published edits update the storefront and refresh the product cards on guide and region pages. The pre-rendered HTML on those pages comes from `catalog.js`, so copy important changes back into `catalog.js` (Export JSON in the dashboard helps) and regenerate.
+- **Storefront** — `index.html`, `app.js` and `styles.css` power THE HUB and its product departments.
+- **Catalog** — `catalog.js` is the source of truth for product descriptions, images, regional stores, affiliate links, shipping notes and dated price snapshots.
+- **Product interface** — `product-ui.js` renders shared product cards, price labels and retailer links.
+- **Buying guides** — `scripts/guides-content.mjs` stores original guide and comparison content.
+- **Static page generator** — `scripts/generate-pages.mjs` builds guide pages, regional pages, policy pages, review methodology and the sitemap.
+- **Reviews** — `reviews/` contains the editorial comparison pages, including USA and UK buyer information.
+- **Policies** — About, contact, affiliate disclosure, privacy, terms and review methodology pages are public and linked from the site footer.
 
-## Owner access (one-time setup)
-1. In the Netlify dashboard, open Identity, set registration to **Invite only**, and invite your email.
-2. Accept the invite from the email (the link opens the Control Room so you can set a password).
-3. Open your user in the Identity list and add the role `admin`.
-Only users with the `admin` role can read or change the catalog through `/api/admin/*`. The `/admin/` page itself is just a sign-in screen; it holds no data or secrets.
+## Publishing and editing
+
+This is a static website. There are no visitor accounts, public sign-in pages, admin dashboard, server API or database requirement.
+
+1. Edit product details in `catalog.js`.
+2. Edit guide content in `scripts/guides-content.mjs`.
+3. Run `npm run pages` to regenerate SEO pages, regional catalogs and the sitemap.
+4. Review the generated HTML and commit the changes to the `main` branch.
+5. The connected hosting deployment publishes the static site from GitHub.
+
+The homepage product sections are pre-rendered from `catalog.js` by `scripts/prerender-home.mjs`, so core product content is present in the HTML without requiring browser JavaScript.
+
+## Editorial standards
+
+Buying guides identify research-based analysis and do not imply hands-on testing unless a page documents the actual sample, test period, tasks and measurements. Specifications should be checked against the exact manufacturer model and regional retailer SKU. Prices are snapshots: never enter a price that has not been checked on the retailer's site, and retain the actual `priceCheckedOn` date. Readers should confirm stock, taxes, shipping, returns and warranty with the retailer before purchasing.
+
+Read the public [review methodology](https://apexdripstore.com/review-methodology/) and [affiliate disclosure](https://apexdripstore.com/disclosure).
+
+## Analytics and advertising
+
+The public site uses Google Tag Manager / Google Analytics 4 and includes Google AdSense publisher code. The AdSense publisher file is `ads.txt`. The privacy policy describes analytics, advertising, affiliate tracking and third-party services. Publishers must separately configure any Google-certified consent management platform required for personalised ads in the UK, EEA or Switzerland.
 
 ## Affiliate links
-Cards labelled “Affiliate link” use your tracking links (Redragon `aff=7443` / APEX10, REDMAGIC, ASUS, Lenovo Chile and the sponsored banners). Cards labelled “Retailer link” go straight to the official store until you add an approved tracking URL in the Control Room and switch the link type to Affiliate.
 
-## Prices
-Never enter a price you haven't checked on the retailer's site. Record the date in “Price checked on”. Unchecked products show “Price on retailer site”.
-
-## Build
-Netlify runs `npm run build`, which copies the site into `dist/` and bundles the Control Room script. Database migrations live in `netlify/database/migrations/` and are applied automatically on deploy.
+Some links are affiliate links and may earn APEXDRIP a commission on qualifying purchases, at no extra cost to the reader. Other links go directly to retailer websites. Link labels and the full disclosure explain the difference.

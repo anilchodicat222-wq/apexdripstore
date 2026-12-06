@@ -6,6 +6,7 @@ import { guides } from "./guides-content.mjs";
 
 const ROOT = path.resolve(path.dirname(new URL(import.meta.url).pathname), "..");
 const SITE = "https://apexdripstore.com";
+const assetUrl = value => String(value).startsWith('http://') || String(value).startsWith('https://') ? String(value) : SITE + '/' + String(value).replace(/^\/+/, '');
 // catalog.js and product-ui.js are browser scripts that also attach themselves to globalThis.
 await import(path.join(ROOT, "catalog.js"));
 await import(path.join(ROOT, "product-ui.js"));
@@ -99,7 +100,7 @@ function layout({ title, description, canonical, image = "/assets/og-apexdrip.jp
   <meta property="og:title" content="${esc(title.replace(/ \| APEXDRIP$/, ""))}">
   <meta property="og:description" content="${esc(description)}">
   <meta property="og:url" content="${url}">
-  <meta property="og:image" content="${SITE}${image}">
+  <meta property="og:image" content="${esc(assetUrl(image))}">
   <meta name="twitter:card" content="summary_large_image">
   <link rel="icon" href="/assets/favicon.png" type="image/png">
   <link rel="apple-touch-icon" href="/assets/apple-touch-icon.png">
@@ -122,7 +123,7 @@ ${body}
 }
 function banner({ crumbs, eyebrow, titleHtml, intro = "", images, extra = "" }) {
   return `  <section class="wrap page-banner" aria-labelledby="page-title">
-    <div class="collection-slides" aria-hidden="true">${images.map((src, index) => `<img${index ? ' loading="lazy"' : ' class="is-active"'} src="/${src}" alt="" width="640" height="420">`).join("")}</div>
+    <div class="collection-slides" aria-hidden="true">${images.map((src, index) => `<img${index ? ' loading="lazy"' : ' class="is-active"'} src="${esc(assetUrl(src))}" alt="" width="640" height="420">`).join("")}</div>
     <div class="collection-copy">
       <nav class="breadcrumb" aria-label="Breadcrumb">${crumbs.map(([href, label]) => href ? `<a href="${href}">${esc(label)}</a><span>/</span>` : `<span aria-current="page">${esc(label)}</span>`).join("")}</nav>
       <span class="eyebrow">${eyebrow}</span>
@@ -197,9 +198,9 @@ ${renderGuideBody(guide)}
     </div>
   </article>`;
   write(`guides/${guide.slug}/index.html`, layout({
-    title: guide.metaTitle, description: guide.description, canonical, image: `/${guide.hero}`, type: "article", active: "guides", body,
+    title: guide.metaTitle, description: guide.description, canonical, image: guide.hero, type: "article", active: "guides", body,
     jsonLd: [
-      { "@type": "Article", headline: guide.title, description: guide.description, image: `${SITE}/${guide.hero}`, datePublished: TODAY, dateModified: TODAY, author: EDITORIAL_AUTHOR, publisher: { "@type": "Organization", name: "APEXDRIP", logo: { "@type": "ImageObject", url: `${SITE}/assets/logo.webp` } }, mainEntityOfPage: `${SITE}${canonical}` },
+      { "@type": "Article", headline: guide.title, description: guide.description, image: assetUrl(guide.hero), datePublished: TODAY, dateModified: TODAY, author: EDITORIAL_AUTHOR, publisher: { "@type": "Organization", name: "APEXDRIP", logo: { "@type": "ImageObject", url: `${SITE}/assets/logo.webp` } }, mainEntityOfPage: `${SITE}${canonical}` },
       breadcrumbLd(crumbs),
       { "@type": "ItemList", name: `${guide.title}: products mentioned`, itemListElement: [...new Set(pickedIds)].map((id, index) => ({ "@type": "ListItem", position: index + 1, name: byId[id].name, url: byId[id].affiliateUrl })) },
     ],
@@ -210,7 +211,7 @@ ${renderGuideBody(guide)}
   const body = `${banner({ crumbs, eyebrow: '<svg class="icon"><use href="#i-book"/></svg> BUY SMARTER', titleHtml: "BUYING <em>GUIDES.</em>", intro: "Practical PC-building advice, product comparisons and buying guides for gaming laptops, monitors, keyboards, mice, headsets and creator gadgets, with clear regional shopping information.", images: ["assets/gaming-setup.webp", "assets/keyboard.webp", "assets/headphones.webp", "assets/creator-gear.webp"] })}
   <section class="section wrap" aria-labelledby="guides-list">
     <h2 id="guides-list" class="visually-hidden">All guides</h2>
-    <div class="guide-grid">${guides.map(guide => `<a class="guide-card" href="/guides/${guide.slug}/"><img src="/${guide.hero}" alt="${esc(guide.heroAlt)}" width="820" height="500" loading="lazy" decoding="async"><span class="guide-kicker">${esc(guide.kicker)} · ${esc(guide.reading.toUpperCase())}</span><h3>${esc(guide.title)}</h3><p>${esc(guide.description)}</p></a>`).join("")}</div>
+    <div class="guide-grid">${guides.map(guide => `<a class="guide-card" href="/guides/${guide.slug}/"><img src="${esc(assetUrl(guide.hero))}" alt="${esc(guide.heroAlt)}" width="820" height="500" loading="lazy" decoding="async"><span class="guide-kicker">${esc(guide.kicker)} · ${esc(guide.reading.toUpperCase())}</span><h3>${esc(guide.title)}</h3><p>${esc(guide.description)}</p></a>`).join("")}</div>
     <section class="section wrap" aria-labelledby="reviews-feature-title"><div class="info-copy"><span class="eyebrow">INDEPENDENT BUYING RESEARCH</span><h2 id="reviews-feature-title">Reviews &amp; <em>Comparisons</em></h2><p>Explore dedicated product reviews, side-by-side comparison tables and buying advice with separate USA and UK retailer links. We label research-based analysis clearly and only show prices when a regional listing has been checked.</p><div class="related-links"><a href="/reviews/">Explore Reviews &amp; Comparisons →</a><a href="/reviews/lenovo-legion-vs-loq-usa-uk-2026/">Gaming laptop comparison →</a><a href="/reviews/corsair-one-i600-vs-a600-usa-uk-2026/">CORSAIR ONE comparison →</a></div></div></section>
     <p>Read our <a href="/review-methodology/">product review and comparison methodology</a> to understand how we research specifications, distinguish hands-on tests from research-based analysis and handle affiliate links.</p>
     <p class="brand-note">Our guides contain affiliate links. APEXDRIP may earn a commission on qualifying purchases at no extra cost to you. <a href="/disclosure">Learn more</a>.</p>
@@ -301,6 +302,7 @@ ${content}
   write(file, layout({ title, description, canonical, active, body, extraScripts, jsonLd: [breadcrumbLd(crumbs)] }));
 }
 const UPDATED = `<p class="article-meta"><span>Last updated ${esc(UI.formatDate(TODAY))}</span></p>`;
+const POLICY_UPDATED = `<p class="article-meta"><span>Last updated 6 Dec 2026</span></p>`;
 infoPage({
   file: "disclosure.html", canonical: "/disclosure", crumb: "Affiliate Disclosure",
   title: "Affiliate Disclosure | APEXDRIP", description: "How APEXDRIP earns money: we may earn a commission when you buy through qualifying links, at no extra cost to you. Learn how we label links and choose products.",
@@ -327,24 +329,30 @@ infoPage({
 });
 infoPage({
   file: "privacy.html", canonical: "/privacy", crumb: "Privacy Policy",
-  title: "Privacy Policy | APEXDRIP", description: "How APEXDRIP handles information: contact form messages, the owner sign-in, cookies used by affiliate links and third-party retailers.",
+  title: "Privacy Policy | APEXDRIP", description: "How APEXDRIP handles contact messages, website analytics, advertising, affiliate links, cookies and privacy choices.",
   eyebrow: "YOUR DATA", titleHtml: "PRIVACY <em>POLICY.</em>", images: ["assets/cybersecurity.webp", "assets/web-tools.webp", "assets/laptop.webp", "assets/phones.webp"],
-  content: `${UPDATED}
-<p>This policy explains what information APEXDRIP (apexdripstore.com) collects and how it's used. APEXDRIP is a product discovery website: we do not offer public user accounts, on-site checkout or payment processing.</p>
-<h2>Information you give us</h2>
-<p>When you send a message through our <a href="/contact">contact form</a>, we receive the name, email address, optional company name and message you provide. We use it only to reply to you and keep a record of the conversation. The form is processed by our hosting provider, Netlify, which stores submissions for us. We do not sell this information.</p>
-<h2>Owner sign-in</h2>
-<p>The site has a private management area used only by the site owner. Signing in uses Netlify Identity, which sets cookies needed to keep the owner signed in. Visitors who don't sign in are not affected.</p>
-<h2>Cookies and affiliate links</h2>
-<p>We don't use advertising cookies on our own pages. When you click an affiliate link, the retailer or affiliate network may set cookies or use similar technology to record that you came from APEXDRIP, so a commission can be attributed if you make a qualifying purchase. Those cookies are controlled by the retailer or network under their own privacy policies.</p>
-<h2>Server logs</h2>
-<p>Like most websites, our hosting provider automatically processes technical data such as IP address, browser type and pages requested in order to deliver the site, keep it secure and diagnose problems.</p>
+  content: `${POLICY_UPDATED}
+<p>This policy explains how APEXDRIP (apexdripstore.com) handles information when you visit our independent product-discovery and buying-research website. Visitors do not need an account to browse. We do not provide visitor accounts, member profiles, on-site checkout or payment processing.</p>
+<h2>Information you provide</h2>
+<p>If you contact us through our <a href="/contact">contact form</a>, the information you submit may include your name, email address, company or brand, topic and message. The form is delivered using FormSubmit, a third-party form service. FormSubmit processes the submission so it can be delivered to us; its own privacy terms also apply. We use your message to respond and handle the inquiry. Please do not send sensitive personal information.</p>
+<h2>Website hosting and security</h2>
+<p>The website is published using Cloudflare's web infrastructure, and its source code is maintained in GitHub. Hosting, delivery and security services may process technical information such as IP address, browser and device details, requested pages, timestamps and diagnostic or security events to operate and protect the website. Visitors do not need a GitHub account to browse.</p>
+<h2>Analytics and tag management</h2>
+<p>We use Google Tag Manager to manage website tags and Google Analytics 4 to understand aggregate website usage, including pages viewed, interaction events, traffic sources and browser or device information. These services may use cookies or similar technologies and may process online identifiers, IP-related technical information and approximate location information. See <a href="https://policies.google.com/privacy" target="_blank" rel="noopener">Google's Privacy Policy</a> for more information.</p>
+<h2>Advertising</h2>
+<p>We use Google AdSense. If ads are served, Google and its partners may use cookies, device identifiers or similar technologies to store and access information on your device, measure ad performance, limit repeated ads, prevent fraud and, where permitted by your settings and applicable law, show personalised or non-personalised advertising. Learn how Google uses information from sites that use its services in <a href="https://policies.google.com/technologies/ads" target="_blank" rel="noopener">Google's advertising technologies information</a> and review available controls through <a href="https://myadcenter.google.com/" target="_blank" rel="noopener">Google My Ad Center</a>.</p>
+<h2>Affiliate links and partner technologies</h2>
+<p>Some links are affiliate links. Retailers or affiliate networks may use cookies, tracking links or similar technologies to attribute a visit or qualifying purchase. APEXDRIP may use affiliate measurement services, including Impact and Skimlinks, which can process click, referral, device and transaction-attribution information. Third-party partners control their own technologies and privacy practices.</p>
+<h2>Cookies and your choices</h2>
+<p>Cookies and similar technologies may be used by analytics, advertising, affiliate measurement, security and third-party services. You can manage or delete cookies through your browser settings. Blocking cookies may affect some site features or affiliate attribution. Google also provides controls through Google My Ad Center and its privacy settings. APEXDRIP does not currently provide a separate on-site cookie preference centre. For personalised advertising to visitors in the UK, EEA or Switzerland, Google requires publishers to use a Google-certified CMP integrated with the IAB Transparency and Consent Framework. APEXDRIP is not claiming that a CMP is already configured; the publisher must complete the relevant consent setup in AdSense before serving personalised ads in those regions. Applicable local consent requirements must be respected.</p>
 <h2>Third-party websites</h2>
-<p>Product links take you to third-party stores. Their privacy policies, cookies and terms apply once you leave APEXDRIP.</p>
-<h2>Your choices</h2>
-<p>You can block or delete cookies in your browser settings. To ask about, correct or delete a message you've sent us, contact us through the <a href="/contact">contact form</a>. Please don't submit sensitive personal information through this website.</p>
-<h2>Changes</h2>
-<p>If we add analytics, advertising or other services, we'll update this policy to describe them before they're used. The date at the top shows when it last changed.</p>
+<p>Product links may take you to retailers, marketplaces, social networks or other third-party websites. Their privacy policies, cookies, prices, shipping terms and conditions apply once you leave APEXDRIP. We do not control those websites.</p>
+<h2>Data retention and your rights</h2>
+<p>We keep contact messages only for as long as reasonably needed to respond, maintain business records and meet legal obligations. Depending on where you live, you may have rights to request access, correction or deletion of personal information, or to object to or restrict certain processing. To make a privacy request, use our <a href="/contact">contact form</a>. We may need to verify your request before acting.</p>
+<h2>Children's privacy</h2>
+<p>This website is intended for a general audience and is not designed to knowingly collect personal information from children. If you believe a child has provided personal information to us, contact us so we can review the request.</p>
+<h2>Changes to this policy</h2>
+<p>We may update this policy when our website, services or legal obligations change. The date above indicates the latest substantive revision.</p>
 <p><a class="btn btn-primary" href="/">BACK TO THE HUB ↗</a></p>`,
 });
 infoPage({
@@ -364,7 +372,7 @@ infoPage({
 <h2>5. Third-party sites</h2>
 <p>Links to other websites are provided for convenience. We don't control and aren't responsible for their content, products, policies or practices.</p>
 <h2>6. Acceptable use</h2>
-<p>Don't misuse the site: no attempts to access the owner management area without permission, interfere with the site's operation, scrape it in a way that disrupts service, or use it for unlawful purposes.</p>
+<p>Don't interfere with the site's operation, attempt unauthorised access to its infrastructure, scrape it in a way that disrupts service, or use it for unlawful purposes.</p>
 <h2>7. Content</h2>
 <p>Our written content, including buying guides and descriptions, is original to APEXDRIP. You may share links to it, but please don't republish it in full without permission. Brand names and trademarks belong to their owners and are used for identification only.</p>
 <h2>8. No warranty and limitation of liability</h2>
@@ -377,8 +385,11 @@ infoPage({
   file: "review-methodology/index.html", canonical: "/review-methodology/", crumb: "Review Methodology",
   title: "How APEXDRIP Reviews and Compares Products | APEXDRIP", description: "Learn how APEXDRIP researches products, compares specifications, labels hands-on tests, handles affiliate links and checks prices and regional availability.",
   eyebrow: "EDITORIAL POLICY", titleHtml: "HOW WE <em>REVIEW.</em>", images: ["assets/gaming-setup.webp", "assets/laptop.webp", "assets/keyboard.webp", "assets/creator-gear.webp"],
-  content: `${UPDATED}
+  content: `${POLICY_UPDATED}
 <p>A product recommendation should explain why a product suits a particular buyer, what its limitations are and what evidence supports the comparison. This page explains how APEXDRIP selects products and how to read our guides and buying reviews.</p>
+<h2>Editorial responsibility and author information</h2>
+<p>Our buying guides and specification comparisons are published under the <a href="/about#editorial-team">APEXDRIP Editorial Team</a> byline. The team researches product specifications, model identifiers, regional retailer listings and publicly available independent testing. The byline identifies the responsible editorial publisher; it does not mean every product has been physically tested by a named individual.</p>
+<p>Every review should state whether it is research-based or hands-on. We only describe a hands-on test when the page identifies the sample, test period, tasks, measurements and limitations. Readers can report errors through our <a href="/contact">contact page</a>; include the article URL and a reliable source so we can investigate.</p>
 <h2>Sources we use</h2>
 <p>We start with the exact manufacturer product page, technical specifications, manuals and support information. We also review retailer listings for the model number, regional configuration, availability, warranty and delivery details. For performance-sensitive comparisons, we look for independent specialist reviews that publish their testing method and results. We aim to link to primary sources when a specification could materially affect a purchase.</p>
 <h2>Research-based analysis vs hands-on testing</h2>
@@ -403,12 +414,12 @@ infoPage({
   file: "about.html", canonical: "/about", crumb: "About Us",
   title: "About APEXDRIP | Independent Gaming & Tech Product Discovery", description: "APEXDRIP is an independent product discovery site for gaming gear, tech, audio and creator gadgets, with region-specific offers for India, the USA, the UK, Chile and worldwide.",
   eyebrow: "WHO WE ARE", titleHtml: "ABOUT <em>APEXDRIP.</em>", images: ["assets/gaming-setup.webp", "assets/keyboard.webp", "assets/creator-gear.webp", "assets/streetwear.webp"],
-  content: `${UPDATED}
+  content: `${POLICY_UPDATED}
 <section id="editorial-team"><h2>Editorial team and author profile</h2><p><strong>APEXDRIP Editorial Team</strong> researches product specifications, regional retailer listings, warranty terms and independent testing references. Our articles distinguish research-based comparisons from hands-on testing; we do not claim lab results or personal testing unless a page explicitly documents it. Read our <a href="/review-methodology/">review methodology</a> for sourcing, comparison and correction standards.</p></section>\n<p><strong>APEXDRIP helps gamers, creators and tech fans find their next upgrade.</strong> We collect gaming gear, computer accessories, audio, creator gadgets, software and lifestyle finds from established brands in one place, and point you to the official store for your country.</p>
 <h2>What makes us different</h2>
 <ul>
 <li><strong>Organised by region.</strong> Every product shows the country and currency of the store that sells it, with dedicated pages for <a href="/regions/india/">India</a>, the <a href="/regions/usa/">USA</a>, the <a href="/regions/uk/">UK</a>, <a href="/regions/chile/">Chile</a> and <a href="/regions/international/">international stores</a>.</li>
-<li><strong>Honest prices.</strong> We only show a price when we've checked it on the retailer's site, and we show the date.</li>
+<li><strong>Price transparency.</strong> Where a price is displayed, the listing should show its market, currency and last-checked date. Prices can change; always confirm the retailer checkout total, delivery, taxes and stock before ordering.</li>
 <li><strong>Clear link labels.</strong> Every card says whether it uses an affiliate link or a direct retailer link.</li>
 <li><strong>Useful guides.</strong> Our <a href="/guides/">buying guides</a> explain what matters before you spend money.</li>
 </ul>

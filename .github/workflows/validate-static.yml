@@ -1,0 +1,35 @@
+name: Validate static storefront
+
+on:
+  pull_request:
+    branches: ["main"]
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+jobs:
+  validate:
+    runs-on: ubuntu-latest
+    steps:
+      - name: Check out repository
+        uses: actions/checkout@v4
+      - name: Set up Node.js
+        uses: actions/setup-node@v4
+        with:
+          node-version: 22
+      - name: Check JavaScript syntax
+        run: |
+          node --check app.js
+          node --check catalog.js
+          node --check scripts/generate-pages.mjs
+          node --check scripts/guides-content.mjs
+          node --check scripts/prerender-home.mjs
+          node --check scripts/build.mjs
+          node --check scripts/package-download.mjs
+      - name: Regenerate static pages
+        run: npm run pages
+      - name: Build public static site
+        run: npm run build
+      - name: Check whitespace errors
+        run: git diff --check
