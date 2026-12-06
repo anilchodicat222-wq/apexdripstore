@@ -1,6 +1,4 @@
-/* APEXDRIP storefront. Product data comes from catalog.js and, once the owner publishes
-   from the secure dashboard at /admin/, from the read-only /api/products endpoint.
-   No editing happens in this public script. */
+/* APEXDRIP public storefront. Product data is bundled in catalog.js; no account or sign-in is required. */
 const UI = window.ApexUI;
 const CATALOG = window.APEX_CATALOG;
 const brands = CATALOG.brands;
@@ -246,16 +244,6 @@ const HUB_TITLE = "APEXDRIP — Gaming Gear, Tech & Creator Gadgets | India, USA
 const HUB_DESCRIPTION = $('meta[name="description"]').getAttribute("content");
 function route(focusHeading = false) {
   const [hash, query] = location.hash.slice(1).split("?");
-  if (/^(invite_token|recovery_token|confirmation_token|email_change_token|access_token)=/.test(hash)) {
-    // Netlify Identity emails link to the site root; finish the flow in the Control Room.
-    location.replace("/admin/" + location.hash);
-    return;
-  }
-  if (hash === "admin") {
-    // The owner dashboard lives on its own authenticated page.
-    location.replace("/admin/");
-    return;
-  }
   const aliases = {home:"hub", tech:"technology", "best-deals":"deals", "all-products":"discover", brands:"discover", "computer-accessories":"accessories", "creator-gadgets":"creator", "audio-accessories":"audio"};
   const key = Object.hasOwn(aliases, hash) ? aliases[hash] : hash;
   const page = Object.hasOwn(pages, key) ? pages[key] : null;
