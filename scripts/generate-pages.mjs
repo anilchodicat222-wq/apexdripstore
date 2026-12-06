@@ -6,6 +6,7 @@ import { guides } from "./guides-content.mjs";
 
 const ROOT = path.resolve(path.dirname(new URL(import.meta.url).pathname), "..");
 const SITE = "https://apexdripstore.com";
+const assetUrl = value => /^https?:\\/\\//i.test(String(value)) ? String(value) : `${SITE}/${String(value).replace(/^\\/+/, "")}`;
 // catalog.js and product-ui.js are browser scripts that also attach themselves to globalThis.
 await import(path.join(ROOT, "catalog.js"));
 await import(path.join(ROOT, "product-ui.js"));
@@ -99,7 +100,7 @@ function layout({ title, description, canonical, image = "/assets/og-apexdrip.jp
   <meta property="og:title" content="${esc(title.replace(/ \| APEXDRIP$/, ""))}">
   <meta property="og:description" content="${esc(description)}">
   <meta property="og:url" content="${url}">
-  <meta property="og:image" content="${SITE}${image}">
+  <meta property="og:image" content="${esc(assetUrl(image))}">
   <meta name="twitter:card" content="summary_large_image">
   <link rel="icon" href="/assets/favicon.png" type="image/png">
   <link rel="apple-touch-icon" href="/assets/apple-touch-icon.png">
@@ -122,7 +123,7 @@ ${body}
 }
 function banner({ crumbs, eyebrow, titleHtml, intro = "", images, extra = "" }) {
   return `  <section class="wrap page-banner" aria-labelledby="page-title">
-    <div class="collection-slides" aria-hidden="true">${images.map((src, index) => `<img${index ? ' loading="lazy"' : ' class="is-active"'} src="/${src}" alt="" width="640" height="420">`).join("")}</div>
+    <div class="collection-slides" aria-hidden="true">${images.map((src, index) => `<img${index ? ' loading="lazy"' : ' class="is-active"'} src="${esc(assetUrl(src))}" alt="" width="640" height="420">`).join("")}</div>
     <div class="collection-copy">
       <nav class="breadcrumb" aria-label="Breadcrumb">${crumbs.map(([href, label]) => href ? `<a href="${href}">${esc(label)}</a><span>/</span>` : `<span aria-current="page">${esc(label)}</span>`).join("")}</nav>
       <span class="eyebrow">${eyebrow}</span>
@@ -197,9 +198,9 @@ ${renderGuideBody(guide)}
     </div>
   </article>`;
   write(`guides/${guide.slug}/index.html`, layout({
-    title: guide.metaTitle, description: guide.description, canonical, image: `/${guide.hero}`, type: "article", active: "guides", body,
+    title: guide.metaTitle, description: guide.description, canonical, image: guide.hero, type: "article", active: "guides", body,
     jsonLd: [
-      { "@type": "Article", headline: guide.title, description: guide.description, image: `${SITE}/${guide.hero}`, datePublished: TODAY, dateModified: TODAY, author: EDITORIAL_AUTHOR, publisher: { "@type": "Organization", name: "APEXDRIP", logo: { "@type": "ImageObject", url: `${SITE}/assets/logo.webp` } }, mainEntityOfPage: `${SITE}${canonical}` },
+      { "@type": "Article", headline: guide.title, description: guide.description, image: assetUrl(guide.hero), datePublished: TODAY, dateModified: TODAY, author: EDITORIAL_AUTHOR, publisher: { "@type": "Organization", name: "APEXDRIP", logo: { "@type": "ImageObject", url: `${SITE}/assets/logo.webp` } }, mainEntityOfPage: `${SITE}${canonical}` },
       breadcrumbLd(crumbs),
       { "@type": "ItemList", name: `${guide.title}: products mentioned`, itemListElement: [...new Set(pickedIds)].map((id, index) => ({ "@type": "ListItem", position: index + 1, name: byId[id].name, url: byId[id].affiliateUrl })) },
     ],
@@ -210,7 +211,7 @@ ${renderGuideBody(guide)}
   const body = `${banner({ crumbs, eyebrow: '<svg class="icon"><use href="#i-book"/></svg> BUY SMARTER', titleHtml: "BUYING <em>GUIDES.</em>", intro: "Practical PC-building advice, product comparisons and buying guides for gaming laptops, monitors, keyboards, mice, headsets and creator gadgets, with clear regional shopping information.", images: ["assets/gaming-setup.webp", "assets/keyboard.webp", "assets/headphones.webp", "assets/creator-gear.webp"] })}
   <section class="section wrap" aria-labelledby="guides-list">
     <h2 id="guides-list" class="visually-hidden">All guides</h2>
-    <div class="guide-grid">${guides.map(guide => `<a class="guide-card" href="/guides/${guide.slug}/"><img src="/${guide.hero}" alt="${esc(guide.heroAlt)}" width="820" height="500" loading="lazy" decoding="async"><span class="guide-kicker">${esc(guide.kicker)} · ${esc(guide.reading.toUpperCase())}</span><h3>${esc(guide.title)}</h3><p>${esc(guide.description)}</p></a>`).join("")}</div>
+    <div class="guide-grid">${guides.map(guide => `<a class="guide-card" href="/guides/${guide.slug}/"><img src="${esc(assetUrl(guide.hero))}" alt="${esc(guide.heroAlt)}" width="820" height="500" loading="lazy" decoding="async"><span class="guide-kicker">${esc(guide.kicker)} · ${esc(guide.reading.toUpperCase())}</span><h3>${esc(guide.title)}</h3><p>${esc(guide.description)}</p></a>`).join("")}</div>
     <section class="section wrap" aria-labelledby="reviews-feature-title"><div class="info-copy"><span class="eyebrow">INDEPENDENT BUYING RESEARCH</span><h2 id="reviews-feature-title">Reviews &amp; <em>Comparisons</em></h2><p>Explore dedicated product reviews, side-by-side comparison tables and buying advice with separate USA and UK retailer links. We label research-based analysis clearly and only show prices when a regional listing has been checked.</p><div class="related-links"><a href="/reviews/">Explore Reviews &amp; Comparisons →</a><a href="/reviews/lenovo-legion-vs-loq-usa-uk-2026/">Gaming laptop comparison →</a><a href="/reviews/corsair-one-i600-vs-a600-usa-uk-2026/">CORSAIR ONE comparison →</a></div></div></section>
     <p>Read our <a href="/review-methodology/">product review and comparison methodology</a> to understand how we research specifications, distinguish hands-on tests from research-based analysis and handle affiliate links.</p>
     <p class="brand-note">Our guides contain affiliate links. APEXDRIP may earn a commission on qualifying purchases at no extra cost to you. <a href="/disclosure">Learn more</a>.</p>
@@ -379,6 +380,9 @@ infoPage({
   eyebrow: "EDITORIAL POLICY", titleHtml: "HOW WE <em>REVIEW.</em>", images: ["assets/gaming-setup.webp", "assets/laptop.webp", "assets/keyboard.webp", "assets/creator-gear.webp"],
   content: `${UPDATED}
 <p>A product recommendation should explain why a product suits a particular buyer, what its limitations are and what evidence supports the comparison. This page explains how APEXDRIP selects products and how to read our guides and buying reviews.</p>
+<h2>Editorial responsibility and author information</h2>
+<p>Our buying guides and specification comparisons are published under the <a href="/about#editorial-team">APEXDRIP Editorial Team</a> byline. The team researches product specifications, model identifiers, regional retailer listings and publicly available independent testing. The byline identifies the responsible editorial publisher; it does not mean every product has been physically tested by a named individual.</p>
+<p>Every review should state whether it is research-based or hands-on. We only describe a hands-on test when the page identifies the sample, test period, tasks, measurements and limitations. Readers can report errors through our <a href="/contact">contact page</a>; include the article URL and a reliable source so we can investigate.</p>
 <h2>Sources we use</h2>
 <p>We start with the exact manufacturer product page, technical specifications, manuals and support information. We also review retailer listings for the model number, regional configuration, availability, warranty and delivery details. For performance-sensitive comparisons, we look for independent specialist reviews that publish their testing method and results. We aim to link to primary sources when a specification could materially affect a purchase.</p>
 <h2>Research-based analysis vs hands-on testing</h2>
