@@ -20,19 +20,6 @@ function message(target, text, isError = false) {
   element.textContent = text;
   element.classList.toggle("error", isError);
 }
-function authError(error) {
-  if (error instanceof MissingIdentityError) return "Sign-in is not available yet on this deploy. Enable Identity for the site, then try again.";
-  if (error instanceof AuthError) {
-    if (error.status === 401 || error.status === 400) return "Email or password is incorrect.";
-    if (error.status === 422) return "Check the email and password and try again.";
-    return error.message;
-  }
-  return "Something went wrong. Please try again.";
-}
-function token() {
-  const match = document.cookie.match(/(?:^|;\s*)nf_jwt=([^;]+)/);
-  return match ? decodeURIComponent(match[1]) : "";
-}
 async function api(path, options = {}) {
   const response = await fetch(path, {
     ...options,
