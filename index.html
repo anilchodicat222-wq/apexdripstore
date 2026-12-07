@@ -359,6 +359,20 @@
     @media(prefers-reduced-motion:reduce){#techGadgetsFeature .tg-scene,#techGadgetsFeature .tg-product{animation:none!important}#techGadgetsFeature .tg-scene:first-child{opacity:1;transform:none}}
   </style>
 
+<style>
+.apex-news-home{margin-top:12px}
+.apex-news-home-grid{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:16px;margin-top:20px}
+.apex-news-home-card{display:flex;flex-direction:column;overflow:hidden;min-width:0;border:1px solid #34343d;border-radius:14px;background:#111119;color:#fff;text-decoration:none;transition:transform .2s ease,border-color .2s ease}
+.apex-news-home-card:hover,.apex-news-home-card:focus-visible{transform:translateY(-4px);border-color:#ff3153;outline:none}
+.apex-news-home-card img{display:block;width:100%;aspect-ratio:16/9;object-fit:cover}
+.apex-news-home-card>div{display:flex;flex-direction:column;flex:1;padding:16px}
+.apex-news-home-card small{color:#ff637d;font-size:10px;font-weight:900;letter-spacing:1.3px}
+.apex-news-home-card h3{margin:8px 0;font-size:17px;line-height:1.3}
+.apex-news-home-card p{flex:1;color:#b8b8c2;font-size:12px;line-height:1.6}
+.apex-news-home-card span{margin-top:12px;color:#ff8196;font-size:11px;font-weight:900;letter-spacing:1px}
+@media(max-width:850px){.apex-news-home-grid{grid-template-columns:repeat(2,minmax(0,1fr))}}
+@media(max-width:540px){.apex-news-home-grid{grid-template-columns:1fr}.apex-news-home-card h3{font-size:16px}}
+</style>
 </head>
 <body>
   <svg xmlns="http://www.w3.org/2000/svg" class="icon-library" aria-hidden="true">
@@ -403,6 +417,7 @@
         <a href="/regions/">Regions</a>
         <a href="/guides/">Guides</a>
         <a href="/reviews/">Reviews &amp; Comparisons</a>
+        <a href="/news/">Tech News</a>
         <a href="/contact">Contact</a>
       </nav>
       <div class="header-actions">
@@ -542,6 +557,20 @@
     <a class="editorial-card" href="/guides/usa-gaming-pc-buying-guide/"><img src="/assets/gaming-setup.webp" alt="Gaming desktop setup" loading="lazy" width="640" height="400"><div class="editorial-card-copy"><small>USA · BUYING GUIDE</small><h3>USA Gaming PC Buying Guide</h3><p>Plan a balanced build and check US pricing, retailer terms, compatibility and warranty.</p></div></a>
   </div>
   <p class="editorial-foot">Our articles distinguish specification-based research from hands-on testing. We do not claim lab results or personal testing unless the article documents the test. See our <a href="/review-methodology/">review methodology</a>, <a href="/about#editorial-team">editorial responsibility</a> and <a href="/disclosure">affiliate disclosure</a>.</p>
+</section>
+
+
+<section class="section wrap apex-news-home" aria-labelledby="apex-news-title">
+  <div class="section-heading">
+    <div><span class="eyebrow">APEXDRIP EDITORIAL DESK · 7 DEC 2026</span><h2 id="apex-news-title">Gaming &amp; Tech <em>News</em></h2></div>
+    <a class="text-link" href="/news/">ALL TECH NEWS <svg class="icon"><use href="#i-arrow"/></svg></a>
+  </div>
+  <p class="editorial-intro">New gaming laptop announcements, PC hardware developments and upcoming technology events. Confirmed news is separated from future expectations.</p>
+  <div class="apex-news-home-grid">
+    <a class="apex-news-home-card" href="/news/ces-2027-pc-hardware-watch/"><img src="/assets/gaming-setup.webp" alt="Gaming PC setup" loading="lazy" width="640" height="400"><div><small>CES 2027 · PC HARDWARE</small><h3>What PC gamers should watch from Intel, AMD, NVIDIA and ASUS</h3><p>Confirmed event schedules and the next processor-platform updates.</p><span>READ NEWS →</span></div></a>
+    <a class="apex-news-home-card" href="/news/acer-predator-helios-nitro-2026/"><img src="/assets/laptop.webp" alt="Gaming laptop" loading="lazy" width="640" height="400"><div><small>ACER · PREDATOR &amp; NITRO</small><h3>Acer's 2026 gaming laptop lineup explained</h3><p>Predator Helios 18 AI, Nitro 16 and the Helios Neo and Nitro V families.</p><span>READ NEWS →</span></div></a>
+    <a class="apex-news-home-card" href="/news/ryzen-7525u-budget-laptop-2026/"><img src="/assets/pc-games.webp" alt="PC gaming hardware" loading="lazy" width="640" height="400"><div><small>AMD · BUDGET LAPTOPS</small><h3>Ryzen 5 7525U appears in a low-cost laptop</h3><p>What the handheld-derived processor means—and what it does not.</p><span>READ NEWS →</span></div></a>
+  </div>
 </section>
 
 <section class="section wrap" id="trending" aria-labelledby="trending-title">
@@ -1439,7 +1468,7 @@
       <nav class="footer-cols" aria-label="Footer">
         <div class="footer-links"><strong>Shop</strong><a href="#gaming">Gaming</a><a href="#technology">Technology</a><a href="#audio">Audio accessories</a><a href="#accessories">Computer accessories</a><a href="#creator">Creator gadgets</a><a href="#lifestyle">Lifestyle</a><a href="#deals">Best deals</a><a href="#discover">All products</a></div>
         <div class="footer-links"><strong>Regions</strong><a href="/regions/india/">India (INR)</a><a href="/regions/usa/">USA (USD)</a><a href="/regions/uk/">UK (GBP)</a><a href="/regions/chile/">Chile (CLP)</a><a href="/regions/international/">International</a></div>
-        <div class="footer-links"><strong>Guides &amp; Reviews</strong><a href="/reviews/">Reviews &amp; Comparisons</a><a href="/guides/best-budget-mechanical-keyboards/">Budget keyboards</a><a href="/guides/best-gaming-mice-competitive/">Competitive mice</a><a href="/guides/top-creator-desk-gadgets/">Creator gadgets</a><a href="/guides/best-gaming-headsets/">Gaming headsets</a><a href="/guides/gaming-setup-essentials/">Setup essentials</a></div>
+        <div class="footer-links"><strong>Guides, Reviews &amp; News</strong><a href="/news/">Gaming &amp; Tech News</a><a href="/reviews/">Reviews &amp; Comparisons</a><a href="/guides/best-budget-mechanical-keyboards/">Budget keyboards</a><a href="/guides/best-gaming-mice-competitive/">Competitive mice</a><a href="/guides/top-creator-desk-gadgets/">Creator gadgets</a><a href="/guides/best-gaming-headsets/">Gaming headsets</a><a href="/guides/gaming-setup-essentials/">Setup essentials</a></div>
         <div class="footer-links"><strong>Company</strong><a href="/about">About us</a><a href="/contact">Contact us</a><a href="/disclosure">Affiliate disclosure</a><a href="/privacy">Privacy policy</a><a href="/terms">Terms of use</a><a href="/review-methodology/">Review methodology</a></div>
       </nav>
     </div>
