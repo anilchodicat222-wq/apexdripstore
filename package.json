@@ -5,6 +5,6 @@
   "scripts": {
     "build": "node scripts/build.mjs",
     "pages": "node scripts/generate-pages.mjs && node scripts/prerender-home.mjs",
-    "test": "node scripts/validate-site.mjs"
+    "test": "node scripts/generate-pages.mjs && node scripts/prerender-home.mjs && node scripts/validate-site.mjs"
   }
 }
