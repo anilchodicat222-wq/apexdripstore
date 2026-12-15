@@ -1302,3 +1302,7 @@ dialog::backdrop{background:#0c0b15bf;backdrop-filter:blur(5px)}
 .product-buying-notes summary{cursor:pointer;color:var(--text);font-weight:800;letter-spacing:.03em}
 .product-buying-notes p{margin:8px 0 0;color:var(--muted)}
 .product-buying-notes strong{color:var(--text)}
+
+
+/* Distinguish multi-model retailer collections from individual products. */
+.product-kind{margin:-7px 0 13px;padding:9px 10px;border-left:2px solid var(--accent,#ff405f);background:#ff405f0b;color:var(--muted);font-size:11px;line-height:1.5;letter-spacing:.025em}
