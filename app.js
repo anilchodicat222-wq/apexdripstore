@@ -18,9 +18,8 @@ const pageDescriptions = {
   accessories: "Mechanical keyboards, wireless gaming mice, mouse pads and webcams from Logitech, HyperX, Kreo, Razer and Redragon.",
   creator: "Creator gadgets for streamers and video makers: microphones, 4K webcams, key lights and colour-accurate displays.",
   gadgets: "Useful tech gadgets: chargers, laptop coolers, phone coolers and display glasses from ASUS, REDMAGIC, Kreo and Anker.",
-  lifestyle: "Sneakers, backpacks, streetwear and everyday gear from PUMA, Adidas, Nike, ASUS TUF and more.",
   software: "Web hosting, website builders, design apps and security software for creators and small businesses.",
-  deals: "Current retailer promotions and sale pages for gaming, tech and lifestyle. Always confirm the final price at checkout.",
+  deals: "Current retailer promotions and sale pages for gaming hardware and technology. Always confirm the final price at checkout.",
   discover: "Browse the full APEXDRIP catalog with filters for store, region and category."
 };
 const icon = name => `<svg class="icon" aria-hidden="true"><use href="#i-${name}"/></svg>`;
@@ -217,14 +216,11 @@ function renderCollection(page, options) {
   $("#bestDealsGamingMega").hidden = currentPage !== "deals";
   $("#techAds").hidden = currentPage !== "technology";
   $("#techSpotlight").hidden = currentPage !== "technology";
-  $("#lifestyleAds").hidden = currentPage !== "lifestyle";
-  $("#italo-jewelry-collection").hidden = currentPage !== "lifestyle";
   $("#gamingBanners").hidden = currentPage !== "gaming";
   $("#corsairGamingAd").hidden = currentPage !== "gaming";
   $("#warThunderGamingAd").hidden = currentPage !== "gaming";
   $("#epicGamingFeature").hidden = currentPage !== "gaming";
   $("#creativeSoftwareFeature").hidden = currentPage !== "software";
-  $("#fashionDiscoverFeature").hidden = currentPage !== "lifestyle";
   $("#techGadgetsFeature").hidden = currentPage !== "gadgets";
   const guideLinks = guides.filter(guide => collectionProducts().some(guide.match));
   $("#collectionGuides").hidden = !guideLinks.length;
