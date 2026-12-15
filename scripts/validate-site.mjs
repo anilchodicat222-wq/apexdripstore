@@ -1,0 +1,72 @@
+// Lightweight regression checks for the public APEXDRIP static site.
+import fs from "node:fs";
+import path from "node:path";
+import { fileURLToPath } from "node:url";
+
+const ROOT = path.resolve(path.dirname(fileURLToPath(import.meta.url)), "..");
+await import(path.join(ROOT, "catalog.js"));
+await import(path.join(ROOT, "product-ui.js"));
+
+const catalog = globalThis.APEX_CATALOG;
+const UI = globalThis.ApexUI;
+const failures = [];
+const check = (condition, message) => { if (!condition) failures.push(message); };
+const read = relative => {
+  const file = path.join(ROOT, relative);
+  check(fs.existsSync(file), `Missing required page/file: ${relative}`);
+  return fs.existsSync(file) ? fs.readFileSync(file, "utf8") : "";
+};
+
+if (!catalog || !Array.isArray(catalog.products) || !Array.isArray(catalog.regions)) {
+  throw new Error("catalog.js did not expose the expected product and region data.");
+}
+
+const products = catalog.products;
+const regions = catalog.regions;
+const ids = products.map(product => product.id);
+check(products.length > 0, "The product catalog is empty.");
+check(new Set(ids).size === ids.length, "Product IDs must be unique.");
+check(regions.length > 0, "No shopping regions are configured.");
+
+for (const product of products) {
+  check(Boolean(product.id && product.name && product.description), `Incomplete product record: ${product.id || "(missing id)"}`);
+  check(regions.some(region => UI.regionMatches(product, region.name)), `Product is not assigned to a configured region: ${product.id}`);
+  if (product.affiliateUrl) check(Boolean(UI.webUrl(product.affiliateUrl)), `Invalid retailer/affiliate URL: ${product.id}`);
+  if (product.image) check(product.image === UI.imageUrl(product.image) || UI.imageUrl(product.image) !== UI.FALLBACK, `Invalid product image reference: ${product.id}`);
+}
+
+let regionalTotal = 0;
+for (const region of regions) {
+  const relative = `regions/${region.key}/index.html`;
+  const html = read(relative);
+  const staticCount = (html.match(/class="product-card"/g) || []).length;
+  const expected = products.filter(product => UI.regionMatches(product, region.name)).length;
+  regionalTotal += staticCount;
+  check(staticCount === expected, `${region.name} page has ${staticCount} cards; expected ${expected}.`);
+  check(html.includes(`rel="canonical"`) && html.includes(`https://apexdripstore.com/regions/${region.key}/`), `${region.name} page is missing its canonical URL.`);
+}
+check(regionalTotal === products.length, `Regional pages contain ${regionalTotal} listings; catalog contains ${products.length}.`);
+
+const home = read("index.html");
+check(home.includes(`Explore ${products.length} gaming and technology catalog listings`), "Homepage catalog-count description is out of sync with catalog.js.");
+check(home.includes('id="discover"') && home.includes('id="searchInput"'), "Homepage product discovery/search controls are missing.");
+check(home.includes('id="regionSelect"') && home.includes('id="sortSelect"'), "Homepage region/sort filters are missing.");
+check(home.includes('src="/app.js"'), "Homepage app.js entry point is missing.");
+
+for (const relative of ["about.html", "contact.html", "privacy.html", "disclosure.html", "terms.html", "reviews/index.html", "news/index.html", "regions/index.html", "sitemap.xml", "robots.txt"]) read(relative);
+const contact = read("contact.html");
+check(contact.includes('id="contactForm"') && contact.includes('type="email"') && contact.includes('name="message"'), "Contact form is missing required fields.");
+check(contact.includes("formsubmit.co/ajax/"), "Contact form delivery endpoint is missing.");
+const sitemap = read("sitemap.xml");
+check(sitemap.includes("<loc>https://apexdripstore.com/</loc>"), "Sitemap is missing the homepage.");
+check(sitemap.includes("https://apexdripstore.com/regions/"), "Sitemap is missing regional pages.");
+const robots = read("robots.txt");
+check(robots.includes("Sitemap: https://apexdripstore.com/sitemap.xml"), "robots.txt is missing the canonical sitemap URL.");
+
+if (failures.length) {
+  console.error(`APEXDRIP validation failed (${failures.length}):`);
+  failures.forEach(message => console.error(` - ${message}`));
+  process.exitCode = 1;
+} else {
+  console.log(`APEXDRIP validation passed: ${products.length} unique products across ${regions.length} regional pages; core pages, filters, contact form, sitemap and robots.txt checked.`);
+}
