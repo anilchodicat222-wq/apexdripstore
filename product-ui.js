@@ -152,8 +152,8 @@
     // Retailer category pages are collections, not single-model recommendations.
     var listingDescription = String(product.description || "");
     var isCollectionListing = product.listingType === "collection" ||
-      /\\b(?:collection link|collection rather than|collection of|range through this retailer)\\b/i.test(listingDescription) ||
-      /\\bcollection\\s*$/i.test(String(product.name || ""));
+      /\b(?:collection link|collection rather than|collection of|range through this retailer)\b/i.test(listingDescription) ||
+      /\bcollection\s*$/i.test(String(product.name || ""));
     var collectionNote = isCollectionListing
       ? '<p class="product-kind">MULTI-MODEL COLLECTION · Compare the exact model, configuration and regional terms on the retailer page.</p>'
       : "";
