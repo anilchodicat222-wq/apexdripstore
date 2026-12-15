@@ -156,9 +156,16 @@
     var details = options.interactive === false
       ? '<a class="view-product" href="' + escapeHtml(options.detailsHref || "/#discover") + '">' + escapeHtml(options.detailsLabel || "MORE LIKE THIS") + "</a>"
       : '<button class="view-product" type="button" data-view="' + id + '" aria-label="Details for ' + name + '">DETAILS <svg class="icon" aria-hidden="true"><use href="#i-arrow"/></svg></button>';
+    // Short listings get expandable, model-aware decision notes in the HTML itself.
+    // This remains useful when JavaScript is disabled and avoids adding boilerplate to detailed entries.
+    var buyerNotes = "";
+    if (String(product.description || "").length < 200) {
+      var guidance = buyerGuidance(product);
+      buyerNotes = '<details class="product-buying-notes"><summary>Buying notes</summary><p><strong>Who it may suit:</strong> ' + escapeHtml(guidance.fit) + '</p><p><strong>Trade-off:</strong> ' + escapeHtml(guidance.tradeoff) + '</p><p><strong>Before buying:</strong> ' + escapeHtml(guidance.verify) + "</p></details>";
+    }
     return '<article class="product-card" data-region="' + escapeHtml(product.region || "International") + '">' + media +
       '<div class="product-info"><div class="product-meta"><span class="product-brand">' + escapeHtml(retailerFor(product)) + '</span> <span class="region-tag">' + escapeHtml(regionLabel(product)) + "</span></div>" +
-      "<h" + heading + ' class="product-name">' + name + "</h" + heading + '><p class="product-desc">' + escapeHtml(product.description) + "</p>" +
+      "<h" + heading + ' class="product-name">' + name + "</h" + heading + '><p class="product-desc">' + escapeHtml(product.description) + "</p>" + buyerNotes +
       '<p class="product-cat">' + escapeHtml(labelFor(product.category)) + (product.type ? " / " + escapeHtml(product.type) : "") + "</p>" +
       '<div class="price-row">' + priceHtml(product) + "</div>" +
       '<div class="link-row">' + linkTag(product) + "</div>" +
