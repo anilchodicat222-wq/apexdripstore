@@ -72,6 +72,76 @@
     var rel = product.linkType === "affiliate" ? "sponsored nofollow noopener" : "nofollow noopener";
     return '<a class="' + className + '" href="' + escapeHtml(url) + '" target="_blank" rel="' + rel + '" aria-label="' + escapeHtml((label || "Shop now") + ": " + product.name + " at " + retailerFor(product)) + ' (opens in a new tab)">' + escapeHtml(label || "SHOP NOW") + ' <svg class="icon" aria-hidden="true"><use href="#i-external"/></svg></a>';
   }
+
+  // Contextual buying checks use each listing's verified category and description.
+  // They explain buyer fit and configuration checks without inventing benchmark results.
+  function buyerGuidance(product) {
+    var type = String(product.type || "").toLowerCase();
+    var description = String(product.description || "").toLowerCase();
+    var name = String(product.name || "");
+    var fit = "Shoppers comparing this exact model with alternatives in the same category.";
+    var tradeoff = "The product-family name alone does not establish the exact configuration, performance or included accessories.";
+    var verify = "Confirm the exact model or SKU, current stock, included accessories, warranty, returns and delivery to your address.";
+    if (type.includes("keyboard")) {
+      fit = description.includes("hall-effect") || description.includes("magnetic") || description.includes("rapid trigger") ? "Players who want adjustable key actuation or rapid-trigger controls, especially in games where repeated movement inputs matter." : "Players choosing a particular layout and switch feel for a mix of gaming and everyday typing.";
+      tradeoff = description.includes("wireless") ? "Wireless convenience adds charging and connection-mode considerations; check battery behaviour and whether a 2.4 GHz receiver is included." : "A wired connection avoids battery charging but requires a suitable cable route; layout and switch feel remain personal preferences.";
+      verify = "Check the exact layout (ANSI/ISO and regional legends), switch type, hot-swap support, connection modes, software compatibility and keycap language.";
+    } else if (type.includes("mouse")) {
+      fit = /mmo|multi-button|programmable controls/.test(description + " " + name.toLowerCase()) ? "Players who value additional programmable inputs and want to map game commands to the mouse." : "Players comparing mouse shape, weight and sensor features for their grip style and preferred games.";
+      tradeoff = "A high maximum DPI or button count does not guarantee better aim; shape, weight, sensor behaviour and personal comfort matter more.";
+      verify = "Check the exact weight, dimensions, handedness, sensor, polling rate, wired or wireless mode, receiver and software support.";
+    } else if (type.includes("gaming laptop") || type.includes("laptop")) {
+      fit = type.includes("gaming") ? "Players who need a portable PC and have checked that the exact GPU and cooling configuration suits their games." : "Students, professionals or creators matching the exact processor, memory, display and graphics configuration to their workload.";
+      tradeoff = "Performance can vary substantially within one product family because GPU power limits, cooling, memory and display options differ by SKU.";
+      verify = "Confirm the full SKU, CPU, GPU and GPU power limit where published, RAM configuration, display resolution/refresh rate, SSD capacity, upgrade slots, charger and regional warranty.";
+    } else if (type.includes("desktop") || type.includes("gaming pc") || type.includes("gaming pcs") || type.includes("mini pc")) {
+      fit = "Buyers who want a ready-built system and prefer to compare the exact component configuration rather than the chassis name.";
+      tradeoff = "Prebuilt configurations can differ in motherboard, power supply, cooling, memory and upgrade access even when the product family is the same.";
+      verify = "Check the exact CPU and GPU, RAM modules, SSD, power supply rating, cooling layout, dimensions, ports, upgrade options and warranty.";
+    } else if (type.includes("headset") || type.includes("audio") || type.includes("headphones") || type.includes("speaker")) {
+      fit = "Players or listeners choosing between comfort, microphone quality, connection flexibility and the audio features they will actually use.";
+      tradeoff = "Virtual surround, software EQ and microphone processing depend on platform and software support; they are not a substitute for fit and clear voice capture.";
+      verify = "Check wired/2.4 GHz/Bluetooth support, platform compatibility, microphone type, replaceable parts, included cables/dongles and return terms.";
+    } else if (type.includes("controller")) {
+      fit = /hall|tmr/.test(description) ? "Players interested in magnetic stick sensing or reduced contact wear, provided the controller supports their platform." : "Players who prefer a gamepad layout or dedicated inputs for the games and platforms they use.";
+      tradeoff = "Controller compatibility, button mapping and advanced features can vary by console, PC, firmware and connection mode.";
+      verify = "Confirm supported platforms, wired/wireless modes, stick technology, trigger options, polling claims, software support and included accessories.";
+    } else if (type.includes("monitor") || type.includes("display")) {
+      fit = "Buyers matching screen size, resolution, refresh rate and connectivity to their desk, graphics hardware and workload.";
+      tradeoff = "A higher resolution increases GPU workload; refresh rate, response behaviour, brightness and panel type should be considered together.";
+      verify = "Check the exact panel type, native resolution, refresh rate, brightness, response specification, ports, USB-C power delivery and stand adjustment.";
+    } else if (type.includes("phone") || type.includes("tablet")) {
+      fit = "Mobile players who value the listed display, processor, cooling or battery features and have confirmed their games and apps are supported.";
+      tradeoff = "High-refresh gaming and active cooling can affect battery life, size, weight and noise; headline specifications do not establish sustained performance.";
+      verify = "Check the exact chipset and regional SKU, network bands, software support, battery/charging standard, cooling behaviour, accessories and local warranty.";
+    } else if (type.includes("router") || type.includes("network")) {
+      fit = "Households or gaming setups whose broadband plan, devices and room layout can make use of the listed networking standard.";
+      tradeoff = "A Wi-Fi 7 label alone does not guarantee lower game latency; broadband quality, router placement, client support and congestion still matter.";
+      verify = "Check supported Wi-Fi bands, Ethernet port speeds, mesh compatibility, firmware support, ISP compatibility and local power/warranty details.";
+    } else if (type.includes("charger") || type.includes("charging") || type.includes("power bank")) {
+      fit = "Travellers or desk users who need the stated charging format and output for their specific devices.";
+      tradeoff = "Maximum wattage is shared or negotiated across ports and does not guarantee that every connected device charges at its peak rate.";
+      verify = "Confirm USB Power Delivery or other charging protocol, per-port output, total shared output, cable rating, device compatibility and plug type.";
+    } else if (type.includes("webcam") || type.includes("microphone") || type.includes("lighting") || type.includes("creator")) {
+      fit = "Streamers, remote workers or creators who need the listed capture, lighting or audio features in their existing setup.";
+      tradeoff = "Advertised resolution or lighting output does not by itself guarantee image quality; room light, placement, software and connection quality matter.";
+      verify = "Check supported resolution and frame rates, field of view or pickup pattern, mounting, driver/software support, ports and included cables.";
+    } else if (type.includes("chair") || type.includes("desk") || type.includes("backpack") || type.includes("bag")) {
+      fit = "Buyers whose room, desk dimensions and daily use match the product's size and intended setup.";
+      tradeoff = "Comfort and fit are personal; product photos cannot confirm ergonomic suitability or how the item fits your space.";
+      verify = "Check dimensions, weight capacity where relevant, materials, adjustment range, assembly requirements, return shipping and delivery restrictions.";
+    } else if (type.includes("collectible") || type.includes("sneaker") || type.includes("everyday gear")) {
+      fit = "Fans or lifestyle buyers who have checked the exact edition, size and intended display or everyday use.";
+      tradeoff = "Colour, fit, scale, finish and included display accessories can vary by edition or size.";
+      verify = "Confirm the selected variant, dimensions or size chart, materials, authenticity/edition details, included parts, stock and return policy.";
+    } else if (type.includes("game offers") || type.includes("tech offers") || type.includes("deals")) {
+      fit = "Shoppers who are prepared to compare the exact offer, seller and checkout terms before committing.";
+      tradeoff = "Collection and promotion pages change frequently; an offer page is not a guarantee that a particular item is in stock or discounted.";
+      verify = "Confirm seller identity, exact product/edition, activation or delivery region, condition, final checkout price, taxes and refund terms.";
+    }
+    return { fit: fit, tradeoff: tradeoff, verify: verify };
+  }
+
   function productCard(product, options) {
     options = options || {};
     var id = escapeHtml(product.id);
@@ -257,7 +327,7 @@
   root.ApexUI = {
     escapeHtml: escapeHtml, labelFor: labelFor, hasPrice: hasPrice, money: money, formatDate: formatDate, webUrl: webUrl, imageUrl: imageUrl,
     retailerFor: retailerFor, regionLabel: regionLabel, priceHtml: priceHtml, linkTag: linkTag, shopLink: shopLink, altText: altText,
-    productCard: productCard, inCollection: inCollection, regionMatches: regionMatches, byFeatured: byFeatured, loadLiveCatalog: loadLiveCatalog,
+    productCard: productCard, buyerGuidance: buyerGuidance, inCollection: inCollection, regionMatches: regionMatches, byFeatured: byFeatured, loadLiveCatalog: loadLiveCatalog,
     DEPARTMENTS: DEPARTMENTS, inDepartment: inDepartment, departmentCards: departmentCards, chipsHtml: chipsHtml, hubChipLabel: hubChipLabel, HUB_FILTERS: HUB_FILTERS,
     regionChipLabel: regionChipLabel, dealRow: dealRow, regionInfoHtml: regionInfoHtml, stripHtml: stripHtml,
     isDeal: isDeal, hasAffiliateLink: hasAffiliateLink, homepageProducts: homepageProducts, mixCategories: mixCategories, mixRegions: mixRegions, popularPicks: popularPicks, trendingPicks: trendingPicks, regionPicks: regionPicks, featuredDeals: featuredDeals,
