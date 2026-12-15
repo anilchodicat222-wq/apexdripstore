@@ -34,35 +34,6 @@
     if (target && target.tagName === "IMG" && !/product-fallback\.svg$/.test(target.getAttribute("src") || "")) target.src = UI.FALLBACK;
   }, true);
 
-  // Product grids are pre-rendered from the bundled catalog. If the owner has published
-  // updates from the Control Room, refresh them with the live data.
-  var grids = [].slice.call(document.querySelectorAll("[data-grid]"));
-  var picks = [].slice.call(document.querySelectorAll("[data-pick]"));
-  if (!UI || (!grids.length && !picks.length)) return;
-  UI.loadLiveCatalog(null).then(function (live) {
-    if (!live) return;
-    var byId = {};
-    live.forEach(function (product) { byId[product.id] = product; });
-    grids.forEach(function (grid) {
-      var list;
-      if (grid.dataset.ids) list = grid.dataset.ids.split(",").map(function (id) { return byId[id]; }).filter(Boolean);
-      else list = live.filter(function (product) {
-        return (!grid.dataset.region || UI.regionMatches(product, grid.dataset.region)) && (!grid.dataset.collection || UI.inCollection(product, grid.dataset.collection)) && (!grid.dataset.exclude || !UI.inCollection(product, grid.dataset.exclude));
-      }).sort(UI.byFeatured);
-      if (!list.length) return;
-      grid.innerHTML = list.map(function (product) {
-        return UI.productCard(product, { interactive: false, detailsHref: grid.dataset.more || "/#discover", detailsLabel: "MORE LIKE THIS", headingLevel: Number(grid.dataset.heading) || 3 });
-      }).join("");
-    });
-    picks.forEach(function (block) {
-      var product = byId[block.dataset.pick];
-      if (!product) return;
-      var price = block.querySelector(".price-row");
-      var link = block.querySelector(".pick-shop");
-      var tag = block.querySelector(".link-row");
-      if (price) price.innerHTML = UI.priceHtml(product);
-      if (tag) tag.innerHTML = UI.linkTag(product);
-      if (link) link.innerHTML = UI.shopLink(product, "buy-link");
-    });
-  });
+  // Product grids on editorial pages are pre-rendered from catalog.js during the build.
+
 })();
