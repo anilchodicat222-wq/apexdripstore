@@ -1010,7 +1010,7 @@ Redragon model availability, colours, layouts, prices and shipping vary by desti
         <p class="brand-note">APEXDRIP has not independently lab-tested these products. Product details are based on manufacturer pages or retailer listings available at the time of research. We do not publish a live price unless we can verify the exact regional listing. Product stock, seller, shipping, tax and warranty can change by country.</p>
         <h2 id="keep-exploring">Keep exploring</h2>
         <div class="related-links"><a href="/guides/gaming-mouse-comparison/">Gaming mouse comparison →</a><a href="/guides/best-gaming-accessories/">Best PC gaming accessories →</a><a href="/guides/best-budget-mechanical-keyboards/">Budget mechanical keyboards →</a><a href="/regions/">Shop by region →</a></div>`
-  }
+  },
 
   {
     slug: "india-usa-uk-gaming-tech-buying-guide",
