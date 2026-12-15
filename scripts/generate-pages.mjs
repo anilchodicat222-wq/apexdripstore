@@ -34,7 +34,7 @@ const written = [];
 function write(relative, html) {
   const file = path.join(ROOT, relative);
   fs.mkdirSync(path.dirname(file), { recursive: true });
-  fs.writeFileSync(file, html);
+  fs.writeFileSync(file, html.replace(/[ \t]+$/gm, ""));
   written.push(relative);
 }
 function need(id) {
