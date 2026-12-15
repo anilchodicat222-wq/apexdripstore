@@ -38,7 +38,7 @@ function need(id) {
 }
 const deptFor = product => {
   if (product.category === "Deals") return "/#deals";
-  const map = { Gaming: "gaming", Technology: "technology", Audio: "audio", Accessories: "accessories", Creator: "creator", Gadgets: "gadgets", Lifestyle: "lifestyle", Software: "software" };
+  const map = { Gaming: "gaming", Technology: "technology", Audio: "audio", Accessories: "accessories", Creator: "creator", Gadgets: "gadgets", Software: "software" };
   return `/#${map[product.category] || "discover"}`;
 };
 
@@ -65,7 +65,7 @@ function header(active) {
   </div></header>`;
 }
 const FOOTER = `<footer class="footer wrap">
-    <div class="footer-main"><div><a class="brand" href="/"><img class="brand-logo" src="/assets/logo.webp" alt="APEXDRIP logo" width="38" height="38"><span>APEX<span>DRIP</span></span></a><p>Level up your loot. Independent product discovery for gaming gear, tech, audio, creator gadgets and street style, organised for shoppers in India, the USA, the UK, Chile and worldwide.</p><div class="footer-social"><strong>Follow us</strong><div class="social-links"><a href="https://www.instagram.com/apexdripstore" target="_blank" rel="noopener me" aria-label="APEXDRIP on Instagram (opens in a new tab)"><svg class="icon" viewBox="0 0 24 24" aria-hidden="true"><rect x="3.5" y="3.5" width="17" height="17" rx="5"/><circle cx="12" cy="12" r="4"/><circle cx="17.2" cy="6.8" r=".7" fill="currentColor" stroke="none"/></svg><span>Instagram</span></a><a href="https://www.facebook.com/61596759547447/" target="_blank" rel="noopener me" aria-label="APEXDRIP on Facebook (opens in a new tab)"><svg class="icon" viewBox="0 0 24 24" aria-hidden="true"><path d="M14.5 3.5H17v3.6h-2.1c-.7 0-1.1.4-1.1 1.1v2.3H17l-.5 3.6h-2.7v6.4H10v-6.4H7.5v-3.6H10V7.6c0-2.5 1.6-4.1 4.5-4.1Z"/></svg><span>Facebook</span></a></div></div></div>
+    <div class="footer-main"><div><a class="brand" href="/"><img class="brand-logo" src="/assets/logo.webp" alt="APEXDRIP logo" width="38" height="38"><span>APEX<span>DRIP</span></span></a><p>Level up your loot. Independent product discovery for gaming gear, tech, audio, creator gadgets, organised for shoppers in India, the USA, the UK, Chile and worldwide.</p><div class="footer-social"><strong>Follow us</strong><div class="social-links"><a href="https://www.instagram.com/apexdripstore" target="_blank" rel="noopener me" aria-label="APEXDRIP on Instagram (opens in a new tab)"><svg class="icon" viewBox="0 0 24 24" aria-hidden="true"><rect x="3.5" y="3.5" width="17" height="17" rx="5"/><circle cx="12" cy="12" r="4"/><circle cx="17.2" cy="6.8" r=".7" fill="currentColor" stroke="none"/></svg><span>Instagram</span></a><a href="https://www.facebook.com/61596759547447/" target="_blank" rel="noopener me" aria-label="APEXDRIP on Facebook (opens in a new tab)"><svg class="icon" viewBox="0 0 24 24" aria-hidden="true"><path d="M14.5 3.5H17v3.6h-2.1c-.7 0-1.1.4-1.1 1.1v2.3H17l-.5 3.6h-2.7v6.4H10v-6.4H7.5v-3.6H10V7.6c0-2.5 1.6-4.1 4.5-4.1Z"/></svg><span>Facebook</span></a></div></div></div>
       <nav class="footer-cols" aria-label="Footer">
         <div class="footer-links"><strong>Shop</strong><a href="/#gaming">Gaming</a><a href="/#technology">Technology</a><a href="/#audio">Audio accessories</a><a href="/#accessories">Computer accessories</a><a href="/#creator">Creator gadgets</a><a href="/#deals">Best deals</a><a href="/#discover">All products</a></div>
         <div class="footer-links"><strong>Regions</strong>${orderedRegions.map(region => `<a href="/regions/${region.key}/">${esc(region.name)}${region.currency ? ` (${region.currency})` : ""}</a>`).join("")}</div>
@@ -220,7 +220,7 @@ ${renderGuideBody(guide)}
 }
 
 /* ---------------- Regions ---------------- */
-const SECTION_ORDER = [["Gaming", "Gaming"], ["Technology", "Technology"], ["Audio", "Audio Accessories"], ["Accessories", "Computer Accessories"], ["Creator", "Creator Gadgets"], ["Gadgets", "Gadgets"], ["Lifestyle", "Lifestyle"], ["Software", "Software & Tools"], ["Deals", "Deals & Promotions"]];
+const SECTION_ORDER = [["Gaming", "Gaming"], ["Technology", "Technology"], ["Audio", "Audio Accessories"], ["Accessories", "Computer Accessories"], ["Creator", "Creator Gadgets"], ["Gadgets", "Gadgets"], ["Software", "Software & Tools"], ["Deals", "Deals & Promotions"]];
 
 // Rotate brands within each category so regional pages do not show long runs from one retailer.
 function diversifyByBrand(items) {
@@ -417,12 +417,12 @@ infoPage({
 infoPage({
   file: "about.html", canonical: "/about", crumb: "About Us",
   title: "About APEXDRIP | Independent Gaming & Tech Product Discovery", description: "APEXDRIP is an independent product discovery site for gaming gear, tech, audio and creator gadgets, with region-specific offers for India, the USA, the UK, Chile and worldwide.",
-  eyebrow: "WHO WE ARE", titleHtml: "ABOUT <em>APEXDRIP.</em>", images: ["assets/gaming-setup.webp", "assets/keyboard.webp", "assets/creator-gear.webp", "assets/streetwear.webp"],
+  eyebrow: "WHO WE ARE", titleHtml: "ABOUT <em>APEXDRIP.</em>", images: ["assets/gaming-setup.webp", "assets/keyboard.webp", "assets/creator-gear.webp", "assets/gaming-chair.webp"],
   content: `${POLICY_UPDATED}
 <section id="editorial-team"><h2>Editorial team, publisher and accountability</h2>
 <p><strong>APEXDRIP Editorial Team</strong> is the named editorial publisher responsible for the site's buying guides, product research and specification comparisons. The publication focuses on gaming hardware, PC components, laptops, peripherals, creator technology and regional shopping information. Articles are prepared from manufacturer documentation, retailer configuration details and independent specialist testing where available.</p>
 <p>We do not present an anonymous team byline as proof that a product was personally tested. Research-based articles are labelled accordingly; hands-on testing is only claimed when the page identifies the tested sample, dates, method, measurements and limitations. We do not invent reviewer credentials, lab results or personal-use experience.</p>
-<p>Readers can request a correction or report a broken or misleading listing through our <a href="/contact">contact page</a>. Please include the page URL, the exact claim in question and a manufacturer or other reliable source. Material corrections should be reflected in the article's update date. See our <a href="/review-methodology/">editorial and review methodology</a>.</p></section>\n<p><strong>APEXDRIP helps gamers, creators and tech fans find their next upgrade.</strong> We collect gaming gear, computer accessories, audio, creator gadgets, software and lifestyle finds from established brands in one place, and point you to the official store for your country.</p>
+<p>Readers can request a correction or report a broken or misleading listing through our <a href="/contact">contact page</a>. Please include the page URL, the exact claim in question and a manufacturer or other reliable source. Material corrections should be reflected in the article's update date. See our <a href="/review-methodology/">editorial and review methodology</a>.</p></section>\n<p><strong>APEXDRIP helps gamers, creators and tech fans find their next upgrade.</strong> We collect gaming hardware, PC components, peripherals, audio and creator technology, then help readers compare relevant regional retailer listings.</p>
 <h2>What makes us different</h2>
 <ul>
 <li><strong>Organised by region.</strong> Every product shows the country and currency of the store that sells it, with dedicated pages for <a href="/regions/india/">India</a>, the <a href="/regions/usa/">USA</a>, the <a href="/regions/uk/">UK</a>, <a href="/regions/chile/">Chile</a> and <a href="/regions/international/">international stores</a>.</li>
@@ -431,7 +431,7 @@ infoPage({
 <li><strong>Useful guides.</strong> Our <a href="/guides/">buying guides</a> explain what matters before you spend money.</li>
 </ul>
 <h2>Brands you'll find here</h2>
-<p>Razer, Logitech and Logitech G, HyperX, Lenovo, ASUS, Acer, Kreo, Redragon, REDMAGIC, Secretlab, PUMA and more, plus software and creator tools from Hostinger, Elementor, Bitdefender, Canva and Adobe.</p>
+<p>Razer, Logitech and Logitech G, HyperX, Lenovo, ASUS, Acer, Kreo, Redragon, REDMAGIC, Secretlab and more, plus software and creator tools from Hostinger, Elementor, Bitdefender, Canva and Adobe.</p>
 <h2>How we're funded</h2>
 <p>APEXDRIP is supported by affiliate commissions from qualifying purchases, at no extra cost to you. Read our <a href="/disclosure">affiliate disclosure</a> for details.</p>
 <h2>Get in touch</h2>
