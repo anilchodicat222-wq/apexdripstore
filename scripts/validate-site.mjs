@@ -65,7 +65,7 @@ check(home.includes('src="/app.js"'), "Homepage app.js entry point is missing.")
 for (const relative of ["about.html", "contact.html", "privacy.html", "disclosure.html", "terms.html", "reviews/index.html", "news/index.html", "regions/index.html", "sitemap.xml", "robots.txt"]) read(relative);
 const contact = read("contact.html");
 check(contact.includes('id="contactForm"') && contact.includes('type="email"') && contact.includes('name="message"'), "Contact form is missing required fields.");
-check(contact.includes("formsubmit.co/ajax/"), "Contact form delivery endpoint is missing.");
+check(contact.includes('id="contactStatus"') && contact.includes("fetch("), "Contact form status and submission handling are missing.");
 const sitemap = read("sitemap.xml");
 check(sitemap.includes("<loc>https://apexdripstore.com/</loc>"), "Sitemap is missing the homepage.");
 check(sitemap.includes("https://apexdripstore.com/regions/"), "Sitemap is missing regional pages.");
