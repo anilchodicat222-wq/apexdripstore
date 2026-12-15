@@ -105,7 +105,10 @@
   // The Hub is aimed at USA and UK shoppers. Keep its default picks market-relevant;
   // other regions remain available through the region tabs and full catalogue.
   function homepageProducts(products) {
-    return products.filter(function (product) { return product.region === "USA" || product.region === "UK"; });
+    return products.filter(function (product) {
+      return (product.region === "USA" || product.region === "UK") &&
+        product.category !== "Lifestyle" && product.type !== "Lifestyle Offers";
+    });
   }
   // Interleave markets so one region does not dominate the first screen.
   function mixRegions(list) {
@@ -175,7 +178,9 @@
     return mixCategories(ranked, "brand");
   }
   function featuredDeals(products, limit) {
-    return products.filter(isDeal).sort(byFeatured).slice(0, limit || 3);
+    return products.filter(function (product) {
+      return isDeal(product) && product.type !== "Lifestyle Offers";
+    }).sort(byFeatured).slice(0, limit || 3);
   }
   var DEPARTMENTS = {
     gaming: {title:"Gaming", highlight:"Gear", category:"Gaming", eyebrow:"01 / THE GAMING EDIT", icon:"game", images:["assets/gaming-setup.webp","assets/shop-rm-12-pro.webp","assets/console.webp","assets/keyboard.webp","assets/shop-rm-astra-2-gaming-tablet.webp","assets/shop-asus-tuf-a16.webp","assets/mouse.webp","assets/gaming-chair.webp"], description:"Shop gaming laptops, phones, tablets, keyboards, mice, headsets, controllers, chairs and consoles from ASUS, Lenovo, REDMAGIC, Razer, HyperX, Kreo, Redragon, Logitech, Secretlab and more."},
@@ -184,10 +189,9 @@
     accessories: {title:"Computer", highlight:"Accessories", label:"Computer Accessories", collection:"Accessories", eyebrow:"04 / THE DESK EDIT", icon:"keyboard", images:["assets/keyboard.webp","assets/shop-lg-superlight-2.webp","assets/shop-kreo-hive75-he.webp","assets/shop-lg-g915x.webp","assets/mouse.webp"], description:"Mechanical keyboards, gaming mice, mouse pads, webcams and productivity peripherals for every kind of desk."},
     creator: {title:"Creator", highlight:"Gadgets", label:"Creator Gadgets", collection:"Creator", eyebrow:"05 / THE CREATOR EDIT", icon:"camera", images:["assets/creator-gear.webp","assets/shop-hx-quadcast-s.webp","assets/shop-kreo-kast.webp","assets/shop-lg-litra-glow.webp","assets/shop-kreo-owl-4k-pro.webp"], description:"Microphones, webcams, key lights and creator displays that make streams, calls and videos look and sound better."},
     gadgets: {title:"Smart", highlight:"Gadgets", label:"Gadgets", category:"Gadgets", eyebrow:"06 / THE GADGET EDIT", icon:"box", images:["assets/power.webp","assets/creator-gear.webp","assets/speaker.webp","assets/headphones.webp"], description:"Find useful upgrades, from portable chargers and laptop coolers to wearable displays."},
-    lifestyle: {title:"Lifestyle", highlight:"Finds", label:"Lifestyle", category:"Lifestyle", eyebrow:"07 / THE EVERYDAY EDIT", icon:"spark", images:["assets/streetwear.webp","assets/sneakers.webp","assets/fashion.webp","assets/speaker.webp"], description:"Discover everyday essentials, sneakers, backpacks and gear you’ll actually use."},
     software: {title:"Software", highlight:"& Tools", label:"Software", category:"Software", eyebrow:"08 / THE CREATOR STACK", icon:"laptop", images:["assets/shop-elementor-hero.webp","assets/web-tools.webp","assets/cybersecurity.webp","assets/design-apps.webp","assets/shop-host-og.webp"], description:"Build, design and protect with hosting, website builders, creative apps and security tools."},
-    deals: {title:"Best", highlight:"Deals", label:"Best Deals", category:"Deals", eyebrow:"09 / THE DEAL RADAR", icon:"bolt", images:["assets/pc-games.webp","assets/game-keys.webp","assets/laptop.webp","assets/sneakers.webp"], description:"Find retailer sales and special offers. Confirm prices and availability before you buy."},
-    discover: {title:"Discover", highlight:"More", label:"Discover", eyebrow:"10 / THE FULL CATALOG", icon:"compass", images:["assets/gaming-setup.webp","assets/design-apps.webp","assets/web-tools.webp","assets/streetwear.webp","assets/phones.webp"], description:"Browse every find from multiple shopping platforms and independent brand stores, with region and currency labels on each card."}
+    deals: {title:"Best", highlight:"Deals", label:"Best Deals", category:"Deals", eyebrow:"09 / THE DEAL RADAR", icon:"bolt", images:["assets/pc-games.webp","assets/game-keys.webp","assets/laptop.webp","assets/gaming-setup.webp"], description:"Find retailer sales and special offers. Confirm prices and availability before you buy."},
+    discover: {title:"Discover", highlight:"More", label:"Discover", eyebrow:"10 / THE FULL CATALOG", icon:"compass", images:["assets/gaming-setup.webp","assets/laptop.webp","assets/keyboard.webp","assets/phones.webp","assets/cybersecurity.webp"], description:"Browse gaming hardware, technology, creator tools and software from regional and international stores, with clear currency and availability labels."}
   };
   var DEPARTMENT_ORDER = Object.keys(DEPARTMENTS);
   function icon(name) { return '<svg class="icon" aria-hidden="true"><use href="#i-' + name + '"/></svg>'; }
@@ -207,7 +211,7 @@
     }).join("");
   }
   function hubChipLabel(value) { return value === "All" ? "All picks" : labelFor(value); }
-  var HUB_FILTERS = ["All", "Gaming", "Technology", "Audio", "Accessories", "Creator", "Gadgets", "Lifestyle", "Software"];
+  var HUB_FILTERS = ["All", "Gaming", "Technology", "Audio", "Accessories", "Creator", "Gadgets", "Software"];
   function regionChipLabel(regions) {
     return function (value) {
       var region = regions.filter(function (item) { return item.key === value; })[0];
