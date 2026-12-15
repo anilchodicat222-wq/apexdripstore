@@ -49,7 +49,7 @@ check(regionalTotal === products.length, `Regional pages contain ${regionalTotal
 
 const home = read("index.html");
 check(home.includes(`Explore ${products.length} gaming and technology catalog listings`), "Homepage catalog-count description is out of sync with catalog.js.");
-check(home.includes('id="discover"') && home.includes('id="searchInput"'), "Homepage product discovery/search controls are missing.");
+check(home.includes('id="allProductGrid"') && home.includes('id="searchInput"'), "Homepage product grid/search controls are missing.");
 check(home.includes('id="regionSelect"') && home.includes('id="sortSelect"'), "Homepage region/sort filters are missing.");
 check(home.includes('src="/app.js"'), "Homepage app.js entry point is missing.");
 
