@@ -9,7 +9,7 @@ import { pathToFileURL } from "node:url";
 const ROOT = path.resolve(path.dirname(new URL(import.meta.url).pathname), "..");
 const TRENDING_COUNT = 12; // keep in sync with app.js
 const REGION_COUNT = 6;
-const CATALOG_COUNT = 12;
+const CATALOG_COUNT = Number.POSITIVE_INFINITY;
 
 async function load() {
   await import(pathToFileURL(path.join(ROOT, "catalog.js")).href);
