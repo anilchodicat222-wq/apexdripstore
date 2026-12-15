@@ -44,8 +44,8 @@ export async function prerenderHome(html) {
     "results-count": `${catalogList.length} products across all regions`,
     catalog: catalogList.slice(0, CATALOG_COUNT).map(staticProductCard).join(""),
   };
-  html = html.replace(/Explore \\d+ gaming and technology catalog listings/, `Explore ${products.length} gaming and technology catalog listings`);
-  html = html.replace(/The full catalog contains \\d+ listings across all regions/, `The full catalog contains ${products.length} listings across all regions`);
+  html = html.replace(/Explore \d+ gaming and technology catalog listings/, `Explore ${products.length} gaming and technology catalog listings`);
+  html = html.replace(/The full catalog contains \d+ listings across all regions/, `The full catalog contains ${products.length} listings across all regions`);
   for (const [name, content] of Object.entries(sections)) {
     const pattern = new RegExp(`(<!--prerender:${name}-->)[\\s\\S]*?(<!--/prerender:${name}-->)`);
     if (!pattern.test(html)) throw new Error(`index.html is missing the <!--prerender:${name}--> slot`);
