@@ -16,6 +16,11 @@ const { products, regions } = catalog;
 const REGION_PRIORITY = ["usa", "uk", "india", "international", "chile"];
 const orderedRegions = regions.slice().sort((a, b) => REGION_PRIORITY.indexOf(a.key) - REGION_PRIORITY.indexOf(b.key));
 const byId = Object.fromEntries(products.map(product => [product.id, product]));
+// Every catalog product belongs on exactly one regional page, including Lifestyle picks.
+const regionalListingCount = orderedRegions.reduce((total, region) => total + products.filter(product => UI.regionMatches(product, region.name)).length, 0);
+if (regionalListingCount !== products.length) {
+  throw new Error(`Regional pages account for ${regionalListingCount} of ${products.length} catalog products; check each product region.`);
+}
 const esc = UI.escapeHtml;
 const TODAY = catalog.updated;
 const EDITORIAL_AUTHOR = {
@@ -241,7 +246,7 @@ ${DEEP_DIVE[guide.slug] || ""}
 }
 
 /* ---------------- Regions ---------------- */
-const SECTION_ORDER = [["Gaming", "Gaming"], ["Technology", "Technology"], ["Audio", "Audio Accessories"], ["Accessories", "Computer Accessories"], ["Creator", "Creator Gadgets"], ["Gadgets", "Gadgets"], ["Software", "Software & Tools"], ["Deals", "Deals & Promotions"]];
+const SECTION_ORDER = [["Gaming", "Gaming"], ["Technology", "Technology"], ["Audio", "Audio Accessories"], ["Accessories", "Computer Accessories"], ["Creator", "Creator Gadgets"], ["Gadgets", "Gadgets"], ["Lifestyle", "Lifestyle"], ["Software", "Software & Tools"], ["Deals", "Deals & Promotions"]];
 
 // Rotate brands within each category so regional pages do not show long runs from one retailer.
 function diversifyByBrand(items) {
@@ -263,7 +268,7 @@ function diversifyByBrand(items) {
 }
 
 for (const region of orderedRegions) {
-  const list = products.filter(product => UI.regionMatches(product, region.name) && product.category !== "Lifestyle" && product.type !== "Lifestyle Offers").sort((a, b) =>
+  const list = products.filter(product => UI.regionMatches(product, region.name)).sort((a, b) =>
     Number(UI.hasPrice(b)) - Number(UI.hasPrice(a)) ||
     Number(UI.hasAffiliateLink(b)) - Number(UI.hasAffiliateLink(a)) ||
     UI.byFeatured(a, b)
@@ -304,7 +309,7 @@ ${sections}`;
 {
   const crumbs = [["/", "The Hub"], [null, "Regions"]];
   const tiles = orderedRegions.map(region => {
-    const count = products.filter(product => UI.regionMatches(product, region.name) && product.category !== "Lifestyle" && product.type !== "Lifestyle Offers").length;
+    const count = products.filter(product => UI.regionMatches(product, region.name)).length;
     return `<a class="region-info" href="/regions/${region.key}/"><div class="region-info-main"><span class="region-flag" aria-hidden="true"><svg class="icon"><use href="#i-globe"/></svg></span><div><h2 style="font-size:24px">${esc(region.name)}</h2><p>${esc(region.summary)}</p></div></div><dl class="region-facts"><div><dt>Currency</dt><dd>${region.currency ? `${esc(region.currency)} (${esc(region.symbol)})` : "Local currency"}</dd></div><div><dt>Listings</dt><dd>${count}</dd></div></dl><span class="text-link">SHOP ${esc(region.name.toUpperCase())} <svg class="icon"><use href="#i-arrow"/></svg></span></a>`;
   }).join("");
   const body = `${banner({ crumbs, eyebrow: '<svg class="icon"><use href="#i-globe"/></svg> SHOP WHERE YOU LIVE', titleHtml: "SHOP BY <em>REGION.</em>", intro: "Every offer is grouped by the country of the store that sells it, so prices are always in the store's own currency and never mixed.", images: ["assets/gaming-setup.webp", "assets/shop-ln-legion-5i.webp", "assets/shop-lg-g733.webp", "assets/shop-kreo-hive75-he.webp"] })}
