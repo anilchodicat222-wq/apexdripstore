@@ -18,6 +18,7 @@ const pageDescriptions = {
   accessories: "Mechanical keyboards, wireless gaming mice, mouse pads and webcams from Logitech, HyperX, Kreo, Razer and Redragon.",
   creator: "Creator gadgets for streamers and video makers: microphones, 4K webcams, key lights and colour-accurate displays.",
   gadgets: "Useful tech gadgets: chargers, laptop coolers, phone coolers and display glasses from ASUS, REDMAGIC, Kreo and Anker.",
+  lifestyle: "Selected lifestyle and sportswear picks from PUMA and Nike, plus everyday gear for your setup.",
   software: "Web hosting, website builders, design apps and security software for creators and small businesses.",
   deals: "Current retailer promotions and sale pages for gaming hardware and technology. Always confirm the final price at checkout.",
   discover: "Browse the full APEXDRIP catalog with filters for store, region and category."
@@ -113,7 +114,7 @@ function renderRegionHub() {
 function collectionProducts() {
   const page = pages[currentPage];
   const list = page ? products.filter(product => inPage(product, page)) : products;
-  return currentPage === "deals" ? list.filter(product => product.type !== "Lifestyle Offers") : list;
+  return list;
 }
 function catalogOptions(list) {
   const valueFor = currentPage === "discover" ? product => product.category : product => product.type;

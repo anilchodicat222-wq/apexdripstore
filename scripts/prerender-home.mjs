@@ -26,19 +26,26 @@ export async function prerenderHome(html) {
   const region = regions.find(item => item.key === "usa") || regions[0];
   const editorialProducts = products.filter(product => product.category !== "Lifestyle" && product.type !== "Lifestyle Offers");
   const regionList = UI.regionPicks(editorialProducts, region.name);
-  const catalogList = UI.mixRegions(editorialProducts.slice().sort(UI.byFeatured));
+  const catalogList = UI.mixRegions(products.slice().sort(UI.byFeatured));
+  const staticProductCard = product => UI.productCard(product, {
+    interactive: false,
+    detailsHref: `/regions/${String(product.region || "International").toLowerCase()}/`,
+    detailsLabel: "BROWSE REGION",
+  });
   const sections = {
     strip: UI.stripHtml(marketProducts.map(product => product.image)),
     "hub-filters": UI.chipsHtml(UI.HUB_FILTERS, "All", UI.hubChipLabel),
-    trending: UI.trendingPicks(products, "All", TRENDING_COUNT).map(product => UI.productCard(product)).join(""),
+    trending: UI.trendingPicks(products, "All", TRENDING_COUNT).map(staticProductCard).join(""),
     "region-tabs": UI.chipsHtml(orderedRegions.map(item => item.key), region.key, UI.regionChipLabel(orderedRegions)),
     "region-info": UI.regionInfoHtml(region, regionList.length),
     "region-grid": regionList.slice(0, REGION_COUNT).map(product => UI.productCard(product)).join(""),
     deals: UI.featuredDeals(products, 3).map(UI.dealRow).join(""),
     departments: UI.departmentCards(products),
     "results-count": `${catalogList.length} products across all regions`,
-    catalog: catalogList.slice(0, CATALOG_COUNT).map(product => UI.productCard(product)).join(""),
+    catalog: catalogList.slice(0, CATALOG_COUNT).map(staticProductCard).join(""),
   };
+  html = html.replace(/Explore \\d+ gaming and technology catalog listings/, `Explore ${products.length} gaming and technology catalog listings`);
+  html = html.replace(/The full catalog contains \\d+ listings across all regions/, `The full catalog contains ${products.length} listings across all regions`);
   for (const [name, content] of Object.entries(sections)) {
     const pattern = new RegExp(`(<!--prerender:${name}-->)[\\s\\S]*?(<!--/prerender:${name}-->)`);
     if (!pattern.test(html)) throw new Error(`index.html is missing the <!--prerender:${name}--> slot`);

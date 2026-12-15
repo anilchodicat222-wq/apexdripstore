@@ -161,7 +161,7 @@
   // Never returns an empty list: a filter with no products falls back to popular picks.
   function trendingPicks(products, filter, limit) {
     limit = limit || 12;
-    var marketProducts = homepageProducts(products);
+    var marketProducts = filter === "Lifestyle" ? products.filter(function (product) { return product.category === "Lifestyle"; }) : homepageProducts(products);
     var pool = mixRegions(rankForTrending(marketProducts.filter(function (product) { return filter === "All" ? !isDeal(product) : inCollection(product, filter); })));
     var picks = filter === "All" ? mixRegions(mixCategories(pool.slice(0, limit))) : pool.slice(0, limit);
     return picks.length ? picks : popularPicks(marketProducts, limit);
@@ -179,7 +179,7 @@
   }
   function featuredDeals(products, limit) {
     return products.filter(function (product) {
-      return isDeal(product) && product.type !== "Lifestyle Offers";
+      return isDeal(product);
     }).sort(byFeatured).slice(0, limit || 3);
   }
   var DEPARTMENTS = {
@@ -189,6 +189,7 @@
     accessories: {title:"Computer", highlight:"Accessories", label:"Computer Accessories", collection:"Accessories", eyebrow:"04 / THE DESK EDIT", icon:"keyboard", images:["assets/keyboard.webp","assets/shop-lg-superlight-2.webp","assets/shop-kreo-hive75-he.webp","assets/shop-lg-g915x.webp","assets/mouse.webp"], description:"Mechanical keyboards, gaming mice, mouse pads, webcams and productivity peripherals for every kind of desk."},
     creator: {title:"Creator", highlight:"Gadgets", label:"Creator Gadgets", collection:"Creator", eyebrow:"05 / THE CREATOR EDIT", icon:"camera", images:["assets/creator-gear.webp","assets/shop-hx-quadcast-s.webp","assets/shop-kreo-kast.webp","assets/shop-lg-litra-glow.webp","assets/shop-kreo-owl-4k-pro.webp"], description:"Microphones, webcams, key lights and creator displays that make streams, calls and videos look and sound better."},
     gadgets: {title:"Smart", highlight:"Gadgets", label:"Gadgets", category:"Gadgets", eyebrow:"06 / THE GADGET EDIT", icon:"box", images:["assets/power.webp","assets/creator-gear.webp","assets/speaker.webp","assets/headphones.webp"], description:"Find useful upgrades, from portable chargers and laptop coolers to wearable displays."},
+    lifestyle: {title:"Lifestyle", highlight:"Picks", label:"Lifestyle", category:"Lifestyle", eyebrow:"07 / THE LIFESTYLE EDIT", icon:"spark", images:["assets/shop-puma-fadey2k.webp","assets/shop-puma-fade.webp","assets/sneakers.webp","assets/gaming-setup.webp"], description:"Browse selected lifestyle and sportswear picks from PUMA and Nike, alongside everyday gear that complements gaming and technology."},
     software: {title:"Software", highlight:"& Tools", label:"Software", category:"Software", eyebrow:"08 / THE CREATOR STACK", icon:"laptop", images:["assets/shop-elementor-hero.webp","assets/web-tools.webp","assets/cybersecurity.webp","assets/design-apps.webp","assets/shop-host-og.webp"], description:"Build, design and protect with hosting, website builders, creative apps and security tools."},
     deals: {title:"Best", highlight:"Deals", label:"Best Deals", category:"Deals", eyebrow:"09 / THE DEAL RADAR", icon:"bolt", images:["assets/pc-games.webp","assets/game-keys.webp","assets/laptop.webp","assets/gaming-setup.webp"], description:"Find retailer sales and special offers. Confirm prices and availability before you buy."},
     discover: {title:"Discover", highlight:"More", label:"Discover", eyebrow:"10 / THE FULL CATALOG", icon:"compass", images:["assets/gaming-setup.webp","assets/laptop.webp","assets/keyboard.webp","assets/phones.webp","assets/cybersecurity.webp"], description:"Browse gaming hardware, technology, creator tools and software from regional and international stores, with clear currency and availability labels."}
@@ -211,7 +212,7 @@
     }).join("");
   }
   function hubChipLabel(value) { return value === "All" ? "All picks" : labelFor(value); }
-  var HUB_FILTERS = ["All", "Gaming", "Technology", "Audio", "Accessories", "Creator", "Gadgets", "Software"];
+  var HUB_FILTERS = ["All", "Gaming", "Technology", "Audio", "Accessories", "Creator", "Gadgets", "Lifestyle", "Software"];
   function regionChipLabel(regions) {
     return function (value) {
       var region = regions.filter(function (item) { return item.key === value; })[0];
