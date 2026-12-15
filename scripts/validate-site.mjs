@@ -51,6 +51,13 @@ const home = read("index.html");
 check(home.includes(`Explore ${products.length} gaming and technology catalog listings`), "Homepage catalog-count description is out of sync with catalog.js.");
 check(home.includes('id="allProductGrid"') && home.includes('id="searchInput"'), "Homepage product grid/search controls are missing.");
 check(home.includes('id="regionSelect"') && home.includes('id="sortSelect"'), "Homepage region/sort filters are missing.");
+const catalogSlot = home.match(/<!--prerender:catalog-->([\\s\\S]*?)<!--\\/prerender:catalog-->/);
+const staticCatalogCards = catalogSlot ? (catalogSlot[1].match(/class="product-card"/g) || []).length : -1;
+check(staticCatalogCards === products.length, `No-JavaScript homepage catalog has ${staticCatalogCards} cards; expected all ${products.length} products.`);
+check(home.includes(`The full catalog contains ${products.length} listings across all regions`), "Homepage editorial catalog count is out of sync with catalog.js.");
+check(read("guides/india-usa-uk-gaming-tech-buying-guide/index.html").includes("Delivered cost"), "Regional buying guide is missing its landed-cost comparison.");
+check(read("guides/index.html").includes("/guides/india-usa-uk-gaming-tech-buying-guide/"), "Buying Guides index is missing the regional buying guide.");
+
 check(home.includes('src="/app.js"'), "Homepage app.js entry point is missing.");
 
 for (const relative of ["about.html", "contact.html", "privacy.html", "disclosure.html", "terms.html", "reviews/index.html", "news/index.html", "regions/index.html", "sitemap.xml", "robots.txt"]) read(relative);
