@@ -37,6 +37,15 @@ for (const product of products) {
   if (product.image) check(product.image === UI.imageUrl(product.image) || UI.imageUrl(product.image) !== UI.FALLBACK, `Invalid product image reference: ${product.id}`);
 }
 
+const regionsIndex = read("regions/index.html");
+for (const region of regions) {
+  const indexCard = new RegExp(`<a class="region-info" href="/regions/${region.key}/">[\\s\\S]*?<dt>Listings</dt><dd>(\\d+)</dd>[\\s\\S]*?</a>`);
+  const match = regionsIndex.match(indexCard);
+  const expected = products.filter(product => UI.regionMatches(product, region.name)).length;
+  check(Boolean(match), `Regions index is missing the ${region.name} summary card.`);
+  if (match) check(Number(match[1]) === expected, `${region.name} summary shows ${match[1]} listings; expected ${expected}.`);
+}
+
 let regionalTotal = 0;
 for (const region of regions) {
   const relative = `regions/${region.key}/index.html`;
