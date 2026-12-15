@@ -10,6 +10,8 @@ const SKIP = new Set(["node_modules", "dist", "scripts", "admin", "db", ".git", 
 
 // Regenerate every SEO and regional page from the current catalog before copying the site.
 await import("./generate-pages.mjs");
+// Run catalogue, regional-page, editorial-page and no-JavaScript regression checks before deployment.
+await import("./validate-site.mjs");
 
 fs.rmSync(OUT, { recursive: true, force: true });
 function copy(from, to) {
