@@ -24,8 +24,9 @@ export async function prerenderHome(html) {
   const REGION_PRIORITY = ["usa", "uk", "india", "international", "chile"];
   const orderedRegions = regions.slice().sort((a, b) => REGION_PRIORITY.indexOf(a.key) - REGION_PRIORITY.indexOf(b.key));
   const region = regions.find(item => item.key === "usa") || regions[0];
-  const regionList = UI.regionPicks(products, region.name);
-  const catalogList = UI.mixRegions(products.slice().sort(UI.byFeatured));
+  const editorialProducts = products.filter(product => product.category !== "Lifestyle" && product.type !== "Lifestyle Offers");
+  const regionList = UI.regionPicks(editorialProducts, region.name);
+  const catalogList = UI.mixRegions(editorialProducts.slice().sort(UI.byFeatured));
   const sections = {
     strip: UI.stripHtml(marketProducts.map(product => product.image)),
     "hub-filters": UI.chipsHtml(UI.HUB_FILTERS, "All", UI.hubChipLabel),
