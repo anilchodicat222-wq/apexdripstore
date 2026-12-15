@@ -105,14 +105,16 @@ function renderFeaturedDeals() {
 }
 function renderRegionHub() {
   const region = regions.find(item => item.key === hubRegion) || regions[0];
-  const list = UI.regionPicks(products, region.name);
+  const editorialProducts = products.filter(product => product.category !== "Lifestyle" && product.type !== "Lifestyle Offers");
+  const list = UI.regionPicks(editorialProducts, region.name);
   $("#regionInfo").innerHTML = UI.regionInfoHtml(region, list.length);
   $("#regionGrid").innerHTML = list.slice(0, 6).map(productCard).join("");
   revealIn($("#regionGrid"));
 }
 function collectionProducts() {
   const page = pages[currentPage];
-  return page ? products.filter(product => inPage(product, page)) : products;
+  const list = page ? products.filter(product => inPage(product, page)) : products;
+  return currentPage === "deals" ? list.filter(product => product.type !== "Lifestyle Offers") : list;
 }
 function catalogOptions(list) {
   const valueFor = currentPage === "discover" ? product => product.category : product => product.type;
