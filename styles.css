@@ -192,7 +192,11 @@ em{font-style:normal;color:var(--accent)}
 .deal-copy h3{font-size:clamp(33px,4.6vw,62px);letter-spacing:-.05em;margin:10px 0}
 .deal-copy p{color:var(--muted);margin:10px 0 19px;max-width:355px}
 .deal-list{display:grid;gap:8px}
-.deal-row{display:grid;grid-template-columns:51px 1fr auto;align-items:center;gap:12px;text-align:left;width:100%;padding:11px;border:1px solid #3a3348;border-radius:7px;background:#191725;color:var(--text);transition:border-color .2s}
+.deal-row{display:grid;grid-template-columns:51px 1fr auto;align-items:center;gap:12px;text-align:left;width:100%;padding:11px;border:1px solid #3a3348;border-radius:7px;background:#191725;color:var(--text);text-decoration:none;cursor:pointer;transition:border-color .2s}
+.deal-row>span{min-width:0}
+.deal-row .deal-summary{display:block;margin-top:5px;color:var(--muted);font-size:12px;line-height:1.5}
+.deal-row .deal-terms{display:block;margin-top:4px;color:var(--accent);font-size:11px;line-height:1.4}
+.deal-price-note{margin:12px 0;color:var(--muted);font-size:12px;line-height:1.6}
 .deal-row:hover{border-color:var(--violet)}
 .deal-row img{width:51px;height:47px;object-fit:cover;border-radius:4px;background:#252132}
 .deal-row strong,.deal-row small{display:block}
