@@ -5143,7 +5143,7 @@
       "category": "Gaming",
       "type": "Collectibles",
       "badge": "DISPLAY COLLECTIBLE",
-      "description": "A themed card display frame featuring Deathwing artwork.",
+      "description": "This Hearthstone Deathwing card display frame is a themed collectible accessory for showcasing a card. Check the retailer listing for card-size compatibility, frame dimensions, materials and included mounting hardware.",
       "image": "https://redragonshop.com/cdn/shop/files/HearthstoneDeathwingCardDisplayFrame_1.jpg?v=1778065826&width=1100",
       "affiliateUrl": "https://redragonshop.com/discount/APEX10?redirect=/products/hearthstone-deathwing-card-display-frame&aff=7443",
       "featured": false,
