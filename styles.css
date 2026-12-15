@@ -1296,3 +1296,9 @@ dialog::backdrop{background:#0c0b15bf;backdrop-filter:blur(5px)}
 .buyer-guidance h3{font-size:13px;letter-spacing:.08em;text-transform:uppercase;color:var(--text);margin:12px 0 4px}
 .buyer-guidance h3:first-child{margin-top:0}
 .buyer-guidance p{margin:0 0 8px;color:var(--muted);font-size:13px;line-height:1.65}
+
+/* Expandable buyer notes for concise product listings; works without JavaScript. */
+.product-buying-notes{margin:10px 0 12px;padding:10px 11px;border:1px solid var(--line);border-radius:7px;background:var(--panel);font-size:12px;line-height:1.55}
+.product-buying-notes summary{cursor:pointer;color:var(--text);font-weight:800;letter-spacing:.03em}
+.product-buying-notes p{margin:8px 0 0;color:var(--muted)}
+.product-buying-notes strong{color:var(--text)}
