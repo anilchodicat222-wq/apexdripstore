@@ -34,7 +34,7 @@ const written = [];
 function write(relative, html) {
   const file = path.join(ROOT, relative);
   fs.mkdirSync(path.dirname(file), { recursive: true });
-  fs.writeFileSync(file, html);
+  fs.writeFileSync(file, html.replace(/[ \t]+$/gm, ""));
   written.push(relative);
 }
 function need(id) {
@@ -75,25 +75,25 @@ const FOOTER = `<footer class="footer wrap">
         <div class="footer-links"><strong>Shop</strong><a href="/#gaming">Gaming</a><a href="/#technology">Technology</a><a href="/#audio">Audio accessories</a><a href="/#accessories">Computer accessories</a><a href="/#creator">Creator gadgets</a><a href="/#deals">Best deals</a><a href="/#discover">All products</a></div>
         <div class="footer-links"><strong>Regions</strong>${orderedRegions.map(region => `<a href="/regions/${region.key}/">${esc(region.name)}${region.currency ? ` (${region.currency})` : ""}</a>`).join("")}</div>
         <div class="footer-links"><strong>Guides, Reviews &amp; News</strong><a href="/news/">Gaming &amp; Tech News</a><a href="/reviews/">Reviews &amp; Comparisons</a><a href="/guides/best-budget-mechanical-keyboards/">Budget keyboards</a><a href="/guides/best-gaming-mice-competitive/">Competitive mice</a><a href="/guides/top-creator-desk-gadgets/">Creator gadgets</a><a href="/guides/best-gaming-headsets/">Gaming headsets</a><a href="/guides/gaming-setup-essentials/">Setup essentials</a><a href="/guides/build-your-first-gaming-pc/">Build a gaming PC</a><a href="/guides/gaming-laptops-comparison/">Laptop comparisons</a><a href="/guides/best-gaming-accessories/">PC accessories</a><a href="/guides/best-gaming-monitors/">Gaming monitors</a><a href="/guides/gaming-pc-vs-gaming-laptop/">PC vs laptop</a><a href="/guides/gaming-mouse-comparison/">Mouse comparison</a><a href="/guides/asus-tuf-a16-buying-review/">ASUS TUF A16 review</a><a href="/guides/asus-tuf-t500-buying-review/">ASUS TUF T500 review</a><a href="/guides/lenovo-legion-vs-loq-buying-review/">Lenovo Legion vs LOQ</a><a href="/guides/corsair-hs80-max-v2-max-m75-buying-review/">CORSAIR HS80 &amp; M75 review</a><a href="/guides/razer-gaming-gear-buying-review/">Razer gear review</a><a href="/guides/complete-gaming-pc-build-guide/">Complete gaming PC build</a><a href="/guides/graphics-card-comparison-2026/">GPU comparison</a><a href="/guides/gaming-cpu-comparison-2026/">CPU comparison</a><a href="/guides/gaming-monitor-buying-guide-2026/">Monitor buying guide</a><a href="/guides/best-ram-and-ssd-for-gaming-pc/">RAM &amp; SSD guide</a><a href="/guides/usa-gaming-pc-buying-guide/">USA gaming PC reviews</a><a href="/guides/uk-gaming-pc-buying-guide/">UK gaming PC reviews</a></div>
-        <div class="footer-links"><strong>Company</strong><a href="/review-methodology/">Review methodology</a><a href="/about">About us</a><a href="/contact">Contact us</a><a href="/disclosure">Affiliate disclosure</a><a href="/privacy">Privacy policy</a><a href="/terms">Terms of use</a></div>
+        <div class="footer-links"><strong>Company</strong><a href="/review-methodology/">Review methodology</a><a href="/about">About us</a><a href="/contact">Contact us</a><a href="/disclosure">Affiliate disclosure</a><a href="/privacy">Privacy policy</a><a href="__PRIVACY_SETTINGS_HREF__">Privacy and cookie settings</a><a href="/terms">Terms of use</a></div>
       </nav>
     </div>
     <div class="footer-bottom"><span>© <span id="year">2026</span> APEXDRIP</span><p>APEXDRIP may earn a commission when you buy through qualifying links, at no extra cost to you.</p></div>
   </footer>`;
 
-function layout({ title, description, canonical, image = "/assets/og-apexdrip.jpg", type = "website", active = "", body, jsonLd = [], extraScripts = "", noindex = false }) {
+function layout({ title, description, canonical, image = "/assets/og-apexdrip.jpg", type = "website", active = "", body, jsonLd = [], extraScripts = "", noindex = false, privacySafe = false }) {
   const url = `${SITE}${canonical}`;
   const ld = jsonLd.length ? `\n  <script type="application/ld+json">${JSON.stringify(jsonLd.length === 1 ? jsonLd[0] : { "@context": "https://schema.org", "@graph": jsonLd })}</script>` : "";
   return `<!DOCTYPE html>
 <html lang="en">
 <head>
-  <script async src="https://www.googletagmanager.com/gtm.js?id=GTM-NW4Z7BSJ"></script>
-  <script>
+  ${privacySafe ? "" : '<script async src="https://www.googletagmanager.com/gtm.js?id=GTM-NW4Z7BSJ"></script>'}
+  ${privacySafe ? "" : `<script>
     window.dataLayer = window.dataLayer || [];
     function gtag(){dataLayer.push(arguments);}
     gtag('js', new Date());
   </script>
-  <script async src="https://pagead2.googlesyndication.com/pagead/js/adsbygoogle.js?client=ca-pub-4677007341030707" crossorigin="anonymous"></script>
+  <script async src="https://pagead2.googlesyndication.com/pagead/js/adsbygoogle.js?client=ca-pub-4677007341030707" crossorigin="anonymous"></script>`}
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
   <meta name="theme-color" content="#0d0d14">
@@ -121,7 +121,7 @@ function layout({ title, description, canonical, image = "/assets/og-apexdrip.jp
 <main id="main-content" tabindex="-1">
 ${body}
 </main>
-  ${FOOTER}
+  ${FOOTER.replaceAll("__PRIVACY_SETTINGS_HREF__", privacySafe ? "/?privacy-choices=1" : "javascript:googlefc.callbackQueue.push(googlefc.showRevocationMessage)")}
 </body>
 </html>
 `;
@@ -319,16 +319,16 @@ ${sections}`;
 }
 
 /* ---------------- Information pages ---------------- */
-function infoPage({ file, canonical, title, description, eyebrow, titleHtml, crumb, images, content, active = "", extraScripts = "" }) {
+function infoPage({ file, canonical, title, description, eyebrow, titleHtml, crumb, images, content, active = "", extraScripts = "", privacySafe = false }) {
   const crumbs = [["/", "The Hub"], [null, crumb]];
   const body = `${banner({ crumbs, eyebrow, titleHtml, images })}
   <div class="section wrap"><div class="info-copy">
 ${content}
   </div></div>`;
-  write(file, layout({ title, description, canonical, active, body, extraScripts, jsonLd: [breadcrumbLd(crumbs)] }));
+  write(file, layout({ title, description, canonical, active, body, extraScripts, privacySafe, jsonLd: [breadcrumbLd(crumbs)] }));
 }
 const UPDATED = `<p class="article-meta"><span>Last updated ${esc(UI.formatDate(TODAY))}</span></p>`;
-const POLICY_UPDATED = `<p class="article-meta"><span>Last updated 6 Dec 2026</span></p>`;
+const POLICY_UPDATED = UPDATED;
 infoPage({
   file: "disclosure.html", canonical: "/disclosure", crumb: "Affiliate Disclosure",
   title: "Affiliate Disclosure | APEXDRIP", description: "How APEXDRIP earns money: we may earn a commission when you buy through qualifying links, at no extra cost to you. Learn how we label links and choose products.",
@@ -354,7 +354,7 @@ infoPage({
 <p><a class="btn btn-primary" href="/">BACK TO THE HUB ↗</a></p>`,
 });
 infoPage({
-  file: "privacy.html", canonical: "/privacy", crumb: "Privacy Policy",
+  file: "privacy.html", canonical: "/privacy", crumb: "Privacy Policy", privacySafe: true,
   title: "Privacy Policy | APEXDRIP", description: "How APEXDRIP handles contact messages, website analytics, advertising, affiliate links, cookies and privacy choices.",
   eyebrow: "YOUR DATA", titleHtml: "PRIVACY <em>POLICY.</em>", images: ["assets/cybersecurity.webp", "assets/web-tools.webp", "assets/laptop.webp", "assets/phones.webp"],
   content: `${POLICY_UPDATED}
@@ -370,7 +370,7 @@ infoPage({
 <h2>Affiliate links and partner technologies</h2>
 <p>Some links are affiliate links. Retailers or affiliate networks may use cookies, tracking links or similar technologies to attribute a visit or qualifying purchase. APEXDRIP may use affiliate measurement services, including Impact and Skimlinks, which can process click, referral, device and transaction-attribution information. Third-party partners control their own technologies and privacy practices.</p>
 <h2>Cookies and your choices</h2>
-<p>Cookies and similar technologies may be used by analytics, advertising, affiliate measurement, security and third-party services. You can manage or delete cookies through your browser settings. Blocking cookies may affect some site features or the ability of partners to attribute affiliate referrals. Google also provides controls through Google My Ad Center and its privacy settings. For visitors in the EEA, UK and Switzerland, we have published Google's European-regulations consent message through Google AdSense Privacy &amp; messaging. Where the message is presented, Google provides the consent choices and communicates the visitor's selection to its advertising services and participating vendors in accordance with the applicable consent framework. The availability and type of ads may depend on the visitor's choice, location and applicable law. APEXDRIP does not operate a separate, independent cookie-preference centre; Google-provided privacy and advertising controls remain available through Google's own settings. We review the AdSense consent-message configuration separately from this policy, because the exact options and legal requirements can change.</p>
+<p>Cookies and similar technologies may be used by analytics, advertising, affiliate measurement, security and third-party services. You can manage or delete cookies through your browser settings. Blocking cookies may affect some site features or the ability of partners to attribute affiliate referrals. For visitors in the EEA, UK and Switzerland, APEXDRIP uses the European regulations consent message published through Google AdSense Privacy &amp; messaging. Where the message is presented, Google provides the consent choices and communicates the visitor's selection to its advertising services and participating vendors under the applicable consent framework. Use the <strong>Privacy and cookie settings</strong> link at the bottom of the site to reopen the Google consent message and change or withdraw a previous choice. Google may also provide advertising controls through <a href="https://myadcenter.google.com/" target="_blank" rel="noopener">Google My Ad Center</a>. The availability and type of ads may depend on the visitor's choice, location and applicable law. The privacy-policy page itself does not load advertising tags, analytics tags or affiliate tracking scripts.</p>
 <h2>Third-party websites</h2>
 <p>Product links may take you to retailers, marketplaces, social networks or other third-party websites. Their privacy policies, cookies, prices, shipping terms and conditions apply once you leave APEXDRIP. We do not control those websites.</p>
 <h2>Data retention and your rights</h2>
