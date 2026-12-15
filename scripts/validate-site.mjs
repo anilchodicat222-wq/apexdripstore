@@ -69,6 +69,14 @@ check(contact.includes("formsubmit.co/ajax/"), "Contact form delivery endpoint i
 const sitemap = read("sitemap.xml");
 check(sitemap.includes("<loc>https://apexdripstore.com/</loc>"), "Sitemap is missing the homepage.");
 check(sitemap.includes("https://apexdripstore.com/regions/"), "Sitemap is missing regional pages.");
+const news = read("news/index.html");
+const newsSlugs = [...news.matchAll(/href="\\/news\\/([^/]+)\\//g)].map(match => match[1]);
+check(newsSlugs.length > 0 && new Set(newsSlugs).size === newsSlugs.length, "News index has no articles or contains duplicate article links.");
+for (const slug of newsSlugs) read(`news/${slug}/index.html`);
+check(news.includes("UPDATED 15 DECEMBER 2026"), "News index editorial update date is missing or stale.");
+for (const product of products.filter(item => String(item.description || "").length < 200)) {
+  check(UI.productCard(product).includes("product-buying-notes"), `Concise product listing is missing expandable buyer guidance: ${product.id}`);
+}
 const robots = read("robots.txt");
 check(robots.includes("Sitemap: https://apexdripstore.com/sitemap.xml"), "robots.txt is missing the canonical sitemap URL.");
 
