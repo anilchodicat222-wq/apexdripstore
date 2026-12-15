@@ -149,6 +149,14 @@
     var heading = options.headingLevel || 3;
     var badge = escapeHtml(product.badge || "APEX PICK");
     var badgeClass = product.category === "Deals" ? "badge-deal" : product.featured ? "badge-featured" : "";
+    // Retailer category pages are collections, not single-model recommendations.
+    var listingDescription = String(product.description || "");
+    var isCollectionListing = product.listingType === "collection" ||
+      /\\b(?:collection link|collection rather than|collection of|range through this retailer)\\b/i.test(listingDescription) ||
+      /\\bcollection\\s*$/i.test(String(product.name || ""));
+    var collectionNote = isCollectionListing
+      ? '<p class="product-kind">MULTI-MODEL COLLECTION · Compare the exact model, configuration and regional terms on the retailer page.</p>'
+      : "";
     var image = '<img loading="lazy" decoding="async" src="' + escapeHtml(imageUrl(product.image)) + '" alt="' + escapeHtml(altText(product)) + '" width="820" height="500">';
     var media = options.interactive === false
       ? '<a class="product-image" href="' + escapeHtml(options.detailsHref || "/#discover") + '">' + image + '<span class="product-badge ' + badgeClass + '">' + badge + "</span></a>"
@@ -165,7 +173,7 @@
     }
     return '<article class="product-card" data-region="' + escapeHtml(product.region || "International") + '">' + media +
       '<div class="product-info"><div class="product-meta"><span class="product-brand">' + escapeHtml(retailerFor(product)) + '</span> <span class="region-tag">' + escapeHtml(regionLabel(product)) + "</span></div>" +
-      "<h" + heading + ' class="product-name">' + name + "</h" + heading + '><p class="product-desc">' + escapeHtml(product.description) + "</p>" + buyerNotes +
+      "<h" + heading + ' class="product-name">' + name + "</h" + heading + '<p class="product-desc">' + escapeHtml(product.description) + "</p>" + collectionNote + buyerNotes +
       '<p class="product-cat">' + escapeHtml(labelFor(product.category)) + (product.type ? " / " + escapeHtml(product.type) : "") + "</p>" +
       '<div class="price-row">' + priceHtml(product) + "</div>" +
       '<div class="link-row">' + linkTag(product) + "</div>" +
