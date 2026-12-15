@@ -70,7 +70,7 @@ const sitemap = read("sitemap.xml");
 check(sitemap.includes("<loc>https://apexdripstore.com/</loc>"), "Sitemap is missing the homepage.");
 check(sitemap.includes("https://apexdripstore.com/regions/"), "Sitemap is missing regional pages.");
 const news = read("news/index.html");
-const newsSlugs = [...news.matchAll(/href="\\/news\\/([^/]+)\\//g)].map(match => match[1]);
+const newsSlugs = [...news.matchAll(/href="([^"]+)"/g)].map(match => match[1]).filter(href => href.startsWith("/news/")).map(href => href.split("/")[2]).filter(slug => slug && slug !== "index");
 check(newsSlugs.length > 0 && new Set(newsSlugs).size === newsSlugs.length, "News index has no articles or contains duplicate article links.");
 for (const slug of newsSlugs) read(`news/${slug}/index.html`);
 check(news.includes("UPDATED 15 DECEMBER 2026"), "News index editorial update date is missing or stale.");
