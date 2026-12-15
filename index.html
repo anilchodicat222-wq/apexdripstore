@@ -32,101 +32,6 @@
   <link rel="stylesheet" href="styles.css">
 
   <style>
-    /* Featured partner banners — scoped to the home-page showcase */
-    .partner-showcase{width:min(100% - 40px,1320px);margin:34px auto 46px}
-    .partner-showcase-head{display:flex;align-items:end;justify-content:space-between;gap:18px;margin-bottom:18px}
-    .partner-showcase-head .eyebrow{color:#ff536b;font-size:11px;font-weight:800;letter-spacing:2.5px}
-    .partner-showcase-head h2{margin-top:8px;color:#fff;font-size:clamp(23px,3vw,34px);line-height:1.1}
-    .partner-showcase-head h2 em{color:#ff3455;font-style:normal}
-    .partner-showcase-head p{max-width:430px;color:#a8a8b2;font-size:12px;line-height:1.6}
-    .partner-ad-grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:18px}
-    .partner-ad{position:relative;display:block;min-width:0;aspect-ratio:16/9;overflow:hidden;isolation:isolate;border:1px solid #34343d;border-radius:16px;background:#08090d;color:#fff;text-decoration:none;box-shadow:0 12px 36px #0008;transition:transform .25s ease,border-color .25s ease,box-shadow .25s ease}
-    .partner-ad:hover,.partner-ad:focus-visible{transform:translateY(-5px);border-color:#ff3153;box-shadow:0 18px 45px #ff173522,0 15px 35px #0009;outline:none}
-    .partner-ad:focus-visible{outline:2px solid #fff;outline-offset:4px}
-    .partner-ad-media{position:absolute;inset:0;z-index:-3;overflow:hidden}
-    .partner-ad-media img,.partner-ad-media iframe{position:absolute;width:100%;height:100%;inset:0;object-fit:contain;object-position:center right;border:0}
-    .partner-ad-media iframe{pointer-events:none;transform:scale(1.28)}
-    .partner-ad-lenovo .partner-ad-media{background:radial-gradient(ellipse at 75% 45%,#6c111d,#16070c 52%,#030304)}
-    .partner-ad-lenovo .partner-ad-media img{width:68%;left:auto;opacity:0;filter:drop-shadow(0 12px 24px #000b);animation:apexLenovoSwap 12s infinite}
-    .partner-ad-lenovo .partner-ad-media img:nth-child(2){animation-delay:6s}
-    @keyframes apexLenovoSwap{0%,4%{opacity:0;transform:translateX(24px) scale(1.05)}12%,40%{opacity:1;transform:translateX(0) scale(1)}48%,100%{opacity:0;transform:translateX(-18px) scale(.96)}}
-    .partner-ad-corsair .partner-ad-media{background:radial-gradient(ellipse at 70% 48%,#5a0b22,#09070c 60%,#030304)}
-    .partner-ad-shade{position:absolute;inset:0;z-index:-2;background:linear-gradient(90deg,#030305 0%,#050508ed 35%,#05050838 100%),linear-gradient(0deg,#000b,transparent 65%)}
-    .partner-ad-copy{position:absolute;left:6%;top:50%;width:55%;transform:translateY(-50%);z-index:1}
-    .partner-ad-brand{display:block;margin-bottom:10px;color:#fff;font-size:clamp(11px,1.4vw,16px);font-weight:950;letter-spacing:3px}
-    .partner-ad-brand span{color:#ff3153}
-    .partner-ad-kicker{display:block;margin-bottom:9px;color:#ff617b;font-size:clamp(7px,.9vw,10px);font-weight:800;letter-spacing:2px}
-    .partner-ad-copy h3{font-size:clamp(24px,3.8vw,46px);font-weight:1000;line-height:.95;letter-spacing:-1.5px;text-shadow:0 3px 18px #000}
-    .partner-ad-copy h3 em{color:#ff3153;font-style:normal}
-    .partner-ad-copy p{margin-top:11px;color:#e1e1e8;font-size:clamp(8px,1vw,11px);font-weight:700;letter-spacing:1px;line-height:1.5}
-    .partner-ad-cta{display:inline-flex;align-items:center;gap:9px;margin-top:17px;padding:10px 15px;border:1px solid #ff7185;background:#ed173c;color:#fff;font-size:clamp(8px,.95vw,11px);font-weight:900;letter-spacing:1.3px;box-shadow:0 0 24px #ed173c66;transition:background .2s ease,color .2s ease}
-    .partner-ad:hover .partner-ad-cta{background:#fff;color:#c9002b}
-    .partner-ad-product{position:absolute;right:5%;bottom:8%;z-index:1;text-align:right;color:#fff;font-size:clamp(12px,1.7vw,19px);font-weight:900;letter-spacing:1.4px;text-shadow:0 2px 14px #000}
-    .partner-ad-product small{display:block;margin-top:5px;color:#ff7890;font-size:clamp(7px,.8vw,9px);letter-spacing:2px}
-    .partner-ad-foot{position:absolute;right:5%;top:7%;z-index:1;padding:7px 9px;border:1px solid #ff315377;background:#05050bbd;color:#fff;font-size:8px;font-weight:800;letter-spacing:1.5px}
-    .partner-ad-lenovo:after,.partner-ad-corsair:after{content:"";position:absolute;inset:0;z-index:0;pointer-events:none;background:repeating-linear-gradient(0deg,transparent 0,transparent 4px,#fff08 5px)}
-    @media(max-width:700px){.partner-showcase{width:min(100% - 24px,1320px);margin:26px auto 34px}.partner-showcase-head{display:block}.partner-showcase-head p{margin-top:8px}.partner-ad-grid{grid-template-columns:1fr;gap:13px}.partner-ad{border-radius:12px}.partner-ad-copy{width:56%;left:5%}.partner-ad-copy h3{font-size:clamp(29px,7vw,43px)}.partner-ad-product{right:4%;bottom:7%;font-size:clamp(13px,3vw,18px)}.partner-ad-foot{font-size:7px}.partner-ad-cta{margin-top:12px;padding:9px 11px}}
-    @media(prefers-reduced-motion:reduce){.partner-ad,.partner-ad-cta{transition:none}.partner-ad-lenovo .partner-ad-media img{animation:none;opacity:0}.partner-ad-lenovo .partner-ad-media img:first-child{opacity:1}}
-
-    /* Additional gaming and technology affiliate banners */
-    .apex-extra-deals{width:min(100% - 40px,1320px);margin:0 auto 46px}
-    .apex-extra-head{margin-bottom:18px}
-    .apex-extra-head .eyebrow{color:#b987ff;font-size:11px;font-weight:900;letter-spacing:2.4px}
-    .apex-extra-head h2{margin-top:8px;color:#fff;font-size:clamp(22px,3vw,32px);line-height:1.1}
-    .apex-extra-head h2 em{color:#ff6b9d;font-style:normal}
-    .apex-extra-grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:18px}
-    .apex-extra-link{display:block;position:relative;min-width:0;aspect-ratio:16/9;overflow:hidden;isolation:isolate;border:1px solid #51406d;border-radius:16px;background:#090a17;color:#fff;text-decoration:none;box-shadow:0 14px 38px #0009;transition:transform .25s ease,border-color .25s ease,box-shadow .25s ease}
-    .apex-extra-link:hover,.apex-extra-link:focus-visible{transform:translateY(-5px);border-color:#a85cff;box-shadow:0 18px 42px #8e35ff33,0 15px 35px #000b}
-    .apex-extra-link:focus-visible{outline:2px solid #fff;outline-offset:4px}
-    .apex-extra-slides,.apex-extra-scene{position:absolute;inset:0;z-index:-3;overflow:hidden}
-    .apex-extra-slide,.apex-extra-scene{background-size:cover;background-position:center;opacity:0;transform:scale(1.1)}
-    .apex-extra-slide{position:absolute;inset:0;animation:apexExtraSlide 30s infinite}
-    .apex-extra-slide:after,.apex-extra-scene:after{content:"";position:absolute;inset:0;background:linear-gradient(90deg,rgba(4,5,17,.97) 0%,rgba(4,5,17,.82) 40%,rgba(4,5,17,.18) 100%),linear-gradient(0deg,#03040bc9,transparent 55%)}
-    .apex-extra-slide:nth-child(1){background-image:url("https://images.pexels.com/photos/32755770/pexels-photo-32755770.jpeg?auto=compress&cs=tinysrgb&w=1400");animation-delay:0s}
-    .apex-extra-slide:nth-child(2){background-image:url("https://images.unsplash.com/photo-1612287230202-1ff1d85d1bdf?auto=format&fit=crop&w=1400&q=85");animation-delay:5s}
-    .apex-extra-slide:nth-child(3){background-image:url("https://images.pexels.com/photos/18966452/pexels-photo-18966452.jpeg?auto=compress&cs=tinysrgb&w=1400");animation-delay:10s}
-    .apex-extra-slide:nth-child(4){background-image:url("https://images.unsplash.com/photo-1593305841991-05c297ba4575?auto=format&fit=crop&w=1400&q=85");animation-delay:15s}
-    .apex-extra-slide:nth-child(5){background-image:url("https://images.pexels.com/photos/28993061/pexels-photo-28993061.jpeg?auto=compress&cs=tinysrgb&w=1400");animation-delay:20s}
-    .apex-extra-slide:nth-child(6){background-image:url("https://images.unsplash.com/photo-1598550476439-6847785fcea6?auto=format&fit=crop&w=1400&q=85");animation-delay:25s}
-    @keyframes apexExtraSlide{0%{opacity:0;transform:scale(1.1)}3%{opacity:1}15%{opacity:1;transform:scale(1)}18%,100%{opacity:0;transform:scale(1.02)}}
-    .apex-extra-tech .apex-extra-scene{animation:apexExtraScene 50s infinite}
-    .apex-extra-tech .apex-extra-scene:nth-child(1){background-image:url("https://images.unsplash.com/photo-1603302576837-37561b2e2302?auto=format&fit=crop&w=1600&q=85");animation-delay:0s}
-    .apex-extra-tech .apex-extra-scene:nth-child(2){background-image:url("https://images.unsplash.com/photo-1593305841991-05c297ba4575?auto=format&fit=crop&w=1600&q=85");animation-delay:5s}
-    .apex-extra-tech .apex-extra-scene:nth-child(3){background-image:url("https://images.unsplash.com/photo-1612287230202-1ff1d85d1bdf?auto=format&fit=crop&w=1600&q=85");animation-delay:10s}
-    .apex-extra-tech .apex-extra-scene:nth-child(4){background-image:url("https://images.unsplash.com/photo-1593640408182-31c70c8268f5?auto=format&fit=crop&w=1600&q=85");animation-delay:15s}
-    .apex-extra-tech .apex-extra-scene:nth-child(5){background-image:url("https://images.unsplash.com/photo-1541140532154-b024d705b90a?auto=format&fit=crop&w=1600&q=85");animation-delay:20s}
-    .apex-extra-tech .apex-extra-scene:nth-child(6){background-image:url("https://images.unsplash.com/photo-1599669454699-248893623440?auto=format&fit=crop&w=1600&q=85");animation-delay:25s}
-    .apex-extra-tech .apex-extra-scene:nth-child(7){background-image:url("https://images.unsplash.com/photo-1587202372775-e229f172b9d7?auto=format&fit=crop&w=1600&q=85");animation-delay:30s}
-    .apex-extra-tech .apex-extra-scene:nth-child(8){background-image:url("https://images.unsplash.com/photo-1591488320449-011701bb6704?auto=format&fit=crop&w=1600&q=85");animation-delay:35s}
-    .apex-extra-tech .apex-extra-scene:nth-child(9){background-image:url("https://images.unsplash.com/photo-1592478411213-6153e4f07d7e?auto=format&fit=crop&w=1600&q=85");animation-delay:40s}
-    .apex-extra-tech .apex-extra-scene:nth-child(10){background-image:url("https://images.unsplash.com/photo-1592899677977-9c10ca588bbd?auto=format&fit=crop&w=1600&q=85");animation-delay:45s}
-    @keyframes apexExtraScene{0%{opacity:0;transform:scale(1.12)}2%{opacity:1}10%{opacity:1;transform:scale(1)}12%,100%{opacity:0;transform:scale(1.03)}}
-    .apex-extra-glow{position:absolute;inset:-45%;z-index:-1;pointer-events:none;background:radial-gradient(circle at 70% 35%,#00cfff38,transparent 34%),radial-gradient(circle at 75% 75%,#bd32ff38,transparent 38%);animation:apexExtraGlow 9s ease-in-out infinite alternate}
-    .apex-extra-tech .apex-extra-glow{background:radial-gradient(ellipse at 75% 25%,#ff41003d,transparent 35%),radial-gradient(ellipse at 40% 65%,#b000ff4d,transparent 45%),radial-gradient(ellipse at 90% 85%,#ff007a30,transparent 30%)}
-    @keyframes apexExtraGlow{to{transform:translate(4%,3%) rotate(12deg) scale(1.15)}}
-    .apex-extra-copy{position:absolute;z-index:2;top:50%;left:5.5%;width:66%;transform:translateY(-50%)}
-    .apex-extra-tag{display:inline-block;margin-bottom:10px;padding:5px 9px;border:1px solid #00dfff;color:#56efff;background:#00b4ff18;font-size:clamp(7px,.9vw,10px);font-weight:900;letter-spacing:1.7px}
-    .apex-extra-tech .apex-extra-tag{border-color:#ff7a24;color:#ffb05d;background:#ff5a001f}
-    .apex-extra-title{color:#fff;font-size:clamp(23px,4.1vw,48px);font-weight:1000;line-height:.98;letter-spacing:-1.5px;text-transform:uppercase;text-shadow:0 3px 20px #000}
-    .apex-extra-title span{display:block;color:#00eaff;text-shadow:0 0 20px #00dcff88}
-    .apex-extra-tech .apex-extra-title span{background:linear-gradient(90deg,#ff9b35,#ff36a8,#c47aff);background-clip:text;-webkit-background-clip:text;color:transparent}
-    .apex-extra-desc{max-width:390px;margin-top:10px;color:#e7e8f4;font-size:clamp(8px,1vw,11px);line-height:1.5}
-    .apex-extra-pills{display:flex;flex-wrap:wrap;gap:5px;margin-top:12px}
-    .apex-extra-pills span{padding:4px 7px;border:1px solid #ffffff45;background:#080c20c9;color:#fff;font-size:clamp(6px,.72vw,9px);font-weight:800;letter-spacing:.35px}
-    .apex-extra-tech .apex-extra-pills span{border-color:#ff82be66;background:#1b0a28d9}
-    .apex-extra-cta{display:inline-flex;align-items:center;gap:9px;margin-top:15px;padding:9px 14px;background:linear-gradient(100deg,#00cfff,#2867ff);color:#fff;font-size:clamp(8px,.95vw,11px);font-weight:950;letter-spacing:1px;box-shadow:0 0 24px #00aaff66;animation:apexExtraPulse 2s infinite}
-    .apex-extra-tech .apex-extra-cta{background:linear-gradient(100deg,#ffb13b,#ff5c70,#ff38c2);color:#1a071c;box-shadow:0 0 25px #ff418066}
-    @keyframes apexExtraPulse{50%{filter:brightness(1.25);box-shadow:0 0 30px #00cfffaa}}
-    .apex-extra-corner{position:absolute;z-index:2;top:12px;right:13px;color:#61efff;font-size:clamp(6px,.75vw,9px);font-weight:950;letter-spacing:1.4px}
-    .apex-extra-tech .apex-extra-corner{color:#ffad65}
-    .apex-extra-bottom{position:absolute;z-index:2;left:0;right:0;bottom:0;display:flex;justify-content:space-between;align-items:center;gap:6px;padding:8px 11px;background:#03040bd9;border-top:1px solid #00dcff77}
-    .apex-extra-tech .apex-extra-bottom{border-color:#ff64b477}
-    .apex-extra-bottom strong{color:#62efff;font-size:clamp(7px,.9vw,10px);letter-spacing:.8px}
-    .apex-extra-tech .apex-extra-bottom strong{color:#ffad65}
-    .apex-extra-bottom small{color:#ddd;font-size:clamp(6px,.7vw,8px);text-align:right}
-    @media(max-width:700px){.apex-extra-deals{width:min(100% - 24px,1320px);margin-bottom:34px}.apex-extra-grid{grid-template-columns:1fr;gap:13px}.apex-extra-link{border-radius:12px}.apex-extra-copy{left:5%;width:75%}.apex-extra-title{font-size:clamp(29px,7vw,42px)}.apex-extra-desc{max-width:320px}.apex-extra-pills{gap:4px;margin-top:8px}.apex-extra-pills span{padding:3px 5px;font-size:7px}.apex-extra-cta{margin-top:10px;padding:7px 10px}.apex-extra-bottom{padding:6px}.apex-extra-corner{top:8px;right:8px}}
-    @media(prefers-reduced-motion:reduce){.apex-extra-link,.apex-extra-cta{transition:none;animation:none}.apex-extra-slide,.apex-extra-scene,.apex-extra-glow{animation:none;opacity:0}.apex-extra-slide:first-child,.apex-extra-scene:first-child{opacity:1}}
-  
     /* Epic Gaming Deals feature — shown only on the Gaming collection */
     .epic-gaming-feature{width:min(100% - 40px,1320px);margin:24px auto 42px}
     .epic-gaming-link{position:relative;display:block;width:100%;aspect-ratio:16/7.7;min-height:270px;overflow:hidden;isolation:isolate;border:1px solid #873b70;border-radius:18px;background:#100713;color:#fff;text-decoration:none;box-shadow:0 18px 55px #000b,0 0 35px #b52c7830;transition:transform .25s ease,border-color .25s ease,box-shadow .25s ease}
@@ -417,44 +322,7 @@
       <div class="photo-strip" data-strip="hub" aria-hidden="true"><!--prerender:strip--><div class="strip-track"><span class="strip-tile"><img src="/assets/shop-rd-k774.webp" alt="" width="320" height="210" loading="lazy" decoding="async"></span><span class="strip-tile"><img src="/assets/shop-rd-k769.webp" alt="" width="320" height="210" loading="lazy" decoding="async"></span><span class="strip-tile"><img src="/assets/shop-rd-h893.webp" alt="" width="320" height="210" loading="lazy" decoding="async"></span><span class="strip-tile"><img src="/assets/shop-rd-g902.webp" alt="" width="320" height="210" loading="lazy" decoding="async"></span><span class="strip-tile"><img src="/assets/shop-rd-pg1m.webp" alt="" width="320" height="210" loading="lazy" decoding="async"></span><span class="strip-tile"><img src="/assets/shop-rd-gs818.webp" alt="" width="320" height="210" loading="lazy" decoding="async"></span><span class="strip-tile"><img src="/assets/console.webp" alt="" width="320" height="210" loading="lazy" decoding="async"></span><span class="strip-tile"><img src="/assets/keyboard.webp" alt="" width="320" height="210" loading="lazy" decoding="async"></span><span class="strip-tile"><img src="/assets/power.webp" alt="" width="320" height="210" loading="lazy" decoding="async"></span><span class="strip-tile"><img src="/assets/phones.webp" alt="" width="320" height="210" loading="lazy" decoding="async"></span><span class="strip-tile"><img src="/assets/notebook.webp" alt="" width="320" height="210" loading="lazy" decoding="async"></span><span class="strip-tile"><img src="/assets/gaming-setup.webp" alt="" width="320" height="210" loading="lazy" decoding="async"></span><span class="strip-tile"><img src="/assets/laptop.webp" alt="" width="320" height="210" loading="lazy" decoding="async"></span><span class="strip-tile"><img src="/assets/shop-hx-cloud-iii.webp" alt="" width="320" height="210" loading="lazy" decoding="async"></span><span class="strip-tile"><img src="/assets/shop-hx-haste-3.webp" alt="" width="320" height="210" loading="lazy" decoding="async"></span><span class="strip-tile"><img src="/assets/shop-hx-origins-2-65.webp" alt="" width="320" height="210" loading="lazy" decoding="async"></span><span class="strip-tile"><img src="/assets/shop-rd-k774.webp" alt="" width="320" height="210" loading="lazy" decoding="async"></span><span class="strip-tile"><img src="/assets/shop-rd-k769.webp" alt="" width="320" height="210" loading="lazy" decoding="async"></span><span class="strip-tile"><img src="/assets/shop-rd-h893.webp" alt="" width="320" height="210" loading="lazy" decoding="async"></span><span class="strip-tile"><img src="/assets/shop-rd-g902.webp" alt="" width="320" height="210" loading="lazy" decoding="async"></span><span class="strip-tile"><img src="/assets/shop-rd-pg1m.webp" alt="" width="320" height="210" loading="lazy" decoding="async"></span><span class="strip-tile"><img src="/assets/shop-rd-gs818.webp" alt="" width="320" height="210" loading="lazy" decoding="async"></span><span class="strip-tile"><img src="/assets/console.webp" alt="" width="320" height="210" loading="lazy" decoding="async"></span><span class="strip-tile"><img src="/assets/keyboard.webp" alt="" width="320" height="210" loading="lazy" decoding="async"></span><span class="strip-tile"><img src="/assets/power.webp" alt="" width="320" height="210" loading="lazy" decoding="async"></span><span class="strip-tile"><img src="/assets/phones.webp" alt="" width="320" height="210" loading="lazy" decoding="async"></span><span class="strip-tile"><img src="/assets/notebook.webp" alt="" width="320" height="210" loading="lazy" decoding="async"></span><span class="strip-tile"><img src="/assets/gaming-setup.webp" alt="" width="320" height="210" loading="lazy" decoding="async"></span><span class="strip-tile"><img src="/assets/laptop.webp" alt="" width="320" height="210" loading="lazy" decoding="async"></span><span class="strip-tile"><img src="/assets/shop-hx-cloud-iii.webp" alt="" width="320" height="210" loading="lazy" decoding="async"></span><span class="strip-tile"><img src="/assets/shop-hx-haste-3.webp" alt="" width="320" height="210" loading="lazy" decoding="async"></span><span class="strip-tile"><img src="/assets/shop-hx-origins-2-65.webp" alt="" width="320" height="210" loading="lazy" decoding="async"></span></div><!--/prerender:strip--></div>
 
 
-      <section class="partner-showcase" id="partner-showcase" aria-labelledby="partner-showcase-title">
-        <div class="partner-showcase-head">
-          <div><span class="eyebrow">SPONSORED PARTNERS / FEATURED GEAR</span><h2 id="partner-showcase-title">Level up your <em>loadout.</em></h2></div>
-          <p>Sponsored partner links may earn APEXDRIP a commission. Visit each retailer to confirm current availability, configuration and pricing.</p>
-        </div>
-        <div class="partner-ad-grid">
-          <a class="partner-ad partner-ad-lenovo" href="https://bednari.com/c/6iia5dppfe535be74251cc01b591a8/" target="_blank" rel="sponsored nofollow noopener" aria-label="Explore Lenovo Legion gaming laptop deals at Lenovo">
-            <div class="partner-ad-media" aria-hidden="true">
-              <img src="https://p3-ofp.static.pub/ShareResource/optimized/pdp/legion/legion-5-series/len101g0050/hero-front-facing.png?height=584&amp;width=584" alt="" loading="lazy" referrerpolicy="no-referrer">
-              <img src="https://ap-img.static.pub/ss/img/2026/06/22/img.20260622053402477696.png" alt="" loading="lazy" referrerpolicy="no-referrer">
-            </div>
-            <div class="partner-ad-shade"></div>
-            <div class="partner-ad-copy">
-              <span class="partner-ad-brand">LENOVO <span>LEGION</span></span>
-              <h3>EPIC<br>GAMING<br><em>DEALS.</em></h3>
-              <p>Explore Legion gaming laptops and current regional configurations.</p>
-              <span class="partner-ad-cta">SHOP GAMING LAPTOPS <span aria-hidden="true">↗</span></span>
-            </div>
-            <span class="partner-ad-foot">LEGION GAMING SERIES</span>
-            <span class="partner-ad-product">UPGRADE YOUR GAME<small>POWER. PERFORMANCE. PLAY.</small></span>
-          </a>
-          <a class="partner-ad partner-ad-corsair" href="https://ntzgd.com/c/hpl2levo9f535be7425145cfa0a3aa/" target="_blank" rel="sponsored nofollow noopener" aria-label="Discover the Corsair Sabre V3 Pro gaming mouse">
-            <div class="partner-ad-media" aria-hidden="true">
-              <iframe src="https://www.youtube-nocookie.com/embed/1n2ub21JvSg?autoplay=1&amp;mute=1&amp;loop=1&amp;playlist=1n2ub21JvSg&amp;controls=0&amp;playsinline=1&amp;rel=0" title="Corsair Sabre V3 Pro product video" loading="lazy" allow="autoplay; encrypted-media" referrerpolicy="strict-origin-when-cross-origin"></iframe>
-            </div>
-            <div class="partner-ad-shade"></div>
-            <div class="partner-ad-copy">
-              <span class="partner-ad-brand">COR<span>SAIR</span></span>
-              <span class="partner-ad-kicker">THE FUTURE OF AIMING</span>
-              <h3>BUILT FOR<br><em>PRECISION.</em></h3>
-              <p>UNLEASH YOUR GAMING POTENTIAL</p>
-              <span class="partner-ad-cta">DISCOVER NOW <span aria-hidden="true">↗</span></span>
-            </div>
-            <span class="partner-ad-foot">PUREVECTOR SERIES</span>
-            <span class="partner-ad-product">SABRE v3 PRO<small>PRECISION · SPEED · CONTROL</small></span>
-          </a>
-        </div>
-      </section>
+      
 
 
 <section class="section wrap editorial-hub" aria-labelledby="editorial-hub-title">
@@ -532,7 +400,7 @@
       <section class="section wrap" id="featured-deals" aria-labelledby="featured-deals-title">
         <div class="section-heading"><div><span class="eyebrow"><svg class="icon"><use href="#i-bolt"/></svg> THE DEAL RADAR</span><h2 id="featured-deals-title">Featured <em>Deals</em></h2></div><a class="text-link" href="#deals">ALL DEALS <svg class="icon"><use href="#i-arrow"/></svg></a></div>
         <div class="deal-feature">
-          <div class="deal-copy"><span class="eyebrow">RETAILER OFFERS</span><h3>Offers with<br><em>clear terms.</em></h3><p>We highlight specific offers when the retailer publishes usable terms. Sale-page links without a verified item-level price comparison are labelled as retailer offers; confirm the exact model, final price, stock and conditions at checkout.</p><a class="btn btn-primary" href="#deals">EXPLORE BEST DEALS <svg class="icon"><use href="#i-arrow"/></svg></a><div class="gtracing-featured-callout"><span class="eyebrow">GAMING CHAIR SPOTLIGHT</span><h3>Upgrade your <em>gaming setup.</em></h3><p>Discover the GTRACING gaming chair offer at Walmart. Check the retailer page for current price and availability.</p><a class="btn btn-primary" href="https://sovrn.co/pzav1br" target="_blank" rel="nofollow sponsored noopener">SHOP GTRACING NOW <svg class="icon"><use href="#i-external"/></svg></a></div></div>
+          <div class="deal-copy"><span class="eyebrow">RETAILER OFFERS</span><h3>Offers with<br><em>clear terms.</em></h3><p>We highlight specific offers when the retailer publishes usable terms. Sale-page links without a verified item-level price comparison are labelled as retailer offers; confirm the exact model, final price, stock and conditions at checkout.</p><a class="btn btn-primary" href="#deals">EXPLORE BEST DEALS <svg class="icon"><use href="#i-arrow"/></svg></a></div>
           <p class="deal-price-note">We show a before-and-after price only when the same product configuration and retailer price can be verified. Where that evidence is unavailable, we show the retailer’s offer details instead of inventing a discount.</p><div class="deal-list" id="featuredDeals"><!--prerender:deals--><a class="deal-row" href="https://bednari.com/g/6iia5dppfe20f57aac0acc01b591a8/" target="_blank" rel="sponsored nofollow noopener"><img loading="lazy" decoding="async" src="/assets/shop-ln-legion-5i.webp" alt="Lenovo Chile Promo: Up to CLP $40,000 Off product photo" width="640" height="420"><span><strong>Lenovo Chile Promo: Up to CLP $40,000 Off</strong><small>Lenovo Chile · Chile · CLP</small><span class="deal-summary">Up to CLP $40,000 off, free shipping and up to 6 interest-free instalments, subject to Lenovo Chile offer terms.</span><small class="deal-terms">Code: LNVPROMO · Listed validity: 4 Jan 2027</small></span><svg class="icon" aria-hidden="true"><use href="#i-arrow"/></svg></a><a class="deal-row" href="https://www.bestbuy.com/site/electronics/top-deals/pcmcat1563302969402.c" target="_blank" rel="nofollow noopener"><img loading="lazy" decoding="async" src="/assets/laptop.webp" alt="Gaming &amp; Electronics Deals by Best Buy product photo" width="640" height="420"><span><strong>Gaming &amp; Electronics Deals</strong><small>Best Buy · USA · USD</small><span class="deal-summary">Check Best Buy’s current deals on gaming, PC accessories and electronics.</span></span><svg class="icon" aria-hidden="true"><use href="#i-arrow"/></svg></a><a class="deal-row" href="https://www.greenmangaming.com/" target="_blank" rel="sponsored nofollow noopener"><img loading="lazy" decoding="async" src="/assets/pc-games.webp" alt="Digital Game Deals by Green Man Gaming product photo" width="640" height="420"><span><strong>Digital Game Deals</strong><small>Green Man Gaming · International</small><span class="deal-summary">Check current PC game offers and availability at the retailer.</span></span><svg class="icon" aria-hidden="true"><use href="#i-arrow"/></svg></a><!--/prerender:deals--></div>
         </div>
       </section>
@@ -661,80 +529,12 @@
         </div>
       </section>
 
-      <section class="best-deals-mega" id="bestDealsGamingMega" aria-label="Featured gaming and technology deals" hidden>
-        <a class="bdm-link" id="bestDealsGamingAffiliate" href="https://ntzgd.com/c/hpl2levo9f535be7425145cfa0a3aa/" target="_blank" rel="sponsored nofollow noopener noreferrer" aria-label="Explore gaming and technology deals">
-          <div class="bdm-backdrop" aria-hidden="true"></div>
-          <span class="bdm-stamp">✦ LIMITED-TIME FINDS</span>
-          <div class="bdm-copy">
-            <span class="bdm-topline">⚡ APEXDRIPSTORE • BEST DEALS</span>
-            <h2 class="bdm-title">GAME <span>WITHOUT</span> LIMITS.</h2>
-            <p class="bdm-sub">Discover gaming laptops, RGB keyboards, precision mice, immersive headsets and high-performance PC gear. Find your next upgrade and explore fresh offers.</p>
-            <div class="bdm-tags"><span>GAMING LAPTOPS</span><span>RGB ACCESSORIES</span><span>PRO GEAR</span><span>PC TECH</span></div>
-            <span class="bdm-cta">GRAB YOUR NEXT BIG DEAL <b aria-hidden="true">↗</b></span>
-          </div>
-          <div class="bdm-showcase" aria-hidden="true">
-            <div class="bdm-tile"><img src="https://images.unsplash.com/photo-1593305841991-05c297ba4575?auto=format&fit=crop&w=700&q=85" alt=""><span>GAMING POWER</span></div>
-            <div class="bdm-tile"><img src="https://images.unsplash.com/photo-1615663245857-ac93bb7c39e7?auto=format&fit=crop&w=500&q=85" alt=""><span>PRO GEAR</span></div>
-            <div class="bdm-tile"><img src="https://images.unsplash.com/photo-1599669454699-248893623440?auto=format&fit=crop&w=500&q=85" alt=""><span>IMMERSIVE AUDIO</span></div>
-          </div>
-          <div class="bdm-foot"><strong>LEVEL UP YOUR SETUP ✦ SHOP SMART ✦ SAVE MORE</strong><small>Sponsored affiliate promotion · Offers may vary by region</small></div>
-        </a>
-      </section>
-      <script>
-        (function(){
-          const link=document.getElementById("bestDealsGamingAffiliate");
-          if(!link)return;
-          const destinations=[
-            "https://ntzgd.com/c/hpl2levo9f535be7425145cfa0a3aa/",
-            "https://bednari.com/c/6iia5dppfe535be74251cc01b591a8/"
-          ];
-          link.addEventListener("click",function(){
-            let count=0;
-            try{count=parseInt(sessionStorage.getItem("bestDealsGamingCount")||"0",10);if(!Number.isFinite(count)||count<0)count=0;}catch(e){}
-            link.href=destinations[count%destinations.length];
-            try{sessionStorage.setItem("bestDealsGamingCount",String(count+1));}catch(e){}
-          });
-        })();
-      </script>
+      
+      
 
 
       <div class="photo-strip" id="collectionStrip" aria-hidden="true"></div>
-      <section class="wrap corsair-feature" id="corsairGamingAd" aria-label="Sponsored CORSAIR gaming mouse promotion" hidden>
-        <div class="corsair-feature-heading">
-          <span class="corsair-sponsored">SPONSORED GAMING PICK</span>
-          <span class="corsair-feature-note">A featured upgrade for competitive players</span>
-        </div>
-        <div class="corsair-ad">
-          <div class="corsair-video" aria-hidden="true">
-            <iframe
-              src="https://www.youtube.com/embed/1n2ub21JvSg?autoplay=1&amp;mute=1&amp;loop=1&amp;playlist=1n2ub21JvSg&amp;controls=0&amp;playsinline=1&amp;rel=0&amp;modestbranding=1"
-              title="CORSAIR SABRE gaming mouse video"
-              allow="autoplay; encrypted-media; picture-in-picture"
-              loading="lazy"
-              tabindex="-1">
-            </iframe>
-          </div>
-          <div class="corsair-overlay" aria-hidden="true"></div>
-          <div class="corsair-glow" aria-hidden="true"></div>
-          <div class="corsair-topline" aria-hidden="true">
-            <span class="corsair-logo">COR<span>SAIR</span></span>
-            <span class="corsair-series">PUREVECTOR SERIES</span>
-          </div>
-          <div class="corsair-headline" aria-hidden="true">
-            <small>THE FUTURE OF AIMING</small>
-            <h2>BUILT FOR <span>PRECISION</span></h2>
-            <p>UNLEASH YOUR GAMING POTENTIAL</p>
-          </div>
-          <div class="corsair-product" aria-hidden="true">
-            <h3>SABRE v3 PRO</h3>
-            <p>PUREVECTOR GAMING MOUSE</p>
-          </div>
-          <div class="corsair-cta" aria-hidden="true">DISCOVER NOW <span>→</span></div>
-          <div class="corsair-footer" aria-hidden="true">PRECISION. SPEED. CONTROL.</div>
-          <a class="corsair-click-layer" href="https://ntzgd.com/c/hpl2levo9f20f57aac0a45cfa0a3aa/" target="_blank" rel="sponsored nofollow noopener noreferrer" aria-label="Discover the CORSAIR SABRE v3 PRO gaming mouse at the retailer (opens in a new tab)"></a>
-        </div>
-        <p class="corsair-disclosure">Sponsored affiliate link. APEXDRIP may earn a commission if you make a qualifying purchase, at no extra cost to you.</p>
-      </section>
+      
 
       <section class="wrap rz-deal-ad-wrap" id="razerDealHero" aria-label="Razer gaming gear promotion" hidden>
         <div class="rz-deal-ad">
