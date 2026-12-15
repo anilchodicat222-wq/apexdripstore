@@ -162,8 +162,13 @@
   function trendingPicks(products, filter, limit) {
     limit = limit || 12;
     var marketProducts = filter === "Lifestyle" ? products.filter(function (product) { return product.category === "Lifestyle"; }) : homepageProducts(products);
-    var pool = mixRegions(rankForTrending(marketProducts.filter(function (product) { return filter === "All" ? !isDeal(product) : inCollection(product, filter); })));
-    var picks = filter === "All" ? mixRegions(mixCategories(pool.slice(0, limit))) : pool.slice(0, limit);
+    var eligible = marketProducts.filter(function (product) { return filter === "All" ? !isDeal(product) : inCollection(product, filter); });
+    var ranked = rankForTrending(eligible);
+    // The default Hub feed leads with gaming hardware. Other departments remain filterable.
+    if (filter === "All") ranked = ranked.filter(function (product) { return product.category === "Gaming"; })
+      .concat(ranked.filter(function (product) { return product.category !== "Gaming"; }));
+    var pool = mixRegions(ranked);
+    var picks = pool.slice(0, limit);
     return picks.length ? picks : popularPicks(marketProducts, limit);
   }
   function regionPicks(products, regionName) {
@@ -179,8 +184,11 @@
   }
   function featuredDeals(products, limit) {
     return products.filter(function (product) {
-      return isDeal(product);
-    }).sort(byFeatured).slice(0, limit || 3);
+      return isDeal(product) && product.type !== "Lifestyle Offers";
+    }).sort(function (first, second) {
+      return Number(Boolean(second.discountSummary || second.offerCode)) - Number(Boolean(first.discountSummary || first.offerCode)) ||
+        byFeatured(first, second);
+    }).slice(0, limit || 3);
   }
   var DEPARTMENTS = {
     gaming: {title:"Gaming", highlight:"Gear", category:"Gaming", eyebrow:"01 / THE GAMING EDIT", icon:"game", images:["assets/gaming-setup.webp","assets/shop-rm-12-pro.webp","assets/console.webp","assets/keyboard.webp","assets/shop-rm-astra-2-gaming-tablet.webp","assets/shop-asus-tuf-a16.webp","assets/mouse.webp","assets/gaming-chair.webp"], description:"Shop gaming laptops, phones, tablets, keyboards, mice, headsets, controllers, chairs and consoles from ASUS, Lenovo, REDMAGIC, Razer, HyperX, Kreo, Redragon, Logitech, Secretlab and more."},
@@ -220,7 +228,14 @@
     };
   }
   function dealRow(product) {
-    return '<button class="deal-row" type="button" data-view="' + escapeHtml(product.id) + '"><img loading="lazy" decoding="async" src="' + escapeHtml(imageUrl(product.image)) + '" alt="' + escapeHtml(altText(product)) + '" width="640" height="420"><span><strong>' + escapeHtml(product.name) + "</strong> <small>" + escapeHtml(retailerFor(product)) + " · " + escapeHtml(regionLabel(product)) + "</small></span>" + icon("arrow") + "</button>";
+    var url = webUrl(product.affiliateUrl);
+    if (!url) return "";
+    var rel = product.linkType === "affiliate" ? "sponsored nofollow noopener" : "nofollow noopener";
+    var summary = product.discountSummary || product.description || "Visit the retailer for current offers and terms.";
+    var terms = [];
+    if (product.offerCode) terms.push("Code: " + product.offerCode);
+    if (product.validUntil) terms.push("Listed validity: " + formatDate(product.validUntil));
+    return '<a class="deal-row" href="' + escapeHtml(url) + '" target="_blank" rel="' + rel + '"><img loading="lazy" decoding="async" src="' + escapeHtml(imageUrl(product.image)) + '" alt="' + escapeHtml(altText(product)) + '" width="640" height="420"><span><strong>' + escapeHtml(product.name) + "</strong><small>" + escapeHtml(retailerFor(product)) + " · " + escapeHtml(regionLabel(product)) + "</small><span class=\"deal-summary\">" + escapeHtml(summary) + "</span>" + (terms.length ? '<small class="deal-terms">' + escapeHtml(terms.join(" · ")) + "</small>" : "") + "</span>" + icon("arrow") + "</a>";
   }
   function regionInfoHtml(region, count) {
     return '<div class="region-info-main"><span class="region-flag" aria-hidden="true">' + icon("globe") + "</span><div><h3>" + escapeHtml(region.title) + "</h3><p>" + escapeHtml(region.summary) + '</p></div></div><dl class="region-facts"><div><dt>Currency</dt><dd>' + (region.currency ? escapeHtml(region.currency) + " (" + escapeHtml(region.symbol) + ")" : "Local currency at checkout") + "</dd></div><div><dt>Shipping</dt><dd>" + escapeHtml(region.shipping) + "</dd></div><div><dt>Listings</dt><dd>" + count + ' products</dd></div></dl><a class="btn btn-ghost" href="/regions/' + region.key + '/">ALL ' + escapeHtml(region.name.toUpperCase()) + " OFFERS " + icon("arrow") + "</a>";
