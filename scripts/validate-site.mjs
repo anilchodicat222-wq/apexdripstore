@@ -23,6 +23,8 @@ if (!catalog || !Array.isArray(catalog.products) || !Array.isArray(catalog.regio
 
 const products = catalog.products;
 const regions = catalog.regions;
+const EXPECTED_CATALOG_COUNT = 256;
+check(products.length === EXPECTED_CATALOG_COUNT, `Catalog contains ${products.length} products; expected ${EXPECTED_CATALOG_COUNT}.`);
 const ids = products.map(product => product.id);
 check(products.length > 0, "The product catalog is empty.");
 check(new Set(ids).size === ids.length, "Product IDs must be unique.");
@@ -69,6 +71,21 @@ check(contact.includes('id="contactStatus"') && contact.includes("fetch("), "Con
 const sitemap = read("sitemap.xml");
 check(sitemap.includes("<loc>https://apexdripstore.com/</loc>"), "Sitemap is missing the homepage.");
 check(sitemap.includes("https://apexdripstore.com/regions/"), "Sitemap is missing regional pages.");
+check(/^<\?xml version="1\.0" encoding="UTF-8"\?>\s*<urlset\b[\s\S]*<\/urlset>\s*$/.test(sitemap), "Sitemap XML wrapper is malformed.");
+const sitemapUrls = [...sitemap.matchAll(/<loc>(https:\/\/apexdripstore\.com\/[^<]*)<\/loc>/g)].map(match => match[1]);
+check(sitemapUrls.length > 0, "Sitemap contains no canonical URLs.");
+check(new Set(sitemapUrls).size === sitemapUrls.length, "Sitemap contains duplicate URLs.");
+check((sitemap.match(/<loc>/g) || []).length === sitemapUrls.length, "Sitemap contains a non-canonical or malformed URL entry.");
+for (const url of sitemapUrls) {
+  const pathname = new URL(url).pathname;
+  const relative = pathname === "/" ? "index.html" : pathname.endsWith("/") ? path.join(pathname.slice(1), "index.html") : pathname.slice(1) + ".html";
+  read(relative);
+}
+for (const requiredUrl of ["/", "/regions/", "/regions/usa/", "/regions/uk/", "/regions/india/", "/regions/international/", "/guides/", "/reviews/", "/news/", "/about", "/contact", "/privacy", "/disclosure", "/terms"]) {
+  check(sitemapUrls.includes(`https://apexdripstore.com${requiredUrl}`), `Sitemap is missing required public URL: ${requiredUrl}`);
+}
+const sitemapLastmods = [...sitemap.matchAll(/<lastmod>([^<]+)<\/lastmod>/g)].map(match => match[1]);
+check(sitemapLastmods.length === sitemapUrls.length && sitemapLastmods.every(date => date === catalog.updated), "Sitemap lastmod dates do not match the catalog update date.");
 const news = read("news/index.html");
 const newsSlugs = [...news.matchAll(/href="([^"]+)"/g)].map(match => match[1]).filter(href => href.startsWith("/news/")).map(href => href.split("/")[2]).filter(slug => slug && slug !== "index");
 check(newsSlugs.length > 0 && new Set(newsSlugs).size === newsSlugs.length, "News index has no articles or contains duplicate article links.");
@@ -78,7 +95,10 @@ for (const product of products.filter(item => String(item.description || "").len
   check(UI.productCard(product).includes("product-buying-notes"), `Concise product listing is missing expandable buyer guidance: ${product.id}`);
 }
 const robots = read("robots.txt");
-check(robots.includes("Sitemap: https://apexdripstore.com/sitemap.xml"), "robots.txt is missing the canonical sitemap URL.");
+check(/^User-agent:\s*\*\s*$/m.test(robots), "robots.txt is missing the global user-agent rule.");
+check(/^Allow:\s*\/\s*$/m.test(robots), "robots.txt does not explicitly allow public crawling.");
+check(!/^Disallow:\s*\/\s*$/m.test(robots), "robots.txt blocks the entire site.");
+check((robots.match(/^Sitemap:\s*https:\/\/apexdripstore\.com\/sitemap\.xml\s*$/gm) || []).length === 1, "robots.txt must declare exactly one canonical sitemap URL.");
 
 if (failures.length) {
   console.error(`APEXDRIP validation failed (${failures.length}):`);
