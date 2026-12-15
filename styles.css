@@ -1290,3 +1290,9 @@ dialog::backdrop{background:#0c0b15bf;backdrop-filter:blur(5px)}
   }
 }
 
+
+/* Product-level buying guidance in the public product detail dialog. */
+.buyer-guidance{margin:18px 0;padding:16px;border:1px solid var(--line);border-radius:10px;background:var(--panel)}
+.buyer-guidance h3{font-size:13px;letter-spacing:.08em;text-transform:uppercase;color:var(--text);margin:12px 0 4px}
+.buyer-guidance h3:first-child{margin-top:0}
+.buyer-guidance p{margin:0 0 8px;color:var(--muted);font-size:13px;line-height:1.65}
