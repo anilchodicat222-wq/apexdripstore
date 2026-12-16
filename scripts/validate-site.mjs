@@ -75,6 +75,17 @@ check(home.includes('src="/app.js"'), "Homepage app.js entry point is missing.")
 
 for (const relative of ["about.html", "contact.html", "privacy.html", "disclosure.html", "terms.html", "reviews/index.html", "news/index.html", "regions/index.html", "sitemap.xml", "robots.txt"]) read(relative);
 const contact = read("contact.html");
+const privacy = read("privacy.html");
+const consent = read("consent.js");
+check(contact.includes('<script src="/consent.js"></script>'), "Contact page is missing the consent-first loader.");
+check(contact.includes("FormSubmit says it keeps submissions for up to 30 days"), "Contact form is missing its FormSubmit retention notice.");
+check(privacy.includes("no longer than 12 months after the last meaningful contact"), "Privacy policy is missing the defined mailbox retention period.");
+check(consent.includes('"ad_storage": "denied"') && consent.includes('"analytics_storage": "denied"'), "Google Consent Mode defaults must remain denied.");
+check(consent.includes("CONSENT_MODE_DATA_READY") && consent.includes("GTM-NW4Z7BSJ"), "Consent loader is missing its Funding Choices callback or expected GTM container.");
+check(!consent.includes("googletagmanager.com/gtm.js?id=GTM-NW4Z7BSJ"), "Consent loader must not load GTM outside its consent callback.");
+check(home.indexOf("Research Desk") >= 0 && home.indexOf("Sponsored partner campaigns are grouped after the editorial guidance.") > home.indexOf("Research Desk"), "Sponsored partner placements must remain after the editorial research section.");
+check(home.includes("A commission does not determine whether a product is included."), "Homepage is missing its editorial-independence disclosure.");
+check(read("product-ui.js").includes('length < 220'), "Short product listings must expose expanded model-aware buying notes.");
 check(contact.includes('id="contactForm"') && contact.includes('type="email"') && contact.includes('name="message"'), "Contact form is missing required fields.");
 check(contact.includes('id="contactStatus"') && contact.includes("fetch("), "Contact form status and submission handling are missing.");
 const sitemap = read("sitemap.xml");
@@ -96,6 +107,8 @@ for (const requiredUrl of ["/", "/regions/", "/regions/usa/", "/regions/uk/", "/
 const sitemapLastmods = [...sitemap.matchAll(/<lastmod>([^<]+)<\/lastmod>/g)].map(match => match[1]);
 check(sitemapLastmods.length === sitemapUrls.length && sitemapLastmods.every(date => date === catalog.updated), "Sitemap lastmod dates do not match the catalog update date.");
 const news = read("news/index.html");
+check(news.includes('<script src="/consent.js"></script>'), "News index is missing the consent-first loader.");
+check(!news.includes("googletagmanager.com/gtm.js?id=GTM-NW4Z7BSJ"), "News index must not load Google Tag Manager directly before consent.");
 const newsSlugs = [...news.matchAll(/href="([^"]+)"/g)].map(match => match[1]).filter(href => href.startsWith("/news/")).map(href => href.split("/")[2]).filter(slug => slug && slug !== "index");
 check(newsSlugs.length > 0 && new Set(newsSlugs).size === newsSlugs.length, "News index has no articles or contains duplicate article links.");
 for (const slug of newsSlugs) read(`news/${slug}/index.html`);
