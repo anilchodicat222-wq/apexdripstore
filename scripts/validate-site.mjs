@@ -85,7 +85,7 @@ check(consent.includes("CONSENT_MODE_DATA_READY") && consent.includes("GTM-NW4Z7
 check(consent.indexOf("CONSENT_MODE_DATA_READY") >= 0 && consent.indexOf("CONSENT_MODE_DATA_READY") < consent.indexOf("script.src ="), "GTM must only be injected after the Funding Choices consent callback.");
 check(home.indexOf("Research Desk") >= 0 && home.indexOf("Sponsored partner campaigns are grouped after the editorial guidance.") > home.indexOf("Research Desk"), "Sponsored partner placements must remain after the editorial research section.");
 check(home.includes("A commission does not determine whether a product is included."), "Homepage is missing its editorial-independence disclosure.");
-check(read("product-ui.js").includes('length < 220'), "Short product listings must expose expanded model-aware buying notes.");
+check(read("product-ui.js").includes('length < 120'), "Buying notes should be limited to very concise product descriptions.");
 check(contact.includes('id="contactForm"') && contact.includes('type="email"') && contact.includes('name="message"'), "Contact form is missing required fields.");
 check(contact.includes('id="contactStatus"') && contact.includes("fetch("), "Contact form status and submission handling are missing.");
 const sitemap = read("sitemap.xml");
@@ -112,7 +112,8 @@ check(!news.includes("googletagmanager.com/gtm.js?id=GTM-NW4Z7BSJ"), "News index
 const newsSlugs = [...news.matchAll(/href="([^"]+)"/g)].map(match => match[1]).filter(href => href.startsWith("/news/")).map(href => href.split("/")[2]).filter(slug => slug && slug !== "index");
 check(newsSlugs.length > 0 && new Set(newsSlugs).size === newsSlugs.length, "News index has no articles or contains duplicate article links.");
 for (const slug of newsSlugs) read(`news/${slug}/index.html`);
-check(news.includes("UPDATED 15 DECEMBER 2026"), "News index editorial update date is missing or stale.");
+check(news.includes("UPDATED 16 DECEMBER 2026"), "News index editorial update date is missing or stale.");
+check(news.includes("/news/xbox-pc-app-rust-preview-december-2026/") && news.includes("Microsoft rebuilds the Xbox PC app in Rust"), "News index is missing the Xbox PC report.");
 for (const product of products.filter(item => String(item.description || "").length < 200)) {
   const card = UI.productCard(product);
   check(card.includes('class="product-desc"'), `Concise product listing is missing its own product description: ${product.id}`);
