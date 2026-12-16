@@ -1,0 +1,14 @@
+/privacy
+  Cache-Control: no-cache, must-revalidate
+
+/contact
+  Cache-Control: no-cache, must-revalidate
+
+/news/*
+  Cache-Control: no-cache, must-revalidate
+
+/news
+  Cache-Control: no-cache, must-revalidate
+
+/
+  Cache-Control: no-cache, must-revalidate
