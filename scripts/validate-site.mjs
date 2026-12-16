@@ -101,7 +101,9 @@ check(newsSlugs.length > 0 && new Set(newsSlugs).size === newsSlugs.length, "New
 for (const slug of newsSlugs) read(`news/${slug}/index.html`);
 check(news.includes("UPDATED 15 DECEMBER 2026"), "News index editorial update date is missing or stale.");
 for (const product of products.filter(item => String(item.description || "").length < 200)) {
-  check(UI.productCard(product).includes("product-buying-notes"), `Concise product listing is missing expandable buyer guidance: ${product.id}`);
+  const card = UI.productCard(product);
+  check(card.includes('class="product-desc"'), `Concise product listing is missing its own product description: ${product.id}`);
+  check(!card.includes("Shoppers comparing this exact model with alternatives in the same category."), `Product card contains generic fallback buying notes: ${product.id}`);
 }
 const robots = read("robots.txt");
 check(/^User-agent:\s*\*\s*$/m.test(robots), "robots.txt is missing the global user-agent rule.");
