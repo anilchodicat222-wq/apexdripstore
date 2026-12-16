@@ -323,7 +323,7 @@ ${content}
   write(file, layout({ title, description, canonical, active, body, extraScripts, privacySafe, jsonLd: [breadcrumbLd(crumbs)] }));
 }
 const UPDATED = `<p class="article-meta"><span>Last updated ${esc(UI.formatDate(TODAY))}</span></p>`;
-const POLICY_UPDATED = UPDATED;
+const POLICY_UPDATED = `<p class="article-meta"><span>Last updated 16 December 2026</span></p>`;
 infoPage({
   file: "disclosure.html", canonical: "/disclosure", crumb: "Affiliate Disclosure",
   title: "Affiliate Disclosure | APEXDRIP", description: "How APEXDRIP earns money: we may earn a commission when you buy through qualifying links, at no extra cost to you. Learn how we label links and choose products.",
