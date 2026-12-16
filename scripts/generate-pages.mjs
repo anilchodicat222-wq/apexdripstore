@@ -516,7 +516,6 @@ ${uniqueUrls.map(([loc, freq, priority]) => `  <url><loc>${SITE}${loc}</loc><las
 `);
 fs.writeFileSync(path.join(ROOT, "robots.txt"), `User-agent: *
 Allow: /
-Disallow: /admin/
 Disallow: /api/
 Disallow: /downloads/
 
