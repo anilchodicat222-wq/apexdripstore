@@ -139,6 +139,8 @@
       tradeoff = "Collection and promotion pages change frequently; an offer page is not a guarantee that a particular item is in stock or discounted.";
       verify = "Confirm seller identity, exact product/edition, activation or delivery region, condition, final checkout price, taxes and refund terms.";
     }
+    // Do not publish generic fallback boilerplate as if it were model-specific advice.
+    if (fit === "Shoppers comparing this exact model with alternatives in the same category.") return null;
     return { fit: fit, tradeoff: tradeoff, verify: verify };
   }
 
@@ -167,9 +169,11 @@
     // Short listings get expandable, model-aware decision notes in the HTML itself.
     // This remains useful when JavaScript is disabled and avoids adding boilerplate to detailed entries.
     var buyerNotes = "";
-    if (String(product.description || "").length < 200) {
+    if (String(product.description || "").length < 120) {
       var guidance = buyerGuidance(product);
-      buyerNotes = '<details class="product-buying-notes"><summary>Buying notes</summary><p><strong>Who it may suit:</strong> ' + escapeHtml(guidance.fit) + '</p><p><strong>Trade-off:</strong> ' + escapeHtml(guidance.tradeoff) + '</p><p><strong>Before buying:</strong> ' + escapeHtml(guidance.verify) + "</p></details>";
+      if (guidance) {
+        buyerNotes = '<details class="product-buying-notes"><summary>Buying notes</summary><p><strong>Who it may suit:</strong> ' + escapeHtml(guidance.fit) + '</p><p><strong>Trade-off:</strong> ' + escapeHtml(guidance.tradeoff) + '</p><p><strong>Before buying:</strong> ' + escapeHtml(guidance.verify) + "</p></details>";
+      }
     }
     return '<article class="product-card" data-region="' + escapeHtml(product.region || "International") + '">' + media +
       '<div class="product-info"><div class="product-meta"><span class="product-brand">' + escapeHtml(retailerFor(product)) + '</span> <span class="region-tag">' + escapeHtml(regionLabel(product)) + "</span></div>" +
