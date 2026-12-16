@@ -84,6 +84,22 @@ check(/ad_storage:\s*"denied"/.test(consent) && /analytics_storage:\s*"denied"/.
 check(consent.includes("CONSENT_MODE_DATA_READY") && consent.includes("GTM-NW4Z7BSJ"), "Consent loader is missing its Funding Choices callback or expected GTM container.");
 check(consent.indexOf("CONSENT_MODE_DATA_READY") >= 0 && consent.indexOf("CONSENT_MODE_DATA_READY") < consent.indexOf("script.src ="), "GTM must only be injected after the Funding Choices consent callback.");
 check(home.indexOf("Research Desk") >= 0 && home.indexOf("Sponsored partner campaigns are grouped after the editorial guidance.") > home.indexOf("Research Desk"), "Sponsored partner placements must remain after the editorial research section.");
+
+const mouseGuide = read("guides/gaming-mouse-comparison/index.html");
+const laptopGuide = read("guides/how-to-choose-gaming-laptop/index.html");
+const pcGuide = read("guides/build-your-first-gaming-pc/index.html");
+check(mouseGuide.includes("Evidence matrix: what is known") && mouseGuide.includes("Model-by-model verification checklist") && mouseGuide.includes("has not physically tested these four mice"), "Mouse comparison is missing its evidence matrix, model checks or clear testing disclosure.");
+check(laptopGuide.includes("Configuration evidence: compare the SKU") && laptopGuide.includes("Notebookcheck laptop GPU game benchmarks") && laptopGuide.includes("We do not copy a benchmark score"), "Gaming laptop guide is missing exact-SKU evidence or benchmark limitations.");
+check(pcGuide.includes("A practical budget and upgrade framework") && pcGuide.includes("Evidence to collect before ordering") && pcGuide.includes("First-build validation checklist"), "Gaming PC guide is missing original budget, source and validation guidance.");
+for (const region of regions) {
+  const regionalPage = read(`regions/${region.key}/index.html`);
+  check(regionalPage.includes("What to compare before buying") && regionalPage.includes("Regional note:"), `${region.name} page is missing category-specific buying guidance.`);
+}
+check(home.includes("Gaming Mouse Comparison") && home.includes("How Our Research Works"), "Homepage Research Desk must surface the mouse evidence guide and research methodology.");
+const newsIndex = read("news/index.html");
+check(newsIndex.includes("UPDATED 16 DECEMBER 2026") && newsIndex.includes("Articles are ordered by their publication dates, newest first."), "News index update date or publication-order explanation is missing.");
+check(newsIndex.includes("15 DEC 2026") && newsIndex.includes("10 DEC 2026"), "News index publication dates are missing or inconsistent.");
+
 check(home.includes("A commission does not determine whether a product is included."), "Homepage is missing its editorial-independence disclosure.");
 check(read("product-ui.js").includes('length < 120'), "Buying notes should be limited to very concise product descriptions.");
 check(contact.includes('id="contactForm"') && contact.includes('type="email"') && contact.includes('name="message"'), "Contact form is missing required fields.");
