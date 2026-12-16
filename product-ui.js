@@ -169,7 +169,7 @@
     // Short listings get expandable, model-aware decision notes in the HTML itself.
     // This remains useful when JavaScript is disabled and avoids adding boilerplate to detailed entries.
     var buyerNotes = "";
-    if (String(product.description || "").length < 220) {
+    if (String(product.description || "").length < 120) {
       var guidance = buyerGuidance(product);
       if (guidance) {
         buyerNotes = '<details class="product-buying-notes"><summary>Buying notes</summary><p><strong>Who it may suit:</strong> ' + escapeHtml(guidance.fit) + '</p><p><strong>Trade-off:</strong> ' + escapeHtml(guidance.tradeoff) + '</p><p><strong>Before buying:</strong> ' + escapeHtml(guidance.verify) + "</p></details>";
