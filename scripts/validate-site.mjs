@@ -82,7 +82,7 @@ check(contact.includes("FormSubmit says it keeps submissions for up to 30 days")
 check(privacy.includes("no longer than 12 months after the last meaningful contact"), "Privacy policy is missing the defined mailbox retention period.");
 check(consent.includes('"ad_storage": "denied"') && consent.includes('"analytics_storage": "denied"'), "Google Consent Mode defaults must remain denied.");
 check(consent.includes("CONSENT_MODE_DATA_READY") && consent.includes("GTM-NW4Z7BSJ"), "Consent loader is missing its Funding Choices callback or expected GTM container.");
-check(!consent.includes("googletagmanager.com/gtm.js?id=GTM-NW4Z7BSJ"), "Consent loader must not load GTM outside its consent callback.");
+check(consent.indexOf("CONSENT_MODE_DATA_READY") >= 0 && consent.indexOf("CONSENT_MODE_DATA_READY") < consent.indexOf("script.src ="), "GTM must only be injected after the Funding Choices consent callback.");
 check(home.indexOf("Research Desk") >= 0 && home.indexOf("Sponsored partner campaigns are grouped after the editorial guidance.") > home.indexOf("Research Desk"), "Sponsored partner placements must remain after the editorial research section.");
 check(home.includes("A commission does not determine whether a product is included."), "Homepage is missing its editorial-independence disclosure.");
 check(read("product-ui.js").includes('length < 220'), "Short product listings must expose expanded model-aware buying notes.");
