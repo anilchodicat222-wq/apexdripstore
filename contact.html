@@ -40,13 +40,13 @@
     <nav class="desktop-nav" id="mainNav" aria-label="Main navigation">
       <a href="/#hub" class="hub-link"><span class="hub-dot" aria-hidden="true"></span>THE HUB</a>
       <a href="/#gaming">Gaming</a><a href="/#technology">Technology</a><a href="/#gadgets">Gadgets</a><a href="/#software">Software</a><a href="/#deals">Best Deals</a><a href="/#discover">Discover</a>
-      <a href="/regions/">Regions</a><a href="/guides/">Guides</a><a href="/contact" aria-current="page">Contact</a>
+      <a href="/regions/">Regions</a><a href="/guides/">Guides</a><a href="/reviews/">Reviews &amp; Comparisons</a><a href="/news/">Tech News</a><a href="/contact" aria-current="page">Contact</a>
     </nav>
     <div class="header-actions"><a class="icon-btn" href="/#discover" aria-label="Search products" title="Search products"><svg class="icon"><use href="#i-search"/></svg></a><button class="icon-btn menu-btn" id="menuToggle" type="button" aria-label="Menu" aria-controls="mainNav" aria-expanded="false"><svg class="icon"><use href="#i-menu"/></svg></button></div>
   </div></header>
 <main id="main-content" tabindex="-1">
   <section class="wrap page-banner" aria-labelledby="page-title">
-    <div class="collection-slides" aria-hidden="true"><img class="is-active" src="/assets/gaming-setup.webp" alt="" width="640" height="420"><img loading="lazy" src="/assets/creator-gear.webp" alt="" width="640" height="420"><img loading="lazy" src="/assets/keyboard.webp" alt="" width="640" height="420"><img loading="lazy" src="/assets/headphones.webp" alt="" width="640" height="420"></div>
+    <div class="collection-slides" aria-hidden="true"><img class="is-active" src="https://apexdripstore.com/assets/gaming-setup.webp" alt="" width="640" height="420"><img loading="lazy" src="https://apexdripstore.com/assets/creator-gear.webp" alt="" width="640" height="420"><img loading="lazy" src="https://apexdripstore.com/assets/keyboard.webp" alt="" width="640" height="420"><img loading="lazy" src="https://apexdripstore.com/assets/headphones.webp" alt="" width="640" height="420"></div>
     <div class="collection-copy">
       <nav class="breadcrumb" aria-label="Breadcrumb"><a href="/">The Hub</a><span>/</span><span aria-current="page">Contact Us</span></nav>
       <span class="eyebrow">CONTACT US</span>
@@ -68,7 +68,6 @@
     </div>
     <div class="contact-card">
       <form id="contactForm" class="contact-form" name="contact" method="POST">
-        <p class="contact-note">When you submit this form, your details are processed by FormSubmit to deliver your message. FormSubmit says it keeps submissions for up to 30 days. A copy is also delivered to our email inbox; see our <a href="/privacy">Privacy Policy</a> for our separate mailbox retention period. Please do not include sensitive personal information.</p>
         <input type="hidden" name="_subject" value="New APEXDRIP contact message">
         <input type="text" name="_honey" tabindex="-1" autocomplete="off" class="hidden" aria-hidden="true">
         <div class="form-grid">
@@ -85,6 +84,7 @@
           <label class="field full">Company or brand <span class="field-optional">(optional)</span><input type="text" name="company" autocomplete="organization" maxlength="160"></label>
           <label class="field full">Message<textarea name="message" rows="6" maxlength="5000" required></textarea></label>
         </div>
+        <p class="contact-note">Submitting this form sends your details to FormSubmit to deliver your message. FormSubmit says it keeps submissions for up to 30 days. A copy is also delivered to our email inbox; see our <a href="/privacy">Privacy Policy</a> for the separate mailbox retention period. Please do not include sensitive personal information.</p>
         <div class="contact-actions">
           <button class="btn btn-primary" id="contactSubmit" type="submit">SEND MESSAGE <svg class="icon" viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12h14m-6-6 6 6-6 6"/></svg></button>
           <p class="contact-note">We usually reply within a few business days.</p>
@@ -109,15 +109,14 @@
     if(!form.reportValidity())return;
     btn.disabled=true;btn.firstChild.textContent='SENDING… ';
     status.className='contact-status';status.textContent='';
-    var data=Object.fromEntries(new FormData(form).entries());
     fetch('https://formsubmit.co/ajax/anilchodicat222@gmail.com',{
       method:'POST',
       headers:{'Content-Type':'application/json','Accept':'application/json'},
-      body:JSON.stringify(data)
+      body:JSON.stringify(Object.fromEntries(new FormData(form).entries()))
     })
       .then(function(r){return r.json().then(function(data){if(!r.ok||!data.success)throw new Error(data.message||'Submission failed');return data;});})
       .then(function(){form.reset();form.hidden=true;document.getElementById('contactSuccess').hidden=false;document.getElementById('contactSuccess').focus();})
-      .catch(function(){status.className='contact-status is-error';status.textContent='Your message could not be sent. Please try again in a moment or email us directly.';})
+      .catch(function(){status.className='contact-status is-error';status.textContent='Your message could not be sent. Please check your connection and try again.';})
       .then(function(){btn.disabled=false;btn.firstChild.textContent='SEND MESSAGE ';});
   });
   document.getElementById('contactAgain').addEventListener('click',function(){document.getElementById('contactSuccess').hidden=true;form.hidden=false;form.querySelector('input').focus();});
@@ -128,24 +127,12 @@
     <div class="footer-main"><div><a class="brand" href="/"><img class="brand-logo" src="/assets/logo.webp" alt="APEXDRIP logo" width="38" height="38"><span>APEX<span>DRIP</span></span></a><p>Level up your loot. Independent product discovery for gaming hardware, technology, audio and creator gadgets, organised for shoppers in India, the USA, the UK, Chile and worldwide.</p><div class="footer-social"><strong>Follow us</strong><div class="social-links"><a href="https://www.instagram.com/apexdripstore" target="_blank" rel="noopener me" aria-label="APEXDRIP on Instagram (opens in a new tab)"><svg class="icon" viewBox="0 0 24 24" aria-hidden="true"><rect x="3.5" y="3.5" width="17" height="17" rx="5"/><circle cx="12" cy="12" r="4"/><circle cx="17.2" cy="6.8" r=".7" fill="currentColor" stroke="none"/></svg><span>Instagram</span></a><a href="https://www.facebook.com/61596759547447/" target="_blank" rel="noopener me" aria-label="APEXDRIP on Facebook (opens in a new tab)"><svg class="icon" viewBox="0 0 24 24" aria-hidden="true"><path d="M14.5 3.5H17v3.6h-2.1c-.7 0-1.1.4-1.1 1.1v2.3H17l-.5 3.6h-2.7v6.4H10v-6.4H7.5v-3.6H10V7.6c0-2.5 1.6-4.1 4.5-4.1Z"/></svg><span>Facebook</span></a></div></div></div>
       <nav class="footer-cols" aria-label="Footer">
         <div class="footer-links"><strong>Shop</strong><a href="/#gaming">Gaming</a><a href="/#technology">Technology</a><a href="/#audio">Audio accessories</a><a href="/#accessories">Computer accessories</a><a href="/#creator">Creator gadgets</a><a href="/#deals">Best deals</a><a href="/#discover">All products</a></div>
-        <div class="footer-links"><strong>Regions</strong><a href="/regions/india/">India (INR)</a><a href="/regions/usa/">USA (USD)</a><a href="/regions/uk/">UK (GBP)</a><a href="/regions/chile/">Chile (CLP)</a><a href="/regions/international/">International</a></div>
-        <div class="footer-links"><strong>Guides</strong><a href="/guides/best-budget-mechanical-keyboards/">Budget keyboards</a><a href="/guides/best-gaming-mice-competitive/">Competitive mice</a><a href="/guides/top-creator-desk-gadgets/">Creator gadgets</a><a href="/guides/best-gaming-headsets/">Gaming headsets</a><a href="/guides/gaming-setup-essentials/">Setup essentials</a></div>
-        <div class="footer-links"><strong>Company</strong><a href="/about">About us</a><a href="/contact">Contact us</a><a href="/disclosure">Affiliate disclosure</a><a href="/privacy">Privacy policy</a><a href="/?privacy-choices=1">Privacy and cookie settings</a><a href="/terms">Terms of use</a></div>
+        <div class="footer-links"><strong>Regions</strong><a href="/regions/usa/">USA (USD)</a><a href="/regions/uk/">UK (GBP)</a><a href="/regions/india/">India (INR)</a><a href="/regions/international/">International</a><a href="/regions/chile/">Chile (CLP)</a></div>
+        <div class="footer-links"><strong>Guides, Reviews &amp; News</strong><a href="/news/">Gaming &amp; Tech News</a><a href="/reviews/">Reviews &amp; Comparisons</a><a href="/guides/best-budget-mechanical-keyboards/">Budget keyboards</a><a href="/guides/best-gaming-mice-competitive/">Competitive mice</a><a href="/guides/top-creator-desk-gadgets/">Creator gadgets</a><a href="/guides/best-gaming-headsets/">Gaming headsets</a><a href="/guides/gaming-setup-essentials/">Setup essentials</a><a href="/guides/build-your-first-gaming-pc/">Build a gaming PC</a><a href="/guides/gaming-laptops-comparison/">Laptop comparisons</a><a href="/guides/best-gaming-accessories/">PC accessories</a><a href="/guides/best-gaming-monitors/">Gaming monitors</a><a href="/guides/gaming-pc-vs-gaming-laptop/">PC vs laptop</a><a href="/guides/gaming-mouse-comparison/">Mouse comparison</a><a href="/guides/asus-tuf-a16-buying-review/">ASUS TUF A16 review</a><a href="/guides/asus-tuf-t500-buying-review/">ASUS TUF T500 review</a><a href="/guides/lenovo-legion-vs-loq-buying-review/">Lenovo Legion vs LOQ</a><a href="/guides/corsair-hs80-max-v2-max-m75-buying-review/">CORSAIR HS80 &amp; M75 review</a><a href="/guides/razer-gaming-gear-buying-review/">Razer gear review</a><a href="/guides/complete-gaming-pc-build-guide/">Complete gaming PC build</a><a href="/guides/graphics-card-comparison-2026/">GPU comparison</a><a href="/guides/gaming-cpu-comparison-2026/">CPU comparison</a><a href="/guides/gaming-monitor-buying-guide-2026/">Monitor buying guide</a><a href="/guides/best-ram-and-ssd-for-gaming-pc/">RAM &amp; SSD guide</a><a href="/guides/usa-gaming-pc-buying-guide/">USA gaming PC reviews</a><a href="/guides/uk-gaming-pc-buying-guide/">UK gaming PC reviews</a></div>
+        <div class="footer-links"><strong>Company</strong><a href="/review-methodology/">Review methodology</a><a href="/about">About us</a><a href="/contact">Contact us</a><a href="/disclosure">Affiliate disclosure</a><a href="/privacy">Privacy policy</a><a href="javascript:googlefc.callbackQueue.push(googlefc.showRevocationMessage)">Privacy and cookie settings</a><a href="/terms">Terms of use</a></div>
       </nav>
     </div>
     <div class="footer-bottom"><span>© <span id="year">2026</span> APEXDRIP</span><p>APEXDRIP may earn a commission when you buy through qualifying links, at no extra cost to you.</p></div>
   </footer>
-  <script>
-    (function () {
-      if (!new URLSearchParams(window.location.search).has("privacy-choices")) return;
-      window.googlefc = window.googlefc || {};
-      window.googlefc.callbackQueue = window.googlefc.callbackQueue || [];
-      window.googlefc.callbackQueue.push(function () {
-        if (typeof window.googlefc.showRevocationMessage === "function") {
-          window.googlefc.showRevocationMessage();
-        }
-      });
-    })();
-  </script>
 </body>
 </html>
