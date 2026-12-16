@@ -80,7 +80,7 @@ const consent = read("consent.js");
 check(contact.includes('<script src="/consent.js"></script>'), "Contact page is missing the consent-first loader.");
 check(contact.includes("FormSubmit says it keeps submissions for up to 30 days"), "Contact form is missing its FormSubmit retention notice.");
 check(privacy.includes("no longer than 12 months after the last meaningful contact"), "Privacy policy is missing the defined mailbox retention period.");
-check(consent.includes('"ad_storage": "denied"') && consent.includes('"analytics_storage": "denied"'), "Google Consent Mode defaults must remain denied.");
+check(/ad_storage:\s*"denied"/.test(consent) && /analytics_storage:\s*"denied"/.test(consent), "Google Consent Mode defaults must remain denied.");
 check(consent.includes("CONSENT_MODE_DATA_READY") && consent.includes("GTM-NW4Z7BSJ"), "Consent loader is missing its Funding Choices callback or expected GTM container.");
 check(consent.indexOf("CONSENT_MODE_DATA_READY") >= 0 && consent.indexOf("CONSENT_MODE_DATA_READY") < consent.indexOf("script.src ="), "GTM must only be injected after the Funding Choices consent callback.");
 check(home.indexOf("Research Desk") >= 0 && home.indexOf("Sponsored partner campaigns are grouped after the editorial guidance.") > home.indexOf("Research Desk"), "Sponsored partner placements must remain after the editorial research section.");
