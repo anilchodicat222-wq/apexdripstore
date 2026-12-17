@@ -154,9 +154,42 @@ check(navigationScript.includes("menuToggle") && navigationScript.includes("aria
 const about = read("about.html");
 check(about.includes("APEXDRIP Editorial Team") && about.includes("/contact"), "About page is missing editorial publisher accountability or contact route.");
 const privacy = read("privacy.html");
-check(privacy.includes("/disclosure") && privacy.includes("affiliate"), "Privacy page is missing a clear affiliate-disclosure route.");
+check(privacy.includes("/disclosure") && privacy.toLowerCase().includes("affiliate") && privacy.toLowerCase().includes("adsense") && privacy.toLowerCase().includes("analytics") && privacy.toLowerCase().includes("formsubmit"), "Privacy page is missing advertising, analytics, affiliate or contact-form disclosures.");
 const disclosure = read("disclosure.html");
-check(disclosure.includes("affiliate") && disclosure.includes("commission"), "Affiliate disclosure page is missing its commission explanation.");
+check(disclosure.toLowerCase().includes("affiliate") && disclosure.toLowerCase().includes("commission") && disclosure.toLowerCase().includes("does not influence"), "Affiliate disclosure page is missing its commission and editorial-independence explanation.");
+function collectHtmlFiles(directory) {
+  return fs.readdirSync(directory, { withFileTypes: true }).flatMap(entry => {
+    const absolute = path.join(directory, entry.name);
+    if (entry.isDirectory() && ![".git", "node_modules"].includes(entry.name)) return collectHtmlFiles(absolute);
+    return entry.isFile() && entry.name.endsWith(".html") ? [absolute] : [];
+  });
+}
+function internalTargetExists(sourceFile, href) {
+  let clean = href.split("#")[0].split("?")[0].trim();
+  if (!clean) return true;
+  try { clean = decodeURIComponent(clean); } catch {}
+  const base = clean.startsWith("/")
+    ? path.join(ROOT, clean.replace(/^\\/+/, ""))
+    : path.resolve(path.dirname(sourceFile), clean);
+  const candidates = [base];
+  if (clean.endsWith("/")) candidates.push(path.join(base, "index.html"));
+  else if (!path.extname(base)) candidates.push(base + ".html", path.join(base, "index.html"));
+  return candidates.some(candidate => fs.existsSync(candidate));
+}
+const htmlFiles = collectHtmlFiles(ROOT);
+let brokenInternalLinks = 0;
+for (const file of htmlFiles) {
+  const html = fs.readFileSync(file, "utf8");
+  for (const match of html.matchAll(/href="([^"]+)"/g)) {
+    const href = match[1].trim();
+    if (/^(#|https?:|mailto:|tel:|sms:|javascript:|data:)/i.test(href)) continue;
+    if (!internalTargetExists(file, href)) {
+      brokenInternalLinks++;
+      failures.push(`Broken internal link in ${path.relative(ROOT, file)}: ${href}`);
+    }
+  }
+}
+check(brokenInternalLinks === 0, `Found ${brokenInternalLinks} broken internal links.`);
 const sitemap = read("sitemap.xml");
 check(sitemap.includes("<loc>https://apexdripstore.com/</loc>"), "Sitemap is missing the homepage.");
 check(sitemap.includes("https://apexdripstore.com/regions/"), "Sitemap is missing regional pages.");
