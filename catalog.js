@@ -2160,7 +2160,7 @@
       "brand": "Kinguin",
       "category": "Deals",
       "badge": "DIGITAL FINDS",
-      "description": "Explore digital game listings. Review seller, region and activation details before purchase.",
+      "description": "This listing opens a digital games and game-key selection rather than one individual title. Before paying, check the seller, platform, activation region, edition, language, refund rules and whether the key is delivered immediately or on release. A low price is not useful if the code cannot be redeemed in your account country.",
       "image": "assets/game-keys.webp",
       "affiliateUrl": "https://ficca2021.com/c/ai7w5urbcieed0414bd073f469699a/",
       "featured": false,
