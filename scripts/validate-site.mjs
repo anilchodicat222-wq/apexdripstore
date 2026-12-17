@@ -58,13 +58,13 @@ const comparisonEvidencePages = [
   "reviews/lenovo-legion-vs-loq-usa-uk-2026/index.html",
   "reviews/corsair-one-i600-vs-a600-usa-uk-2026/index.html",
   "guides/asus-tuf-a16-buying-review/index.html",
+  "guides/asus-tuf-t500-buying-review/index.html",
   "guides/corsair-hs80-max-v2-max-m75-buying-review/index.html",
   "guides/razer-gaming-gear-buying-review/index.html",
   "guides/graphics-card-comparison-2026/index.html",
   "guides/gaming-cpu-comparison-2026/index.html",
   "guides/gaming-monitor-buying-guide-2026/index.html",
-  "guides/gaming-ram-reviews-2026/index.html",
-  "guides/standalone-ssd-reviews-2026/index.html"
+  "guides/best-ram-and-ssd-for-gaming-pc/index.html"
 ];
 for (const relative of comparisonEvidencePages) {
   const page = read(relative);
@@ -144,7 +144,7 @@ check(read("product-ui.js").includes('length < 120'), "Buying notes should be li
 check(contact.includes('id="contactForm"') && contact.includes('type="email"') && contact.includes('name="message"'), "Contact form is missing required fields.");
 check(contact.includes('id="contactStatus"') && contact.includes("fetch("), "Contact form status and submission handling are missing.");
 check(contact.includes('mailto:anilchodicat222@gmail.com'), "Contact page is missing a visible email contact method.");
-const publicNavPages = ["index.html", "about.html", "contact.html", "privacy.html", "guides/index.html", "reviews/index.html", "news/index.html", "tools/index.html"];
+const publicNavPages = ["index.html", "about.html", "contact.html", "privacy.html", "guides/index.html", "reviews/index.html", "news/index.html", "tools/index.html", "tools/laptop-comparison/index.html"];
 for (const relative of publicNavPages) {
   const page = read(relative);
   check(page.includes('id="menuToggle"') && page.includes('aria-controls="mainNav"'), `Mobile navigation toggle is missing from ${relative}`);
@@ -178,6 +178,7 @@ function internalTargetExists(sourceFile, href) {
 const htmlFiles = collectHtmlFiles(ROOT);
 let brokenInternalLinks = 0;
 for (const file of htmlFiles) {
+  if (path.relative(ROOT, file).startsWith("scripts/")) continue;
   const html = fs.readFileSync(file, "utf8");
   for (const match of html.matchAll(/href="([^"]+)"/g)) {
     const href = match[1].trim();
