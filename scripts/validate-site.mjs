@@ -2,6 +2,7 @@
 import fs from "node:fs";
 import path from "node:path";
 import { fileURLToPath } from "node:url";
+import { additionalGuides } from "./additional-guides-content.mjs";
 
 const ROOT = path.resolve(path.dirname(fileURLToPath(import.meta.url)), "..");
 await import(path.join(ROOT, "catalog.js"));
@@ -35,6 +36,40 @@ for (const product of products) {
   check(regions.some(region => UI.regionMatches(product, region.name)), `Product is not assigned to a configured region: ${product.id}`);
   if (product.affiliateUrl) check(Boolean(UI.webUrl(product.affiliateUrl)), `Invalid retailer/affiliate URL: ${product.id}`);
   if (product.image) check(product.image === UI.imageUrl(product.image) || UI.imageUrl(product.image) !== UI.FALLBACK, `Invalid product image reference: ${product.id}`);
+}
+
+const descriptions = products.map(product => String(product.description || "").trim());
+check(descriptions.every(description => description.length >= 160), "One or more product descriptions are still thin (under 160 characters).");
+const normalizedDescriptions = descriptions.map(description => description.toLowerCase().replace(/\\s+/g, " ").trim());
+check(new Set(normalizedDescriptions).size === normalizedDescriptions.length, "Duplicate product descriptions remain in the catalogue.");
+const lifestyleProducts = products.filter(product => product.category === "Lifestyle");
+check(lifestyleProducts.length > 0 && lifestyleProducts.every(product => String(product.description || "").length >= 160), "Lifestyle catalogue copy is missing or contains thin descriptions.");
+check(additionalGuides.length === 8, `Expected 8 additional original guides; found ${additionalGuides.length}.`);
+check(additionalGuides.filter(guide => guide.kicker.startsWith("TECHNOLOGY")).length === 5, "Expected five new technology buying guides.");
+check(additionalGuides.filter(guide => guide.kicker.startsWith("LIFESTYLE")).length === 3, "Expected three new lifestyle buying guides.");
+for (const guide of additionalGuides) {
+  const page = read(`guides/${guide.slug}/index.html`);
+  const words = page.replace(/<script[\\s\\S]*?<\\/script>/gi, " ").replace(/<[^>]+>/g, " ").split(/\\s+/).filter(Boolean).length;
+  check(words >= 650, `Guide is not substantial enough (${words} words): ${guide.slug}`);
+  check(page.includes("APEXDRIP Editorial Team") && page.includes("/about#editorial-team"), `Guide is missing a visible editorial byline: ${guide.slug}`);
+  check((page.match(/href="https:\\/\\//g) || []).length >= 3, `Guide needs more primary or independent source links: ${guide.slug}`);
+}
+const comparisonEvidencePages = [
+  "reviews/lenovo-legion-vs-loq-usa-uk-2026/index.html",
+  "reviews/corsair-one-i600-vs-a600-usa-uk-2026/index.html",
+  "guides/asus-tuf-a16-buying-review/index.html",
+  "guides/corsair-hs80-max-v2-max-m75-buying-review/index.html",
+  "guides/razer-gaming-gear-buying-review/index.html",
+  "guides/graphics-card-comparison-2026/index.html",
+  "guides/gaming-cpu-comparison-2026/index.html",
+  "guides/gaming-monitor-buying-guide-2026/index.html",
+  "guides/gaming-ram-reviews-2026/index.html",
+  "guides/standalone-ssd-reviews-2026/index.html"
+];
+for (const relative of comparisonEvidencePages) {
+  const page = read(relative);
+  check(page.includes('id="independent-evidence"'), `Comparison is missing its evidence section: ${relative}`);
+  check(/pros|advantages|strengths/i.test(page) && /cons|limitations|trade-offs/i.test(page), `Comparison is missing explicit pros and limitations: ${relative}`);
 }
 
 const regionsIndex = read("regions/index.html");
@@ -108,6 +143,20 @@ check(home.includes("A commission does not determine whether a product is includ
 check(read("product-ui.js").includes('length < 120'), "Buying notes should be limited to very concise product descriptions.");
 check(contact.includes('id="contactForm"') && contact.includes('type="email"') && contact.includes('name="message"'), "Contact form is missing required fields.");
 check(contact.includes('id="contactStatus"') && contact.includes("fetch("), "Contact form status and submission handling are missing.");
+check(contact.includes('mailto:anilchodicat222@gmail.com'), "Contact page is missing a visible email contact method.");
+const publicNavPages = ["index.html", "about.html", "contact.html", "privacy.html", "guides/index.html", "reviews/index.html", "news/index.html", "tools/index.html"];
+for (const relative of publicNavPages) {
+  const page = read(relative);
+  check(page.includes('id="menuToggle"') && page.includes('aria-controls="mainNav"'), `Mobile navigation toggle is missing from ${relative}`);
+}
+const navigationScript = read("pages.js");
+check(navigationScript.includes("menuToggle") && navigationScript.includes("aria-expanded"), "Mobile navigation script does not expose and update its expanded state.");
+const about = read("about.html");
+check(about.includes("APEXDRIP Editorial Team") && about.includes("/contact"), "About page is missing editorial publisher accountability or contact route.");
+const privacy = read("privacy.html");
+check(privacy.includes("/disclosure") && privacy.includes("affiliate"), "Privacy page is missing a clear affiliate-disclosure route.");
+const disclosure = read("disclosure.html");
+check(disclosure.includes("affiliate") && disclosure.includes("commission"), "Affiliate disclosure page is missing its commission explanation.");
 const sitemap = read("sitemap.xml");
 check(sitemap.includes("<loc>https://apexdripstore.com/</loc>"), "Sitemap is missing the homepage.");
 check(sitemap.includes("https://apexdripstore.com/regions/"), "Sitemap is missing regional pages.");
