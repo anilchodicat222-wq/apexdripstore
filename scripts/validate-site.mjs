@@ -153,7 +153,6 @@ const navigationScript = read("pages.js");
 check(navigationScript.includes("menuToggle") && navigationScript.includes("aria-expanded"), "Mobile navigation script does not expose and update its expanded state.");
 const about = read("about.html");
 check(about.includes("APEXDRIP Editorial Team") && about.includes("/contact"), "About page is missing editorial publisher accountability or contact route.");
-const privacy = read("privacy.html");
 check(privacy.includes("/disclosure") && privacy.toLowerCase().includes("affiliate") && privacy.toLowerCase().includes("adsense") && privacy.toLowerCase().includes("analytics") && privacy.toLowerCase().includes("formsubmit"), "Privacy page is missing advertising, analytics, affiliate or contact-form disclosures.");
 const disclosure = read("disclosure.html");
 check(disclosure.toLowerCase().includes("affiliate") && disclosure.toLowerCase().includes("commission") && disclosure.toLowerCase().includes("commission rates do not decide what we feature"), "Affiliate disclosure page is missing its commission and editorial-independence explanation.");
