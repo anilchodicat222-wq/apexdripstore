@@ -85,6 +85,10 @@ check(consent.includes("CONSENT_MODE_DATA_READY") && consent.includes("GTM-NW4Z7
 check(consent.indexOf("CONSENT_MODE_DATA_READY") >= 0 && consent.indexOf("CONSENT_MODE_DATA_READY") < consent.indexOf("script.src ="), "GTM must only be injected after the Funding Choices consent callback.");
 check(home.indexOf("Research Desk") >= 0 && home.indexOf("Sponsored partner campaigns are grouped after the editorial guidance.") > home.indexOf("Research Desk"), "Sponsored partner placements must remain after the editorial research section.");
 
+const toolsHub = read("tools/index.html");
+check(toolsHub.includes('id="psuCalculator"') && toolsHub.includes('id="monitorPlanner"') && toolsHub.includes('id="powerResult"') && toolsHub.includes('id="monitorResult"'), "Research tools hub is missing a working calculator or selector.");
+check(toolsHub.includes("Math.ceil") && toolsHub.includes("addEventListener") && toolsHub.includes("/tools/laptop-comparison/"), "Research tools hub is missing calculation logic or the existing laptop worksheet link.");
+check(home.includes('href="/tools/"') && home.includes("PC Planning &amp; Display Tools"), "Homepage Research Desk is missing the interactive tools link.");
 const mouseGuide = read("guides/gaming-mouse-comparison/index.html");
 const laptopGuide = read("guides/how-to-choose-gaming-laptop/index.html");
 const pcGuide = read("guides/build-your-first-gaming-pc/index.html");
