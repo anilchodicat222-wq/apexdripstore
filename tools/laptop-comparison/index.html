@@ -62,10 +62,10 @@
   <a class="skip-link" href="#main-content">Skip to content</a>
   <header class="site-header"><div class="wrap header-inner">
     <a class="brand" href="/" aria-label="APEXDRIP — The Hub"><img class="brand-logo" src="/assets/logo.webp" alt="APEXDRIP logo" width="38" height="38"><span>APEX<span>DRIP</span></span></a>
-    <nav class="desktop-nav" aria-label="Main navigation">
+    <nav class="desktop-nav" id="mainNav" aria-label="Main navigation">
       <a href="/">THE HUB</a><a href="/#gaming">Gaming</a><a href="/#technology">Technology</a><a href="/guides/">Guides</a><a href="/reviews/">Reviews</a><a href="/news/">Tech News</a><a href="/regions/">Regions</a><a href="/contact">Contact</a>
     </nav>
-    <div class="header-actions"><a class="icon-btn" href="/#discover" aria-label="Browse products">⌕</a></div>
+    <div class="header-actions"><a class="icon-btn" href="/#discover" aria-label="Browse products">⌕</a><button class="icon-btn menu-btn" id="menuToggle" type="button" aria-label="Open menu" aria-controls="mainNav" aria-expanded="false">☰</button></div>
   </div></header>
   <main id="main-content" class="worksheet" tabindex="-1">
     <nav class="crumb" aria-label="Breadcrumb"><a href="/">The Hub</a> / <a href="/guides/">Buying Guides</a> / Laptop comparison worksheet</nav>
@@ -133,7 +133,7 @@
       <p class="privacy">APEXDRIP may earn a commission from some retailer links elsewhere on the site. This tool contains no product ranking and no paid placement. Read our <a href="/disclosure">affiliate disclosure</a>.</p>
     </section>
   </main>
-  <footer class="footer wrap"><div class="footer-main"><div><a class="brand" href="/"><img class="brand-logo" src="/assets/logo.webp" alt="APEXDRIP logo" width="38" height="38"><span>APEX<span>DRIP</span></span></a><p>Independent gaming and technology research, practical buying tools and regional shopping information.</p></div><nav class="footer-cols" aria-label="Footer"><div class="footer-links"><strong>Research</strong><a href="/guides/">Buying guides</a><a href="/reviews/">Reviews &amp; comparisons</a><a href="/news/">Tech news</a><a href="/tools/laptop-comparison/">Laptop comparison worksheet</a></div><div class="footer-links"><strong>Company</strong><a href="/about">About</a><a href="/contact">Contact</a><a href="/review-methodology/">Review methodology</a><a href="/disclosure/">Affiliate disclosure</a><a href="/privacy">Privacy</a><a href="/terms">Terms</a></div></nav></div><div class="footer-bottom"><span>© 2026 APEXDRIP</span><p>Research first. Shop with the facts.</p></div></footer>
+  <footer class="footer wrap"><div class="footer-main"><div><a class="brand" href="/"><img class="brand-logo" src="/assets/logo.webp" alt="APEXDRIP logo" width="38" height="38"><span>APEX<span>DRIP</span></span></a><p>Independent gaming and technology research, practical buying tools and regional shopping information.</p></div><nav class="footer-cols" aria-label="Footer"><div class="footer-links"><strong>Research</strong><a href="/guides/">Buying guides</a><a href="/reviews/">Reviews &amp; comparisons</a><a href="/news/">Tech news</a><a href="/tools/laptop-comparison/">Laptop comparison worksheet</a></div><div class="footer-links"><strong>Company</strong><a href="/about">About</a><a href="/contact">Contact</a><a href="/review-methodology/">Review methodology</a><a href="/disclosure">Affiliate disclosure</a><a href="/privacy">Privacy</a><a href="/terms">Terms</a></div></nav></div><div class="footer-bottom"><span>© 2026 APEXDRIP</span><p>Research first. Shop with the facts.</p></div></footer>
   <script>
     (function(){
       var fields = [
@@ -180,6 +180,9 @@
       document.getElementById("printBtn").addEventListener("click",function(){window.print();});
       form.addEventListener("reset",function(){results.hidden=true;rows.innerHTML="";});
     })();
+  </script>
+<script>
+    (function(){var toggle=document.getElementById("menuToggle");var nav=document.getElementById("mainNav");if(!toggle||!nav)return;toggle.addEventListener("click",function(){var open=toggle.getAttribute("aria-expanded")!=="true";nav.classList.toggle("open",open);toggle.setAttribute("aria-expanded",String(open));});document.addEventListener("keydown",function(event){if(event.key==="Escape"&&nav.classList.contains("open")){nav.classList.remove("open");toggle.setAttribute("aria-expanded","false");toggle.focus();}});})();
   </script>
 </body>
 </html>
