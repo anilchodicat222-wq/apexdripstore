@@ -121,7 +121,7 @@ for (const url of sitemapUrls) {
   const relative = pathname === "/" ? "index.html" : pathname.endsWith("/") ? path.join(pathname.slice(1), "index.html") : pathname.slice(1) + ".html";
   read(relative);
 }
-for (const requiredUrl of ["/", "/regions/", "/regions/usa/", "/regions/uk/", "/regions/india/", "/regions/international/", "/guides/", "/reviews/", "/news/", "/about", "/contact", "/privacy", "/disclosure", "/terms"]) {
+for (const requiredUrl of ["/", "/regions/", "/regions/usa/", "/regions/uk/", "/regions/india/", "/regions/international/", "/guides/", "/reviews/", "/news/", "/tools/", "/about", "/contact", "/privacy", "/disclosure", "/terms"]) {
   check(sitemapUrls.includes(`https://apexdripstore.com${requiredUrl}`), `Sitemap is missing required public URL: ${requiredUrl}`);
 }
 const sitemapLastmods = [...sitemap.matchAll(/<lastmod>([^<]+)<\/lastmod>/g)].map(match => match[1]);
