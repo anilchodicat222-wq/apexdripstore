@@ -168,7 +168,7 @@ function internalTargetExists(sourceFile, href) {
   if (!clean) return true;
   try { clean = decodeURIComponent(clean); } catch {}
   const base = clean.startsWith("/")
-    ? path.join(ROOT, clean.replace(/^\\/+/, ""))
+    ? path.join(ROOT, clean.slice(1))
     : path.resolve(path.dirname(sourceFile), clean);
   const candidates = [base];
   if (clean.endsWith("/")) candidates.push(path.join(base, "index.html"));
