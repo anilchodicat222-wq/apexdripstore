@@ -1,0 +1,49 @@
+name: Editorial planning reminder
+
+on:
+  schedule:
+    - cron: "30 3 * * 1"
+  workflow_dispatch:
+
+permissions:
+  issues: write
+
+jobs:
+  create-weekly-planning-issue:
+    runs-on: ubuntu-latest
+    steps:
+      - name: Create this week's editorial planning issue
+        uses: actions/github-script@v7
+        with:
+          script: |
+            const now = new Date();
+            const monday = new Date(Date.UTC(now.getUTCFullYear(), now.getUTCMonth(), now.getUTCDate()));
+            monday.setUTCDate(monday.getUTCDate() - ((monday.getUTCDay() + 6) % 7));
+            const week = monday.toISOString().slice(0, 10);
+            const title = "Editorial planning — week of " + week;
+            const query = "repo:" + context.repo.owner + "/" + context.repo.repo + " is:issue in:title \"" + title + "\"";
+            const existing = await github.rest.search.issuesAndPullRequests({ q: query });
+            if (existing.data.items.length) {
+              core.info("Planning issue already exists: " + existing.data.items[0].html_url);
+              return;
+            }
+            const body = [
+              "## This week's publishing plan",
+              "",
+              "- [ ] Tuesday: publish one original guide or exact-SKU comparison, or record why the slot is being used for a substantial update.",
+              "- [ ] Friday: publish a sourced news analysis only if there is a verifiable story; otherwise refresh an existing article or regional page.",
+              "- [ ] Verify primary manufacturer sources and exact model numbers.",
+              "- [ ] Link model-specific independent tests for performance claims; do not treat methodology pages as product benchmarks.",
+              "- [ ] State who should buy each option, key trade-offs and unresolved questions.",
+              "- [ ] Recheck regional price, stock, delivery, warranty and returns; remove stale claims.",
+              "- [ ] Check disclosure, author/date, mobile layout, internal links and sitemap.",
+              "",
+              "Follow the editorial publishing standard: docs/EDITORIAL-PUBLISHING-STANDARD.md. Do not publish filler or invent hands-on tests."
+            ].join("\n");
+            const issue = await github.rest.issues.create({
+              owner: context.repo.owner,
+              repo: context.repo.repo,
+              title: title,
+              body: body
+            });
+            core.info("Created planning issue: " + issue.data.html_url);
