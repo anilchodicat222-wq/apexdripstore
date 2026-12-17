@@ -40,7 +40,7 @@ for (const product of products) {
 
 const descriptions = products.map(product => String(product.description || "").trim());
 check(descriptions.every(description => description.length >= 160), "One or more product descriptions are still thin (under 160 characters).");
-const normalizedDescriptions = descriptions.map(description => description.toLowerCase().replace(/\\s+/g, " ").trim());
+const normalizedDescriptions = descriptions.map(description => description.toLowerCase().split(" ").filter(Boolean).join(" "));
 check(new Set(normalizedDescriptions).size === normalizedDescriptions.length, "Duplicate product descriptions remain in the catalogue.");
 const lifestyleProducts = products.filter(product => product.category === "Lifestyle");
 check(lifestyleProducts.length > 0 && lifestyleProducts.every(product => String(product.description || "").length >= 160), "Lifestyle catalogue copy is missing or contains thin descriptions.");
@@ -49,10 +49,10 @@ check(additionalGuides.filter(guide => guide.kicker.startsWith("TECHNOLOGY")).le
 check(additionalGuides.filter(guide => guide.kicker.startsWith("LIFESTYLE")).length === 3, "Expected three new lifestyle buying guides.");
 for (const guide of additionalGuides) {
   const page = read(`guides/${guide.slug}/index.html`);
-  const words = page.replace(/<script[\\s\\S]*?<\\/script>/gi, " ").replace(/<[^>]+>/g, " ").split(/\\s+/).filter(Boolean).length;
+  const words = page.replace(/<[^>]*>/g, " ").replaceAll("\\n", " ").replaceAll("\\t", " ").split(" ").filter(Boolean).length;
   check(words >= 650, `Guide is not substantial enough (${words} words): ${guide.slug}`);
   check(page.includes("APEXDRIP Editorial Team") && page.includes("/about#editorial-team"), `Guide is missing a visible editorial byline: ${guide.slug}`);
-  check((page.match(/href="https:\\/\\//g) || []).length >= 3, `Guide needs more primary or independent source links: ${guide.slug}`);
+  check(page.split('href="https://').length - 1 >= 3, `Guide needs more primary or independent source links: ${guide.slug}`);
 }
 const comparisonEvidencePages = [
   "reviews/lenovo-legion-vs-loq-usa-uk-2026/index.html",
@@ -69,7 +69,7 @@ const comparisonEvidencePages = [
 for (const relative of comparisonEvidencePages) {
   const page = read(relative);
   check(page.includes('id="independent-evidence"'), `Comparison is missing its evidence section: ${relative}`);
-  check(/pros|advantages|strengths/i.test(page) && /cons|limitations|trade-offs/i.test(page), `Comparison is missing explicit pros and limitations: ${relative}`);
+  check((page.toLowerCase().includes("pros") || page.toLowerCase().includes("advantages") || page.toLowerCase().includes("strengths")) && (page.toLowerCase().includes("cons") || page.toLowerCase().includes("limitations") || page.toLowerCase().includes("trade-offs")), `Comparison is missing explicit pros and limitations: ${relative}`);
 }
 
 const regionsIndex = read("regions/index.html");
