@@ -1,0 +1,183 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <script src="/consent.js"></script>
+  <script async src="https://pagead2.googlesyndication.com/pagead/js/adsbygoogle.js?client=ca-pub-4677007341030707" crossorigin="anonymous"></script>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width,initial-scale=1">
+  <meta name="theme-color" content="#0d0d14">
+  <title>Free PC Planning &amp; Gaming Monitor Tools | APEXDRIP</title>
+  <meta name="description" content="Use free browser-based PC planning tools from APEXDRIP: estimate a sensible power-supply capacity from component power figures, compare monitor pixel workloads and check exact laptop configurations.">
+  <link rel="canonical" href="https://apexdripstore.com/tools/">
+  <meta property="og:type" content="website">
+  <meta property="og:site_name" content="APEXDRIP">
+  <meta property="og:title" content="Free PC Planning &amp; Gaming Monitor Tools">
+  <meta property="og:description" content="Practical, transparent PC planning calculators. No sign-up, no saved inputs and no invented performance scores.">
+  <meta property="og:url" content="https://apexdripstore.com/tools/">
+  <meta property="og:image" content="https://apexdripstore.com/assets/gaming-setup.webp">
+  <link rel="icon" href="/assets/favicon.png" type="image/png">
+  <link rel="stylesheet" href="/styles.css">
+  <style>
+    .tools-page{max-width:1160px;margin:0 auto;padding:34px 22px 76px;color:#f5f5f7;line-height:1.7}
+    .tools-page .crumb{color:#aaaab8;font-size:.86rem;margin-bottom:20px}
+    .tools-page a{color:#a9dcff;text-underline-offset:3px}
+    .tools-page .eyebrow{color:#ff7188;font-size:.75rem;font-weight:900;letter-spacing:.15em;text-transform:uppercase}
+    .tools-page h1{font-size:clamp(2.2rem,5vw,4rem);line-height:1.02;letter-spacing:-.04em;margin:.55rem 0 1rem}
+    .tools-page h1 em{color:#ff4967;font-style:normal}
+    .tools-page .lead{max-width:900px;color:#dedee7;font-size:1.08rem}
+    .tool-card{margin:30px 0;padding:clamp(18px,3vw,30px);border:1px solid #41414e;border-radius:16px;background:linear-gradient(145deg,#171722,#101018)}
+    .tool-card h2{margin:0 0 8px;font-size:clamp(1.5rem,3vw,2rem);line-height:1.2}
+    .tool-card>p{max-width:850px;color:#c5c5d0}
+    .tool-grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:14px;margin:20px 0}
+    .tool-field{display:grid;gap:5px;min-width:0}
+    .tool-field label{color:#e0e0e8;font-size:.88rem;font-weight:750}
+    .tool-field input,.tool-field select{width:100%;min-height:46px;padding:10px 12px;border:1px solid #4a4a58;border-radius:8px;background:#090910;color:#fff;font:inherit}
+    .tool-field input:focus,.tool-field select:focus{outline:2px solid #ff7188;outline-offset:2px}
+    .tool-hint{color:#a8a8b4;font-size:.78rem}
+    .tool-actions{display:flex;flex-wrap:wrap;gap:10px;margin:18px 0}
+    .tool-actions button{min-height:44px;padding:10px 16px;border:1px solid #ff4967;border-radius:7px;background:#ff4967;color:#18070c;font-weight:900;cursor:pointer}
+    .tool-actions button.secondary{border-color:#555565;background:#171720;color:#f5f5f7}
+    .tool-actions button:focus-visible{outline:2px solid #fff;outline-offset:3px}
+    .tool-result{margin-top:18px;padding:18px;border:1px solid #596d42;border-radius:12px;background:#172018}
+    .tool-result[hidden]{display:none}
+    .tool-result strong{color:#e4ff9b}
+    .tool-result .big{display:block;margin:4px 0;font-size:clamp(2rem,5vw,3rem);font-weight:950;line-height:1.1;color:#e4ff9b}
+    .tool-result p{margin:8px 0;color:#d6dfd2}
+    .tool-note{padding:14px 16px;border-left:3px solid #8c82bd;background:#ffffff08;color:#c9c7d5;font-size:.9rem}
+    .tool-table-wrap{overflow-x:auto;margin:18px 0;border:1px solid #41414e;border-radius:10px}
+    .tool-table{width:100%;min-width:540px;border-collapse:collapse;background:#111119}
+    .tool-table th,.tool-table td{padding:11px 13px;border-bottom:1px solid #353542;text-align:left}
+    .tool-table th{background:#1b1b27;color:#fff}
+    .tool-table tr:last-child td{border-bottom:0}
+    .tool-link-card{display:flex;align-items:center;justify-content:space-between;gap:18px;margin:24px 0;padding:20px;border:1px solid #41414e;border-radius:12px;background:#111119}
+    .tool-link-card h3{margin:0 0 5px}
+    .tool-link-card p{margin:0;color:#bdbdca;font-size:.9rem}
+    .tool-link-card .cta{flex:none;padding:11px 15px;border-radius:7px;background:#ff4967;color:#18070c;font-weight:900;text-decoration:none}
+    .privacy-note{color:#aaaab8;font-size:.86rem}
+    @media(max-width:700px){.tools-page{padding:24px 14px 56px}.tool-grid{grid-template-columns:1fr}.tool-link-card{align-items:flex-start;flex-direction:column}.tool-link-card .cta{width:100%;text-align:center}}
+    @media print{.site-header,.footer,.tool-actions{display:none!important}body{background:#fff!important;color:#111!important}.tools-page,.tool-card{color:#111;background:#fff;border-color:#aaa}.tool-result{background:#f1f5ef;color:#111}}
+  </style>
+</head>
+<body>
+  <a class="skip-link" href="#main-content">Skip to content</a>
+  <header class="site-header"><div class="wrap header-inner">
+    <a class="brand" href="/" aria-label="APEXDRIP — The Hub"><img class="brand-logo" src="/assets/logo.webp" alt="APEXDRIP logo" width="38" height="38"><span>APEX<span>DRIP</span></span></a>
+    <nav class="desktop-nav" aria-label="Main navigation">
+      <a href="/">THE HUB</a><a href="/#gaming">Gaming</a><a href="/#technology">Technology</a><a href="/guides/">Guides</a><a href="/reviews/">Reviews</a><a href="/news/">Tech News</a><a href="/tools/" aria-current="page">Tools</a><a href="/regions/">Regions</a><a href="/contact">Contact</a>
+    </nav>
+    <div class="header-actions"><a class="icon-btn" href="/#discover" aria-label="Browse products">⌕</a></div>
+  </div></header>
+  <main id="main-content" class="tools-page" tabindex="-1">
+    <nav class="crumb" aria-label="Breadcrumb"><a href="/">The Hub</a> / Research tools</nav>
+    <span class="eyebrow">FREE RESEARCH TOOLS · NO SIGN-UP</span>
+    <h1>Plan your PC. <em>Choose with evidence.</em></h1>
+    <p class="lead">These browser-based tools help turn published specifications into practical questions before you buy. Enter figures from the exact component or monitor documentation. The calculators show their assumptions, do not fetch retailer prices and do not claim to predict game frame rates.</p>
+    <p class="tool-note"><strong>How we handle uncertainty:</strong> Missing or unknown specifications are not silently filled in. The power estimate is a planning range, not a PSU certification. The monitor planner calculates display pixel throughput, not the frame rate a particular graphics card can deliver.</p>
+
+    <section class="tool-card" aria-labelledby="psuTitle">
+      <span class="eyebrow">TOOL 01 · PC BUILD PLANNING</span>
+      <h2 id="psuTitle">Power Supply <em>Capacity Estimator</em></h2>
+      <p>Use the CPU and graphics-card power figures published for your exact parts. Add the remaining system load, then include configurable headroom. If the manufacturer publishes a recommended PSU capacity, treat that guidance as the primary reference.</p>
+      <form id="psuCalculator">
+        <div class="tool-grid">
+          <div class="tool-field"><label for="cpuPower">CPU maximum package power (watts)</label><input id="cpuPower" type="number" min="1" max="2000" step="1" placeholder="e.g. 170" required><span class="tool-hint">Use a published maximum/limit for the exact CPU, not its base TDP unless that is all you have.</span></div>
+          <div class="tool-field"><label for="gpuPower">GPU board power (watts)</label><input id="gpuPower" type="number" min="1" max="3000" step="1" placeholder="e.g. 320" required><span class="tool-hint">Use the board power for the exact graphics card model.</span></div>
+          <div class="tool-field"><label for="otherPower">Other components allowance (watts)</label><input id="otherPower" type="number" min="0" max="1000" step="5" value="75" required><span class="tool-hint">Account for motherboard, memory, drives, fans, pumps, USB devices and add-in cards. Change this for your build.</span></div>
+          <div class="tool-field"><label for="headroom">Planning headroom</label><select id="headroom"><option value="20">20% · modest headroom</option><option value="25" selected>25% · balanced planning margin</option><option value="30">30% · extra allowance</option></select><span class="tool-hint">This is a configurable planning margin, not a universal industry rule.</span></div>
+        </div>
+        <div class="tool-actions"><button type="submit">Estimate PSU capacity</button><button class="secondary" type="reset">Reset values</button></div>
+      </form>
+      <div class="tool-result" id="powerResult" role="status" aria-live="polite" hidden>
+        <strong>Calculated planning estimate</strong><span class="big" id="recommendedWattage">—</span>
+        <p id="powerBreakdown"></p><p id="powerCaveat"></p>
+      </div>
+    </section>
+
+    <section class="tool-card" aria-labelledby="monitorTitle">
+      <span class="eyebrow">TOOL 02 · DISPLAY WORKLOAD</span>
+      <h2 id="monitorTitle">Gaming Monitor <em>Pixel-Rate Planner</em></h2>
+      <p>Compare the raw pixel throughput implied by a resolution and refresh rate. This makes the display workload easier to understand when comparing monitors, but it is not a GPU benchmark or a promise that a game will run at the selected refresh rate.</p>
+      <form id="monitorPlanner">
+        <div class="tool-grid">
+          <div class="tool-field"><label for="resolution">Display resolution</label><select id="resolution"><option value="2073600">1920 × 1080 · Full HD</option><option value="3686400" selected>2560 × 1440 · QHD</option><option value="8294400">3840 × 2160 · 4K UHD</option><option value="8847360">3440 × 1440 · Ultrawide QHD</option><option value="14745600">5120 × 2880 · 5K</option></select></div>
+          <div class="tool-field"><label for="refreshRate">Refresh rate (Hz)</label><select id="refreshRate"><option>60</option><option>75</option><option>120</option><option selected>144</option><option>165</option><option>180</option><option>240</option><option>360</option><option>480</option></select></div>
+          <div class="tool-field"><label for="panelType">Panel technology (optional)</label><select id="panelType"><option value="Not selected">Not selected</option><option>IPS</option><option>VA</option><option>OLED</option><option>Mini-LED</option></select></div>
+          <div class="tool-field"><label for="useCase">Main use</label><select id="useCase"><option>Mixed gaming and everyday use</option><option>Competitive / high-refresh gaming</option><option>Single-player / visual quality</option><option>Work, creation and gaming</option></select></div>
+        </div>
+        <div class="tool-actions"><button type="submit">Calculate pixel throughput</button><button class="secondary" type="reset">Reset selection</button></div>
+      </form>
+      <div class="tool-result" id="monitorResult" role="status" aria-live="polite" hidden>
+        <strong>Raw display pixel throughput</strong><span class="big" id="pixelRate">—</span>
+        <p id="monitorBreakdown"></p><p id="monitorGuidance"></p>
+      </div>
+      <div class="tool-table-wrap">
+        <table class="tool-table"><thead><tr><th>Resolution</th><th>Pixels per frame</th><th>At 144 Hz</th></tr></thead><tbody>
+          <tr><td>1080p</td><td>2.07 million</td><td>298.6 million pixels/s</td></tr>
+          <tr><td>1440p</td><td>3.69 million</td><td>530.8 million pixels/s</td></tr>
+          <tr><td>4K UHD</td><td>8.29 million</td><td>1.19 billion pixels/s</td></tr>
+        </tbody></table>
+      </div>
+      <p class="tool-hint">The calculation is resolution pixels × selected refresh rate. It excludes rendering complexity, upscaling, variable refresh behaviour, colour depth, compression, display-link bandwidth and game-specific performance.</p>
+    </section>
+
+    <section class="tool-card" aria-labelledby="laptopTitle">
+      <span class="eyebrow">TOOL 03 · EXACT MODEL VERIFICATION</span>
+      <h2 id="laptopTitle">Compare Two Gaming <em>Laptops</em></h2>
+      <p>Use the existing side-by-side worksheet to compare exact model codes, CPU/GPU, graphics power, display, memory, storage, battery, warranty and final checkout price. Missing entries remain visible instead of being guessed.</p>
+      <div class="tool-link-card"><div><h3>Gaming Laptop Comparison Worksheet</h3><p>Private in-browser worksheet with print support. Your entries are not sent to APEXDRIP or stored by this page.</p></div><a class="cta" href="/tools/laptop-comparison/">OPEN WORKSHEET →</a></div>
+    </section>
+
+    <section class="tool-card" aria-labelledby="methodTitle">
+      <span class="eyebrow">METHOD &amp; LIMITATIONS</span>
+      <h2 id="methodTitle">What these tools <em>can and cannot tell you</em></h2>
+      <ul>
+        <li>The PSU estimate adds the values you enter, applies your selected headroom and rounds upward to the next 50 W. It does not check connector compatibility, transient spikes, PSU quality, rail limits, efficiency, noise or manufacturer-specific recommendations.</li>
+        <li>The monitor planner calculates pixel throughput only. It does not estimate FPS, response time, input lag, HDR quality, colour accuracy or whether a particular GPU can sustain a refresh rate.</li>
+        <li>The laptop worksheet compares the completeness and differences of user-entered specifications. It does not rank devices or independently verify the entered values.</li>
+        <li>For a purchase decision, verify the exact SKU with the manufacturer and compare independent test results for the same configuration.</li>
+      </ul>
+      <p>Useful primary and independent references: <a href="https://www.intel.com/content/www/us/en/support/articles/000005642/processors.html" target="_blank" rel="noopener">Intel processor power guidance</a>, <a href="https://www.amd.com/en/products/processors/desktops/ryzen.html" target="_blank" rel="noopener">AMD Ryzen processor specifications</a>, <a href="https://www.nvidia.com/en-us/geforce/graphics-cards/" target="_blank" rel="noopener">NVIDIA graphics-card specifications</a>, <a href="https://www.amd.com/en/products/graphics/desktops/radeon.html" target="_blank" rel="noopener">AMD Radeon specifications</a> and <a href="https://www.rtings.com/monitor" target="_blank" rel="noopener">RTINGS monitor testing</a>. Check the precise product page and test methodology relevant to your model.</p>
+    </section>
+    <p class="privacy-note"><strong>Privacy:</strong> These tools run locally in your browser. Values entered into the PSU and monitor tools are not transmitted or saved by APEXDRIP. No account is required. APEXDRIP may earn commissions from some retailer links elsewhere on the site; see our <a href="/disclosure/">affiliate disclosure</a> and <a href="/privacy/">privacy policy</a>.</p>
+  </main>
+  <footer class="footer wrap"><div class="footer-main"><div><a class="brand" href="/"><img class="brand-logo" src="/assets/logo.webp" alt="APEXDRIP logo" width="38" height="38"><span>APEX<span>DRIP</span></span></a><p>Independent gaming and technology research, practical buying tools and regional shopping information.</p></div><nav class="footer-cols" aria-label="Footer"><div class="footer-links"><strong>Research</strong><a href="/guides/">Buying guides</a><a href="/reviews/">Reviews &amp; comparisons</a><a href="/tools/">Research tools</a><a href="/tools/laptop-comparison/">Laptop comparison worksheet</a></div><div class="footer-links"><strong>Company</strong><a href="/about">About</a><a href="/contact">Contact</a><a href="/review-methodology/">Review methodology</a><a href="/disclosure/">Affiliate disclosure</a><a href="/privacy/">Privacy</a><a href="/terms/">Terms</a></div></nav></div><div class="footer-bottom"><span>© 2026 APEXDRIP</span><p>Research first. Shop with the facts.</p></div></footer>
+  <script>
+    (function(){
+      var psuForm=document.getElementById("psuCalculator");
+      var powerResult=document.getElementById("powerResult");
+      psuForm.addEventListener("submit",function(event){
+        event.preventDefault();
+        var cpu=Number(document.getElementById("cpuPower").value);
+        var gpu=Number(document.getElementById("gpuPower").value);
+        var other=Number(document.getElementById("otherPower").value);
+        var margin=Number(document.getElementById("headroom").value)/100;
+        if(!Number.isFinite(cpu)||!Number.isFinite(gpu)||!Number.isFinite(other)||cpu<=0||gpu<=0||other<0)return;
+        var base=cpu+gpu+other;
+        var withMargin=base*(1+margin);
+        var rounded=Math.ceil(withMargin/50)*50;
+        document.getElementById("recommendedWattage").textContent=rounded.toLocaleString()+" W planning capacity";
+        document.getElementById("powerBreakdown").textContent="Entered component load: "+base.toLocaleString()+" W ("+cpu+" W CPU + "+gpu+" W GPU + "+other+" W other components). With "+Math.round(margin*100)+"% headroom: "+Math.ceil(withMargin)+" W, rounded up to the next 50 W.";
+        document.getElementById("powerCaveat").textContent="Check the graphics-card and PSU manufacturers' recommendations, transient power behaviour, required connectors and PSU quality before purchase. A larger wattage number alone does not establish quality or compatibility.";
+        powerResult.hidden=false;
+      });
+      psuForm.addEventListener("reset",function(){powerResult.hidden=true;});
+      var monitorForm=document.getElementById("monitorPlanner");
+      var monitorResult=document.getElementById("monitorResult");
+      monitorForm.addEventListener("submit",function(event){
+        event.preventDefault();
+        var pixels=Number(document.getElementById("resolution").value);
+        var hz=Number(document.getElementById("refreshRate").value);
+        var panel=document.getElementById("panelType").value;
+        var use=document.getElementById("useCase").value;
+        var perSecond=pixels*hz;
+        var mp=perSecond/1000000;
+        document.getElementById("pixelRate").textContent=mp>=1000?(mp/1000).toFixed(2)+" billion pixels/s":mp.toFixed(1)+" million pixels/s";
+        document.getElementById("monitorBreakdown").textContent=(pixels/1000000).toFixed(2)+" million pixels per frame × "+hz+" refreshes per second = "+mp.toFixed(1)+" million pixels per second. Panel: "+panel+". Use case: "+use+".";
+        document.getElementById("monitorGuidance").textContent="Use this as a display-workload comparison only. Before choosing, check independent measurements for response time, overshoot, input lag, brightness, contrast, colour accuracy, HDR behaviour, adaptive sync and the actual connection bandwidth.";
+        monitorResult.hidden=false;
+      });
+      monitorForm.addEventListener("reset",function(){monitorResult.hidden=true;});
+    })();
+  </script>
+</body>
+</html>
