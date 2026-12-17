@@ -525,6 +525,7 @@ const urls = [
   ["/guides/", "weekly", "0.9"], ...guides.map(guide => [`/guides/${guide.slug}/`, "monthly", "0.8"]),
   ["/reviews/", "weekly", "0.9"], ...discoveredReviewUrls,
   ["/news/", "weekly", "0.9"], ...discoveredNewsUrls,
+  ["/tools/", "weekly", "0.8"],
   ["/review-methodology/", "yearly", "0.7"], ["/about", "yearly", "0.5"], ["/contact", "yearly", "0.5"], ["/disclosure", "yearly", "0.5"], ["/privacy", "yearly", "0.4"], ["/terms", "yearly", "0.4"],
 ];
 const uniqueUrls = [...new Map(urls.map(item => [item[0], item])).values()];
