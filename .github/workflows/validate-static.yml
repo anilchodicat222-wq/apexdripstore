@@ -24,6 +24,7 @@ jobs:
           node --check catalog.js
           node --check scripts/generate-pages.mjs
           node --check scripts/guides-content.mjs
+          node --check scripts/additional-guides-content.mjs
           node --check scripts/prerender-home.mjs
           node --check scripts/build.mjs
           node --check scripts/package-download.mjs
