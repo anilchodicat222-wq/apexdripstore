@@ -2,7 +2,9 @@
 // from catalog.js. Run with: npm run pages   (outputs are committed alongside the site)
 import fs from "node:fs";
 import path from "node:path";
-import { guides } from "./guides-content.mjs";
+import { guides as coreGuides } from "./guides-content.mjs";
+import { additionalGuides } from "./additional-guides-content.mjs";
+const guides = [...coreGuides, ...additionalGuides];
 
 const ROOT = path.resolve(path.dirname(new URL(import.meta.url).pathname), "..");
 const SITE = "https://apexdripstore.com";
