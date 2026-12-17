@@ -49,7 +49,7 @@ check(additionalGuides.filter(guide => guide.kicker.startsWith("TECHNOLOGY")).le
 check(additionalGuides.filter(guide => guide.kicker.startsWith("LIFESTYLE")).length === 3, "Expected three new lifestyle buying guides.");
 for (const guide of additionalGuides) {
   const page = read(`guides/${guide.slug}/index.html`);
-  const words = page.replace(/<[^>]*>/g, " ").replaceAll("\\n", " ").replaceAll("\\t", " ").split(" ").filter(Boolean).length;
+  const words = guide.body.replace(/<[^>]*>/g, " ").replaceAll("\\n", " ").replaceAll("\\t", " ").split(" ").filter(Boolean).length;
   check(words >= 650, `Guide is not substantial enough (${words} words): ${guide.slug}`);
   check(page.includes("APEXDRIP Editorial Team") && page.includes("/about#editorial-team"), `Guide is missing a visible editorial byline: ${guide.slug}`);
   check(page.split('href="https://').length - 1 >= 3, `Guide needs more primary or independent source links: ${guide.slug}`);
@@ -156,7 +156,7 @@ check(about.includes("APEXDRIP Editorial Team") && about.includes("/contact"), "
 const privacy = read("privacy.html");
 check(privacy.includes("/disclosure") && privacy.toLowerCase().includes("affiliate") && privacy.toLowerCase().includes("adsense") && privacy.toLowerCase().includes("analytics") && privacy.toLowerCase().includes("formsubmit"), "Privacy page is missing advertising, analytics, affiliate or contact-form disclosures.");
 const disclosure = read("disclosure.html");
-check(disclosure.toLowerCase().includes("affiliate") && disclosure.toLowerCase().includes("commission") && disclosure.toLowerCase().includes("does not influence"), "Affiliate disclosure page is missing its commission and editorial-independence explanation.");
+check(disclosure.toLowerCase().includes("affiliate") && disclosure.toLowerCase().includes("commission") && disclosure.toLowerCase().includes("commission rates do not decide what we feature"), "Affiliate disclosure page is missing its commission and editorial-independence explanation.");
 function collectHtmlFiles(directory) {
   return fs.readdirSync(directory, { withFileTypes: true }).flatMap(entry => {
     const absolute = path.join(directory, entry.name);
